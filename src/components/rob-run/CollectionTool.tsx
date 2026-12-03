@@ -14,7 +14,8 @@ import { type Progress, progressKey, useCollectionProgress } from '@/lib/rob-run
 
 /**
  * コレクション表（2026-12-03）。品を押すと「持っている」になり、セットの完成と報酬の合計が出る。
- * 見た目: 品は「盗品を並べる作業台のマット」（夜の地に細い方眼）の上に置く。持っている品は明るく、オレンジの枠。
+ * 見た目: 品は「盗品を並べる作業台のマット」（夜の地に細い方眼）の上に置き、地の色と下の線でレア度を表す（rarity.ts）。
+ * 持っている品は明るく、オレンジの枠と右上の丸い ✓（レジェンダリーの金と見分けるため丸い札にした）。
  * 光・グラデーション・すりガラスは使わない（CLAUDE.md ルール8）。画像は許可を得た切り抜き（collections.ts）。
  */
 
@@ -126,7 +127,7 @@ export function CollectionTool() {
               const item = findItem(id);
               return (
                 <li key={id} className="flex gap-3 rounded-md border border-line p-2">
-                  <span className="loot-mat flex size-14 shrink-0 items-center justify-center rounded">
+                  <span data-rarity={item.rarity} className="loot-mat flex size-14 shrink-0 items-center justify-center rounded">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={itemImage(id)} alt="" className="max-h-10 max-w-12" />
                   </span>
@@ -269,19 +270,23 @@ function SetCard({
                 aria-pressed={full}
                 aria-label={`${item.ja}（${item.en}）${many ? ` ${h}/${n.count}` : ''}`}
                 onClick={() => setCount(key, full ? 0 : n.count)}
-                className={`loot-mat relative flex h-16 items-center justify-center rounded border ${
-                  full ? 'border-lamp' : 'border-line-strong hover:border-fog-mute'
+                data-rarity={item.rarity}
+                className={`loot-mat relative flex h-16 items-center justify-center rounded border-2 ${
+                  full ? 'border-lamp' : 'border-transparent hover:border-fog-mute'
                 } ${highlight(n.item) ? 'outline-2 outline-offset-1 outline-fog' : ''}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={itemImage(n.item)} alt="" loading="lazy" className={`max-h-11 max-w-[85%] ${full ? '' : 'opacity-45'}`} />
                 {full && (
-                  <span aria-hidden className="absolute top-0.5 right-1 text-xs font-bold text-lamp">
+                  <span
+                    aria-hidden
+                    className="absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full bg-lamp text-xs font-bold text-night"
+                  >
                     ✓
                   </span>
                 )}
                 {many && (
-                  <span className="absolute bottom-0.5 right-1 font-mono text-[11px] text-fog tabular-nums">
+                  <span className="absolute bottom-1 right-1 rounded-sm bg-night-deep/80 px-0.5 font-mono text-[11px] text-fog tabular-nums">
                     {h}/{n.count}
                   </span>
                 )}

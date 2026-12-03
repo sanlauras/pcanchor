@@ -5,7 +5,9 @@ import type { MetadataRoute } from 'next';
 export const dynamic = 'force-static';
 import { sectionHasContent } from '@/components/rob-run/SectionPage';
 import { publishedPosts } from '@/content/blog';
+import { ITEM_PAGES } from '@/content/rob-run/item-pages';
 import { ROB_RUN_SECTIONS } from '@/content/rob-run/sections';
+import { ROB_RUN_TOOLS } from '@/content/rob-run/tools';
 import { lastUpdated } from '@/lib/changelog';
 import { cpus, gpus } from '@/lib/data';
 import { GAMES } from '@/lib/fps/games';
@@ -43,6 +45,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...FIXED,
     // ROB RUN の節のページ（2026-12-03・R1）。中身が無いうちは noindex なので入れない
     ...ROB_RUN_SECTIONS.filter((s) => sectionHasContent(s.id)).map((s) => s.href),
+    // ROB RUN のツール（公開済みのものだけ）と、アイテムの一覧のページ（2026-12-03）
+    ...ROB_RUN_TOOLS.filter((t) => t.ready).map((t) => t.href),
+    ...ITEM_PAGES.map((p) => p.href),
     ...GAMES.filter((g) => g.supported).map((g) => `/games/${g.id}`),
     ...gpus.map((g) => `/gpu/${g.slug}`),
     ...cpus.map((c) => `/cpu/${c.slug}`),

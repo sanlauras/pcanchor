@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-03',
+    title: '貴重品の売値一覧を追加し、アイテム画像をレア度で色分け',
+    body: '故買屋に売れる貴重品232件を、売値の高い順に並べました。1マスあたりの値段・大きさ・レア度・使うコレクションも載せ、並べ替えと検索ができます。コレクション表の画像も、レア度の色（エキゾチック＝赤、レジェンダリー＝金、エピック＝紫、アンコモン＝緑、コモン＝灰）の地にしました。',
+    areas: ['/rob-run/items', '/rob-run/items/valuables', '/rob-run/tools/collection'],
+  },
+  {
+    date: '2026-12-03',
     title: 'コレクション表を追加',
     body: 'コレクションテーブルの全34セットを、品の画像つきで並べました。持っている品に印を付けると、セットの完成数と受け取れる報酬の合計、次に探すとよい品が分かります。中身はコミュニティ情報で、ゲーム内での確認はこれからです。',
     areas: ['/', '/rob-run/tools', '/rob-run/tools/collection', '/privacy'],

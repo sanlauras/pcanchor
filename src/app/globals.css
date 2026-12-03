@@ -79,6 +79,12 @@
   --fog-dim: #9aa4b1;
   --fog-mute: #808a99;
   --lamp: #f0a33a;
+  /* レア度（2026-12-03・ユーザー指定の5色を夜の地に合わせて少し落とした色）。金は街灯のオレンジと見分けられるよう黄寄り */
+  --rarity-exotic: #e0564e;
+  --rarity-legendary: #e3c04a;
+  --rarity-epic: #a477e0;
+  --rarity-uncommon: #5bb871;
+  --rarity-common: #9aa3ae;
 }
 
 /* lg（1024px）以上のヘッダーは2段: ロゴと検索 3.5rem ＋ メニュー 2.5rem ＋ 線 */
@@ -118,6 +124,11 @@
   --color-fog-dim: var(--fog-dim);
   --color-fog-mute: var(--fog-mute);
   --color-lamp: var(--lamp);
+  --color-rarity-exotic: var(--rarity-exotic);
+  --color-rarity-legendary: var(--rarity-legendary);
+  --color-rarity-epic: var(--rarity-epic);
+  --color-rarity-uncommon: var(--rarity-uncommon);
+  --color-rarity-common: var(--rarity-common);
 
   --shadow-glow: var(--glow);
 
@@ -228,3 +239,21 @@ body {
   background-size: 9px 9px;
   background-position: -1px -1px;
 }
+
+/*
+ * レア度の地（2026-12-03）。マットの地にレア度の色を薄く混ぜ、方眼もその色寄りにし、下に1本その色の線を引く。
+ * 塗りは単色の混ぜ合わせだけで、ぼかし・光はしない（CLAUDE.md ルール8）。
+ */
+.loot-mat[data-rarity] {
+  --r: var(--rarity-common);
+  background-color: color-mix(in srgb, var(--r) 20%, var(--night-deep));
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--r) 22%, var(--night-soft)) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--r) 22%, var(--night-soft)) 1px, transparent 1px);
+  box-shadow: inset 0 -3px 0 var(--r);
+}
+.loot-mat[data-rarity='exotic'] { --r: var(--rarity-exotic); }
+.loot-mat[data-rarity='legendary'] { --r: var(--rarity-legendary); }
+.loot-mat[data-rarity='epic'] { --r: var(--rarity-epic); }
+.loot-mat[data-rarity='uncommon'] { --r: var(--rarity-uncommon); }
+.loot-mat[data-rarity='common'] { --r: var(--rarity-common); }

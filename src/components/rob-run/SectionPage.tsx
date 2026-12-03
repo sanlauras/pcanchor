@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { articlesNewestFirst } from '@/content/rob-run/articles';
+import { ITEM_PAGES } from '@/content/rob-run/item-pages';
 import { findSection, type RobRunSectionId } from '@/content/rob-run/sections';
 import { ROB_RUN_TOOLS } from '@/content/rob-run/tools';
 import { pageMetadata } from '@/lib/seo';
@@ -15,6 +16,7 @@ import { ArticleRow, ToolTile } from './parts';
 
 export function sectionHasContent(id: RobRunSectionId): boolean {
   if (id === 'tools') return ROB_RUN_TOOLS.some((t) => t.ready);
+  if (id === 'items' && ITEM_PAGES.length > 0) return true;
   return articlesNewestFirst(id).length > 0;
 }
 
@@ -43,8 +45,25 @@ export function SectionPage({ id }: { id: RobRunSectionId }) {
         <h1 className="text-2xl font-bold">ROB RUN の{s.label}</h1>
         <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-fog-dim">{s.description}</p>
       </header>
+      {id === 'items' && <ItemPageList />}
       <div className="py-6">{id === 'tools' ? <ToolList /> : <ArticleList id={id} />}</div>
     </main>
+  );
+}
+
+/** アイテムの節の一覧ページ（貴重品の売値一覧など） */
+function ItemPageList() {
+  return (
+    <ul className="grid gap-3 border-b border-line py-6 sm:grid-cols-2">
+      {ITEM_PAGES.map((p) => (
+        <li key={p.href}>
+          <Link href={p.href} className="block rounded-md border border-line bg-night-soft px-4 py-3 hover:border-lamp">
+            <span className="block font-bold text-fog">{p.title}</span>
+            <span className="mt-1 block text-xs leading-relaxed text-fog-dim">{p.description}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

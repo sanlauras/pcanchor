@@ -1,3 +1,6 @@
+import type { RarityId } from './rarity';
+import { findValuable } from './valuables';
+
 /**
  * コレクションテーブルのセット（2026-12-03・R3 前倒し）。コレクション表のツール（/rob-run/tools/collection）がここを読む。
  *
@@ -6,7 +9,7 @@
  * ゲーム内で確かめたセットは verified に確認日・バージョン・方法を入れる。アップデートで中身が変わったら運営者が直す。
  *
  * 画像: robrun-wiki.com のアイテムの切り抜きを、運営者の許可を得て public/rob-run/items/ に取り込んだもの（CLAUDE.md ルール8 の例外）。
- * 背景・枠はこのサイトで作る。新しい品を足すときは、同じ名前の .webp を置く（scripts/check-collections.mjs が確かめる）。
+ * 背景・枠はこのサイトで作る。品の名前とレア度は valuables.ts から読む。新しい品を足すときは、同じ名前の .webp を置く（scripts/check-collections.mjs が確かめる）。
  */
 
 export type TierId = 'base' | 'extra' | 'special' | 'unique';
@@ -61,6 +64,8 @@ export type CollectionItem = {
   en: string;
   /** このサイトで付けた日本語名 */
   ja: string;
+  /** レア度（貴重品の一覧に無い品は不明） */
+  rarity?: RarityId;
 };
 
 export type CollectionSet = {
@@ -89,116 +94,11 @@ export function itemImage(id: string): string {
   return `/rob-run/items/${id}.webp`;
 }
 
-export const COLLECTION_ITEMS: CollectionItem[] = [
-  { id: "black-pirate-bottle", en: "Black Pirate Bottle", ja: "Black Pirate のボトル" },
-  { id: "severka-bottle", en: "Severka Bottle", ja: "Severka のボトル" },
-  { id: "happy-forester-bottle", en: "Happy Forester Bottle", ja: "Happy Forester のボトル" },
-  { id: "alcohol", en: "Alcohol", ja: "酒類" },
-  { id: "spark-plugs", en: "Spark Plugs", ja: "スパークプラグ" },
-  { id: "car-headlight", en: "Car Headlight", ja: "車のヘッドライト" },
-  { id: "dw-04", en: "DW-04", ja: "DW-04" },
-  { id: "car-parts", en: "Car Parts", ja: "車の部品" },
-  { id: "field-ration", en: "Field Ration", ja: "携行食" },
-  { id: "laser-rangefinder", en: "Laser Rangefinder", ja: "レーザー距離計" },
-  { id: "binoculars", en: "Binoculars", ja: "双眼鏡" },
-  { id: "carabiner-set", en: "Carabiner Set", ja: "カラビナのセット" },
-  { id: "gun-cleaning-kit", en: "Gun Cleaning Kit", ja: "銃の手入れ道具" },
-  { id: "gun-grease", en: "Gun Grease", ja: "銃用グリス" },
-  { id: "basic-gunpowder-kit", en: "Basic Gunpowder Kit", ja: "火薬キット（初級）" },
-  { id: "weapon-parts", en: "Weapon Parts", ja: "銃の部品" },
-  { id: "sugi-earrings", en: "SUGI Earrings", ja: "SUGI のピアス" },
-  { id: "pegiuet-watch", en: "PEGIUET Watch", ja: "PEGIUET の腕時計" },
-  { id: "chipardi-necklace", en: "CHIPARDI Necklace", ja: "CHIPARDI のネックレス" },
-  { id: "costume-jewelry", en: "Costume Jewelry", ja: "模造アクセサリー" },
-  { id: "vial-with-supplements", en: "Vial With Supplements", ja: "サプリ入りの小瓶" },
-  { id: "vial-with-vaccine", en: "Vial With Vaccine", ja: "ワクチン入りの小瓶" },
-  { id: "ophthalmoscope", en: "Ophthalmoscope", ja: "検眼鏡" },
-  { id: "medications", en: "Medications", ja: "医薬品" },
-  { id: "electronics", en: "Electronics", ja: "電子機器" },
-  { id: "air-p-laptop", en: "AIR-P Laptop", ja: "AIR-P のノートPC" },
-  { id: "g-flow-smartphone", en: "G-FLOW Smartphone", ja: "G-FLOW のスマホ" },
-  { id: "airheads-headphones", en: "AIRHEADS Headphones", ja: "AIRHEADS のヘッドホン" },
-  { id: "fine-wine-bottle", en: "Fine Wine Bottle", ja: "上等なワインのボトル" },
-  { id: "diamond-breeze-bottle", en: "Diamond Breeze Bottle", ja: "Diamond Breeze のボトル" },
-  { id: "omega-bottle", en: "Omega Bottle", ja: "Omega のボトル" },
-  { id: "cheap-car-stereo", en: "Cheap Car Stereo", ja: "安物のカーステレオ" },
-  { id: "affordable-dashcam", en: "Affordable Dashcam", ja: "手頃なドラレコ" },
-  { id: "hanging-dice", en: "Hanging Dice", ja: "吊り下げダイス" },
-  { id: "camping-stove", en: "Camping Stove", ja: "キャンプ用コンロ" },
-  { id: "snap-snap-lighter", en: "Snap-Snap Lighter", ja: "Snap-Snap のライター" },
-  { id: "steel-carabiner", en: "Steel Carabiner", ja: "スチールのカラビナ" },
-  { id: "gyroscope", en: "Gyroscope", ja: "ジャイロスコープ" },
-  { id: "modern-compass", en: "Modern Compass", ja: "新型のコンパス" },
-  { id: "imperial-collectible-knife", en: "Imperial Collectible Knife", ja: "Imperial の収集用ナイフ" },
-  { id: "maffi-earrings", en: "MAFFI Earrings", ja: "MAFFI のピアス" },
-  { id: "alon-gia-ring", en: "ALON GIA Ring", ja: "ALON GIA の指輪" },
-  { id: "alon-gia-necklace", en: "ALON GIA Necklace", ja: "ALON GIA のネックレス" },
-  { id: "thermometer", en: "Thermometer", ja: "体温計" },
-  { id: "vial-with-illegal-drug", en: "Vial With Illegal Drug", ja: "違法薬物入りの小瓶" },
-  { id: "burex-condoms", en: "Burex Condoms", ja: "Burex のコンドーム" },
-  { id: "key-ten-do-console", en: "Key-Ten-Do Console", ja: "Key-Ten-Do のゲーム機" },
-  { id: "ms-mic-headphones", en: "MS MIC Headphones", ja: "MS MIC のヘッドホン" },
-  { id: "d-max-smartphone", en: "D-MAX Smartphone", ja: "D-MAX のスマホ" },
-  { id: "collectitoy-3-figure", en: "CollectiToy #3 Figure", ja: "CollectiToy #3 のフィギュア" },
-  { id: "old-huba-cigars", en: "Old Huba Cigars", ja: "Old Huba の葉巻" },
-  { id: "mystic-card-chronicles-deck", en: "Mystic Card Chronicles Deck", ja: "Mystic Card Chronicles のデッキ" },
-  { id: "eclipse-bottle", en: "Eclipse Bottle", ja: "Eclipse のボトル" },
-  { id: "penarai-watch", en: "PENARAI Watch", ja: "PENARAI の腕時計" },
-  { id: "refier-necklace", en: "REFIER Necklace", ja: "REFIER のネックレス" },
-  { id: "cyber-collectible-knife", en: "Cyber Collectible Knife", ja: "Cyber の収集用ナイフ" },
-  { id: "standard-gunpowder-kit", en: "Standard Gunpowder Kit", ja: "火薬キット（標準）" },
-  { id: "reinforced-carabiner", en: "Reinforced Carabiner", ja: "強化カラビナ" },
-  { id: "steering-wheel", en: "Steering Wheel", ja: "ハンドル" },
-  { id: "dashcam", en: "Dashcam", ja: "ドラレコ" },
-  { id: "hubrid-laptop", en: "HUBRID Laptop", ja: "HUBRID のノートPC" },
-  { id: "deity-statue", en: "Deity Statue", ja: "神像" },
-  { id: "vial-with-liquid", en: "Vial With Liquid", ja: "液体入りの小瓶" },
-  { id: "glucometer", en: "Glucometer", ja: "血糖値計" },
-  { id: "ztx-console", en: "ZTX Console", ja: "ZTX のゲーム機" },
-  { id: "ds-max-headphones", en: "DS MAX Headphones", ja: "DS MAX のヘッドホン" },
-  { id: "maffi-ring", en: "MAFFI Ring", ja: "MAFFI の指輪" },
-  { id: "digital-soul-comic-book", en: "DIGITAL SOUL Comic Book", ja: "DIGITAL SOUL のコミック" },
-  { id: "lacrocas-perfume", en: "LACROCAS Perfume", ja: "LACROCAS の香水" },
-  { id: "zipit-condoms", en: "Zipit Condoms", ja: "Zipit のコンドーム" },
-  { id: "car-perfume", en: "Car Perfume", ja: "車用の芳香剤" },
-  { id: "racer-keychain", en: "Racer Keychain", ja: "レーサーのキーホルダー" },
-  { id: "old-pocket-bottle", en: "Old Pocket Bottle", ja: "古いポケット瓶" },
-  { id: "premium-multitool", en: "Premium Multitool", ja: "高級マルチツール" },
-  { id: "redolive-lighter", en: "RedOlive Lighter", ja: "RedOlive のライター" },
-  { id: "professional-gun-cleaning-kit", en: "Professional Gun Cleaning Kit", ja: "銃の手入れ道具（プロ用）" },
-  { id: "professional-gun-grease", en: "Professional Gun Grease", ja: "銃用グリス（プロ用）" },
-  { id: "ballistic-chronograph", en: "Ballistic Chronograph", ja: "弾速計" },
-  { id: "nightfall-collectible-knife", en: "Nightfall Collectible Knife", ja: "Nightfall の収集用ナイフ" },
-  { id: "skydragon-lighter", en: "SkyDragon Lighter", ja: "SkyDragon のライター" },
-  { id: "duchee-perfume", en: "DUCHEE Perfume", ja: "DUCHEE の香水" },
-  { id: "pd-station-laptop", en: "PD STATION Laptop", ja: "PD STATION のノートPC" },
-  { id: "pit-bull-bobblehead", en: "Pit Bull Bobblehead", ja: "ピットブルの首振り人形" },
-  { id: "pride-ring", en: "PRIDE Ring", ja: "PRIDE の指輪" },
-  { id: "high-precision-stove", en: "High-precision Stove", ja: "高精度のコンロ" },
-  { id: "joker-s-choice-deck", en: "Joker's Choice Deck", ja: "Joker's Choice のデッキ" },
-  { id: "refined-gunpowder-kit", en: "Refined Gunpowder Kit", ja: "火薬キット（精製）" },
-  { id: "premium-car-compressor", en: "Premium Car Compressor", ja: "高級カーコンプレッサー" },
-  { id: "tuver-phone", en: "Tuver Phone", ja: "Tuver の電話" },
-  { id: "modern-tactical-binoculars", en: "Modern Tactical Binoculars", ja: "新型の戦術双眼鏡" },
-  { id: "krystal-authority-bottle", en: "Krystal Authority Bottle", ja: "Krystal Authority のボトル" },
-  { id: "polex-watch", en: "POLEX Watch", ja: "POLEX の腕時計" },
-  { id: "playgirl-condoms", en: "Playgirl Condoms", ja: "Playgirl のコンドーム" },
-  { id: "beat-head-headphones", en: "Beat Head Headphones", ja: "Beat Head のヘッドホン" },
-  { id: "tactical-carabiner", en: "Tactical Carabiner", ja: "戦術カラビナ" },
-  { id: "drone-controller", en: "Drone Controller", ja: "ドローンのコントローラー" },
-  { id: "mask-comic-book", en: "MASK Comic Book", ja: "MASK のコミック" },
-  { id: "penarai-necklace", en: "PENARAI Necklace", ja: "PENARAI のネックレス" },
-  { id: "royal-motors-emblem", en: "Royal Motors Emblem", ja: "Royal Motors のエンブレム" },
-  { id: "opaline-magazine", en: "OPALINE Magazine", ja: "OPALINE の雑誌" },
-  { id: "amina-earrings", en: "AMINA Earrings", ja: "AMINA のピアス" },
-  { id: "cosmetic-ampule", en: "Cosmetic Ampule", ja: "美容液のアンプル" },
-  { id: "dental-loupes", en: "Dental Loupes", ja: "歯科用ルーペ" },
-  { id: "synthetic-gun-grease", en: "Synthetic Gun Grease", ja: "合成の銃用グリス" },
-  { id: "collectible-multitool", en: "Collectible Multitool", ja: "収集用マルチツール" },
-  { id: "collectitoy-x-ta", en: "CollectiToy x TA", ja: "CollectiToy × TA" },
-  { id: "premium-dashcam", en: "Premium Dashcam", ja: "高級ドラレコ" },
-  { id: "eason-mckinley-card", en: "Eason McKinley Card", ja: "Eason McKinley のカード" },
-];
+/**
+ * 品の名前とレア度は貴重品の一覧（valuables.ts）から読む（二重に持たない）。
+ * 貴重品の一覧に無い品（故買屋に売る品ではないもの）だけをここに置く。
+ */
+const OTHER_ITEMS: CollectionItem[] = [{ id: 'field-ration', en: 'Field Ration', ja: '携行食' }];
 
 const S = (id: string, needs: [string, number][]): CollectionSet => {
   const [tier, no] = id.split('-');
@@ -242,11 +142,10 @@ export const COLLECTION_SETS: CollectionSet[] = [
   S("unique-10", [["collectitoy-x-ta", 1], ["premium-dashcam", 1], ["eason-mckinley-card", 1]]),
 ];
 
-const byId = new Map(COLLECTION_ITEMS.map((i) => [i.id, i]));
 export function findItem(id: string): CollectionItem {
-  const i = byId.get(id);
-  if (!i) throw new Error(`コレクションの品が見つかりません: ${id}`);
-  return i;
+  const v = findValuable(id) ?? OTHER_ITEMS.find((i) => i.id === id);
+  if (!v) throw new Error(`コレクションの品が見つかりません: ${id}`);
+  return { id: v.id, en: v.en, ja: v.ja, rarity: 'rarity' in v ? v.rarity : undefined };
 }
 
 export function findTier(id: TierId): Tier {
