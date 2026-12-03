@@ -54,7 +54,7 @@ export default function Home() {
         <div>
           <h1 className="text-[clamp(1.75rem,4.5vw,2.6rem)] leading-tight font-bold">ROB RUN の攻略とツール</h1>
           <p className="mt-3 mb-5 max-w-[62ch] text-sm leading-relaxed text-fog-dim">
-            ROB RUN は Kefir が Steam で 2026年11月4日に早期アクセスを始めた、基本無料の強盗ゲームです。ゲームは日本語に対応していないので、アップデートの内容を日本語でまとめ、新サーバーとワイプの時刻、コレクション表やデコーダー計算などのツールを置いています。数値は公式の発表とゲーム内で確かめたものだけを使い、確かめた日を添えます。
+            ROB RUN は Kefir が Steam で 2026年11月4日に早期アクセスを始めた、基本無料の強盗ゲームです。ゲームは日本語に対応していないので、アップデートの内容を日本語でまとめ、新サーバーとワイプの時刻、コレクションテーブル チェックリストやデコーダー計算などのツールを置いています。数値は公式の発表とゲーム内で確かめたものだけを使い、確かめた日を添えます。
           </p>
           <FactChips />
         </div>

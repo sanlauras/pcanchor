@@ -1,7 +1,7 @@
 import type { RarityId } from './rarity';
 
 /**
- * 貴重品（故買屋 Fence に売る品）の一覧（2026-12-03）。アイテムの売値一覧（/rob-run/items/valuables）とコレクション表が読む。
+ * 貴重品（故買屋 Fence に売る品）の一覧（2026-12-03）。アイテムの売値一覧（/rob-run/items/valuables）とコレクションテーブル チェックリストが読む。
  *
  * 状態（CLAUDE.md ルール6）: 全件「コミュニティ情報・未確認」。手がかりは robrun-wiki.com の貴重品の一覧
  * （robrun-wiki.com も robrun.info の値として未確認としている）。日本語の名前はこのサイトで付けた。

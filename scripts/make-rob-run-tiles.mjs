@@ -2,7 +2,7 @@
  * ROB RUN のタイル（表紙）の図を作る（2026-12-03）。画像を足したり並びを変えたら手で実行する: node scripts/make-rob-run-tiles.mjs
  * 許可を得たアイテムの切り抜き（public/rob-run/items。半透明の部分は無地にしてある）を、レア度の色の無地のマスに並べる。
  * 色は globals.css の --rarity-* と同じ値を、地の色に 30% 混ぜて使う。方眼や線は入れない（2026-12-03 ユーザー指摘）。
- * 出力: public/rob-run/tiles/collection.png（コレクション表）・items.png（アイテムの売値一覧）・decoder.png（デコーダー計算）
+ * 出力: public/rob-run/tiles/collection.png（コレクションテーブル チェックリスト。ユーザーがくれた2枚の画像から作る）・items.png（アイテムの売値一覧）・decoder.png（デコーダー計算）
  */
 import { mkdirSync } from 'node:fs';
 import sharp from 'sharp';
@@ -53,26 +53,6 @@ async function tile(file, cells, { cols, cell = 120, gap = 14, oy = 0 }) {
   console.log(`public/rob-run/tiles/${file}`);
 }
 
-// コレクション表: 集めた品（オレンジの枠）と、まだの品（暗い）を混ぜる
-await tile(
-  'collection.png',
-  [
-    { id: 'pegiuet-watch', rarity: 'uncommon', owned: true },
-    { id: 'black-pirate-bottle', rarity: 'uncommon', owned: true },
-    { id: 'deity-statue', rarity: 'epic', owned: true },
-    { id: 'air-p-laptop', rarity: 'uncommon', owned: false },
-    { id: 'collectitoy-3-figure', rarity: 'epic', owned: false },
-    { id: 'polex-watch', rarity: 'legendary', owned: true },
-    { id: 'binoculars', rarity: 'uncommon', owned: false },
-    { id: 'pit-bull-bobblehead', rarity: 'legendary', owned: true },
-    { id: 'skydragon-lighter', rarity: 'legendary', owned: false },
-    { id: 'royal-motors-emblem', rarity: 'legendary', owned: false },
-    { id: 'ztx-console', rarity: 'epic', owned: true },
-    { id: 'alon-gia-necklace', rarity: 'uncommon', owned: false },
-  ],
-  { cols: 6, oy: -20 },
-);
-
 // アイテムの売値一覧: 左から高いレア度の順に、各レア度2つずつ
 await tile(
   'items.png',
@@ -99,3 +79,41 @@ await sharp('assets/rob-run/decoder-cover.png')
   .png({ compressionLevel: 9 })
   .toFile('public/rob-run/tiles/decoder.png');
 console.log('public/rob-run/tiles/decoder.png');
+
+// コレクションテーブル チェックリスト: ユーザーがくれた2枚（ゲーム内のコレクション画面のスクショと、箱のアイコン）を組む（2026-12-03）。
+// 右に画面、左下に箱を少し重ねる。箱のまわりは地の色で縁取って、画面と分ける。
+  // タイルは横長に切られ、下に名前の帯が重なるので、2枚は小さめにして上寄せにする
+{
+  const rounded = (w, h, r) => Buffer.from(`<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" fill="#fff"/></svg>`);
+  const sh = 262;
+  const sw = Math.round((483 * sh) / 356);
+  const screen = await sharp('assets/rob-run/collection-cover-screen.png')
+    .resize(sw, sh, { kernel: 'lanczos3' })
+    .composite([{ input: rounded(sw, sh, 10), blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+  const bs = 172;
+  const ring = 8;
+  const box = await sharp('assets/rob-run/collection-cover-box.png')
+    .resize(bs, bs, { kernel: 'lanczos3' })
+    .composite([{ input: rounded(bs, bs, 18), blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+  const ringImg = Buffer.from(
+    `<svg width="${bs + ring * 2}" height="${bs + ring * 2}"><rect width="100%" height="100%" rx="${18 + ring}" fill="rgb(${NIGHT_DEEP})"/></svg>`,
+  );
+  const overlap = 28;
+  const bx = Math.round((W - (bs + sw - overlap)) / 2);
+  const sx = bx + bs - overlap;
+  const sy = 80;
+  const by = sy + sh - bs - 6;
+  await sharp({ create: { width: W, height: H, channels: 4, background: `rgb(${NIGHT_DEEP})` } })
+    .composite([
+      { input: screen, left: sx, top: sy },
+      { input: ringImg, left: bx - ring, top: by - ring },
+      { input: box, left: bx, top: by },
+    ])
+    .png({ compressionLevel: 9 })
+    .toFile('public/rob-run/tiles/collection.png');
+  console.log('public/rob-run/tiles/collection.png');
+}

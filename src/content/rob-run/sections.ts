@@ -28,8 +28,8 @@ export const ROB_RUN_SECTIONS: RobRunSection[] = [
     id: 'tools',
     href: '/rob-run/tools',
     label: 'ツール',
-    sub: 'コレクション表・デコーダー計算など',
-    description: 'ROB RUN のコレクション表、デコーダー計算、Shipments の費用計算などのツールです。計算はすべてブラウザの中で行います。',
+    sub: 'コレクションテーブル チェックリスト・デコーダー計算など',
+    description: 'ROB RUN のコレクションテーブル チェックリスト、デコーダー計算、Shipments の費用計算などのツールです。計算はすべてブラウザの中で行います。',
   },
   {
     id: 'items',

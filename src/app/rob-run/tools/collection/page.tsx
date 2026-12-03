@@ -5,14 +5,14 @@ import { COLLECTION_SETS, COLLECTION_SOURCE, ITEM_IMAGE_CREDIT, TIERS } from '@/
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN コレクション表｜全34セットの必要な品と報酬をチェック',
+  title: 'ROB RUN コレクションテーブル チェックリスト｜全34セットの必要な品と報酬をチェック',
   description:
     'ROB RUN のコレクションテーブルの全34セット（基本・追加・特別・ユニーク）を、品の画像つきで並べました。持っている品を押すとセットの完成数と受け取れる報酬が分かり、次に探すべき品も出ます。',
   path: '/rob-run/tools/collection',
 });
 
 /*
- * コレクション表のツール（2026-12-03）。データは src/content/rob-run/collections.ts（コミュニティ情報・未確認）。
+ * コレクションテーブル チェックリストのツール（2026-12-03）。データは src/content/rob-run/collections.ts（コミュニティ情報・未確認）。
  * 説明文はこのサイトで書いたもの。他サイトの文章・訳は使わない（CLAUDE.md ルール6）。
  */
 
@@ -31,11 +31,11 @@ export default function CollectionPage() {
           ツール
         </Link>
         <span aria-hidden> › </span>
-        <span>コレクション表</span>
+        <span>コレクションテーブル チェックリスト</span>
       </nav>
 
       <header className="pt-4 pb-6">
-        <h1 className="text-2xl font-bold">コレクション表</h1>
+        <h1 className="text-2xl font-bold">コレクションテーブル チェックリスト</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
           コレクションテーブルの{COLLECTION_SETS.length}セットを、必要な品の画像つきで並べました。持っている品を押すと印が付き、セットの完成数と、密輸業者に売ったときの報酬の合計が出ます。×10 のような数の要る品は −／＋ で数えられます。
         </p>

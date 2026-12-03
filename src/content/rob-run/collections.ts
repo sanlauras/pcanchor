@@ -2,7 +2,7 @@ import type { RarityId } from './rarity';
 import { findValuable } from './valuables';
 
 /**
- * コレクションテーブルのセット（2026-12-03・R3 前倒し）。コレクション表のツール（/rob-run/tools/collection）がここを読む。
+ * コレクションテーブルのセット（2026-12-03・R3 前倒し）。コレクションテーブル チェックリストのツール（/rob-run/tools/collection）がここを読む。
  *
  * 状態（CLAUDE.md ルール6）: 全セット「コミュニティ情報・未確認」。手がかりは robrun-wiki.com のコレクション一覧
  * （robrun-wiki.com 自身も robrun.info の情報で、ゲーム内では未確認としている）。並べ方・日本語の名前・文章はこのサイトで書いた。
