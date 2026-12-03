@@ -5,7 +5,7 @@ import { ITEM_PAGES } from '@/content/rob-run/item-pages';
 import { findSection, type RobRunSectionId } from '@/content/rob-run/sections';
 import { ROB_RUN_TOOLS } from '@/content/rob-run/tools';
 import { pageMetadata } from '@/lib/seo';
-import { ArticleRow, ToolTile } from './parts';
+import { ArticleRow, ImageTile, ToolTile } from './parts';
 
 /**
  * ROB RUN の節のページ（/rob-run/news など5つ）の共通の中身（2026-12-03・R1）。
@@ -51,16 +51,14 @@ export function SectionPage({ id }: { id: RobRunSectionId }) {
   );
 }
 
-/** アイテムの節の一覧ページ（貴重品の売値一覧など） */
+/** アイテムの節の一覧ページ（アイテムの売値一覧など）。表紙の図つきのタイルで出す */
 function ItemPageList() {
   return (
-    <ul className="grid gap-3 border-b border-line py-6 sm:grid-cols-2">
+    <ul className="grid gap-3 border-b border-line py-6 sm:grid-cols-2 lg:grid-cols-3">
       {ITEM_PAGES.map((p) => (
-        <li key={p.href}>
-          <Link href={p.href} className="block rounded-md border border-line bg-night-soft px-4 py-3 hover:border-lamp">
-            <span className="block font-bold text-fog">{p.title}</span>
-            <span className="mt-1 block text-xs leading-relaxed text-fog-dim">{p.description}</span>
-          </Link>
+        <li key={p.href} className="flex flex-col gap-2">
+          <ImageTile title={p.title} image={p.image} href={p.href} className="aspect-[16/9]" />
+          <p className="text-xs leading-relaxed text-fog-dim">{p.description}</p>
         </li>
       ))}
     </ul>

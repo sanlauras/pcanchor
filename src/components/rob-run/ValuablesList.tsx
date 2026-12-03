@@ -7,7 +7,7 @@ import { RARITIES, RARITY_TEXT, type RarityId, rarityName } from '@/content/rob-
 import { type Valuable, VALUABLES } from '@/content/rob-run/valuables';
 
 /**
- * 貴重品の売値一覧（2026-12-03）。最初は売値の高い順。見出しを押すと並べ替え、レア度で絞り込み、名前で検索できる。
+ * アイテムの売値一覧（2026-12-03）。最初は売値の高い順。見出しを押すと並べ替え、レア度で絞り込み、名前で検索できる。
  * 画像の地はレア度の色（globals.css の .loot-mat[data-rarity]）。
  * パソコンの幅では表、スマホの幅では1件1行の帯にする（横スクロールさせない）。
  */
@@ -111,7 +111,7 @@ export function ValuablesList() {
                 rarity === r.id ? 'border-fog bg-night-soft text-fog' : 'border-line-strong text-fog-dim hover:text-fog'
               }`}
             >
-              {r.id !== 'all' && <span aria-hidden data-rarity={r.id} className="loot-mat size-3 rounded-sm" />}
+              {r.id !== 'all' && <span aria-hidden className="size-3 rounded-sm" style={{ background: `var(--rarity-${r.id})` }} />}
               {r.name}
             </button>
           ))}

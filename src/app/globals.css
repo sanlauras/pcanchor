@@ -228,29 +228,16 @@ body {
 }
 
 /*
- * コレクション表の品を置く地（2026-12-03）。盗品を並べる作業台のマットのイメージで、夜の地に細い方眼。
- * 線は2色の境目をくっきり引くだけで、ぼかし・光の表現には使わない（CLAUDE.md ルール8）。
+ * アイテム画像を置く地（2026-12-03）。無地の夜の色。レア度があれば、その色を混ぜた無地にする。
+ * 方眼と下の色の線は、ユーザーの指摘で外した（2026-12-03）。ぼかし・光はしない（CLAUDE.md ルール8）。
+ * 画像の半透明の部分は scripts/flatten-item-images.mjs で無地の色を敷いてあるので、地の色が絵に混ざらない。
  */
 .loot-mat {
   background-color: var(--night-deep);
-  background-image:
-    linear-gradient(var(--line-soft) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
-  background-size: 9px 9px;
-  background-position: -1px -1px;
 }
-
-/*
- * レア度の地（2026-12-03）。マットの地にレア度の色を薄く混ぜ、方眼もその色寄りにし、下に1本その色の線を引く。
- * 塗りは単色の混ぜ合わせだけで、ぼかし・光はしない（CLAUDE.md ルール8）。
- */
 .loot-mat[data-rarity] {
   --r: var(--rarity-common);
-  background-color: color-mix(in srgb, var(--r) 20%, var(--night-deep));
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--r) 22%, var(--night-soft)) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--r) 22%, var(--night-soft)) 1px, transparent 1px);
-  box-shadow: inset 0 -3px 0 var(--r);
+  background-color: color-mix(in srgb, var(--r) 30%, var(--night-deep));
 }
 .loot-mat[data-rarity='exotic'] { --r: var(--rarity-exotic); }
 .loot-mat[data-rarity='legendary'] { --r: var(--rarity-legendary); }

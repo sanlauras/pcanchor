@@ -14,7 +14,7 @@ import { type Progress, progressKey, useCollectionProgress } from '@/lib/rob-run
 
 /**
  * コレクション表（2026-12-03）。品を押すと「持っている」になり、セットの完成と報酬の合計が出る。
- * 見た目: 品は「盗品を並べる作業台のマット」（夜の地に細い方眼）の上に置き、地の色と下の線でレア度を表す（rarity.ts）。
+ * 見た目: 品はレア度の色の無地の上に置く（rarity.ts）。持っていない品は暗くする（透けさせると地の色が絵に混ざるので、明るさを落とす）。
  * 持っている品は明るく、オレンジの枠と右上の丸い ✓（レジェンダリーの金と見分けるため丸い札にした）。
  * 光・グラデーション・すりガラスは使わない（CLAUDE.md ルール8）。画像は許可を得た切り抜き（collections.ts）。
  */
@@ -276,7 +276,7 @@ function SetCard({
                 } ${highlight(n.item) ? 'outline-2 outline-offset-1 outline-fog' : ''}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={itemImage(n.item)} alt="" loading="lazy" className={`max-h-11 max-w-[85%] ${full ? '' : 'opacity-45'}`} />
+                <img src={itemImage(n.item)} alt="" loading="lazy" className={`max-h-11 max-w-[85%] ${full ? '' : 'brightness-50 saturate-50'}`} />
                 {full && (
                   <span
                     aria-hidden

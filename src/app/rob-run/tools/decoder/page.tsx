@@ -1,0 +1,104 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { DecoderTool } from '@/components/rob-run/DecoderTool';
+import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
+import { DECODER_SOURCE, DECODERS, FUSES, INSTALL_SECONDS } from '@/content/rob-run/decoder';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'ROB RUN デコーダー計算｜拠点のハッキングに要るデコーダーの数と時間',
+  description:
+    'ROB RUN の拠点の建物とフェンスを選び、警備パネルに差さっているヒューズを入れると、防御点と、落とすのに要るデコーダーの数・取り付け時間が出ます。手持ちのデコーダーから、早さ優先と損の少なさ優先の組み合わせも出します。',
+  path: '/rob-run/tools/decoder',
+});
+
+/*
+ * デコーダー計算（2026-12-03）。値は src/content/rob-run/decoder.ts（コミュニティ情報・未確認）。
+ * 説明文はこのサイトで書いたもの（CLAUDE.md ルール6）。
+ */
+
+const h2 = 'mb-3 text-lg font-bold text-fog';
+
+export default function DecoderPage() {
+  return (
+    <main className="mx-auto max-w-[1000px] px-5 text-fog">
+      <nav aria-label="パンくず" className="pt-5 text-xs text-fog-mute">
+        <Link href="/" className="hover:text-fog">
+          ホーム
+        </Link>
+        <span aria-hidden> › </span>
+        <Link href="/rob-run/tools" className="hover:text-fog">
+          ツール
+        </Link>
+        <span aria-hidden> › </span>
+        <span>デコーダー計算</span>
+      </nav>
+
+      <header className="border-b border-line pt-4 pb-6">
+        <h1 className="text-2xl font-bold">デコーダー計算</h1>
+        <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-fog-dim">
+          狙う建物を選んで、警備パネルの枠にヒューズを入れていくと、防御点と、落とすのに要るデコーダーの数が出ます。手持ちの数を入れれば、どれを何個使うかも分かります。
+        </p>
+        <p className="mt-2 text-xs text-fog-mute">
+          値はコミュニティ情報で、まだゲーム内で確かめていません（確認日 {DECODER_SOURCE.checkedAt}）。アップデートで変わることがあります。
+        </p>
+      </header>
+
+      <div className="py-8">
+        <DecoderTool />
+        <p className="mt-4 text-xs leading-relaxed text-fog-mute">
+          入力した内容はこのブラウザの中にだけ保存され、どこにも送信されません。
+        </p>
+      </div>
+
+      <div className="max-w-[720px] space-y-10 pb-12 text-sm leading-relaxed text-fog-dim">
+        <section>
+          <h2 className={h2}>パネルの仕組み</h2>
+          <p>
+            拠点の建物とフェンスには、それぞれ警備パネルが付いています。防御点は、建物ごとの基本の点に、差したヒューズの点（アンコモン +{FUSES.uncommon.points}・エピック +
+            {FUSES.epic.points}・レジェンダリー +{FUSES.legendary.points}）を足したものです。デコーダーを1個差すたびにアンコモンで{DECODERS.uncommon.points}点、エピックで
+            {DECODERS.epic.points}点、レジェンダリーで{DECODERS.legendary.points}点減り、0 になると中に入れます。差したデコーダーは無くなります。
+          </p>
+          <p className="mt-3">
+            1個の取り付けは{INSTALL_SECONDS}秒です。全部レジェンダリーで固めた小さな家（150点）をアンコモンだけで落とすと150個、30分かかります。レジェンダリーなら30個で6分です。持ち主はパネルで直せて、ヒューズは壊れないので、直されると防御点は元に戻ります。
+          </p>
+          <p className="mt-3">
+            ヒューズの差し方は外から見えないことがあります。そのときは、パネルの上に出している「空なら何点、全部レジェンダリーなら何点」の幅で見積もってください。
+          </p>
+        </section>
+
+        <section>
+          <h2 className={h2}>早さ優先と損の少なさ優先</h2>
+          <p>
+            故買屋はレジェンダリーのデコーダーに {`$${DECODERS.legendary.sell.toLocaleString('en-US')}`}、アンコモンに {`$${DECODERS.uncommon.sell.toLocaleString('en-US')}`}
+            を払うとされています。1点あたりで見るとレジェンダリーがいちばん高くつくので、急がないならアンコモンから使うほうが損が少なくなります。逆に、守る人が来そうなら回数の少ない組み合わせが安全です。手持ちを入れると、この2つを並べて出します。
+          </p>
+          <p className="mt-3">
+            Black Market の物々交換では、アンコモン3個と $10,000 でエピック1個にできるとされています。減らせる点は同じ3点のままで、取り付けが2回分（24秒）短くなるだけです。
+          </p>
+        </section>
+
+        <section>
+          <h2 className={h2}>守る側から見ると</h2>
+          <p>
+            ヒューズは、いちばん大事な建物から埋めるのが基本です。栽培室や化学ラボ、倉庫のように物を置いている建物を先に固め、フェンスを足せばパネルが1枚増えます。警報装置は点を足しませんが、ハッキングが始まると知らせてくれるとされているので、12秒ずつ差している間に戻れます。金庫と保管庫はデコーダーでは開かず、マスターキーが要るとされています。
+          </p>
+        </section>
+
+        <section className="text-xs text-fog-mute">
+          <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>
+          <ul className="space-y-1">
+            <li>
+              建物の点・ヒューズとデコーダーの点・取り付け時間・買取額:{' '}
+              <a href={DECODER_SOURCE.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
+                {DECODER_SOURCE.title}
+              </a>
+              （{DECODER_SOURCE.status}・確認日 {DECODER_SOURCE.checkedAt}）。日本語の名前と説明はこのサイトで書いたものです。
+            </li>
+            <li>{ITEM_IMAGE_CREDIT}</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  );
+}

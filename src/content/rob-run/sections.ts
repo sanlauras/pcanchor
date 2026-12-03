@@ -36,7 +36,7 @@ export const ROB_RUN_SECTIONS: RobRunSection[] = [
     href: '/rob-run/items',
     label: 'アイテム',
     sub: 'アイテムの解説と比較',
-    description: 'ROB RUN のアイテムの解説です。値はゲーム内で確かめたもので、確認日とゲームのバージョンを添えています。',
+    description: 'ROB RUN のアイテムの売値・レア度の一覧と解説です。値ごとに、ゲーム内で確かめたものか、コミュニティ情報かを出典と確認日つきで示しています。',
   },
   {
     id: 'guides',

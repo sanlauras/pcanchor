@@ -6,13 +6,13 @@ import { VALUABLES, VALUABLES_SOURCE } from '@/content/rob-run/valuables';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN 貴重品の売値一覧｜高い順・レア度・1マスあたりの値段',
-  description: `ROB RUN で故買屋に売れる貴重品${VALUABLES.length}件を、売値の高い順に並べました。1マスあたりの値段・バッグでの大きさ・レア度・使うコレクションも載せ、並べ替えと検索ができます。`,
+  title: 'ROB RUN アイテムの売値一覧（アイテム一覧）｜高い順・レア度・1マスあたりの値段',
+  description: `ROB RUN で故買屋に売れるアイテム${VALUABLES.length}件を、売値の高い順に並べました。1マスあたりの値段・バッグでの大きさ・レア度・使うコレクションも載せ、並べ替えと検索ができます。`,
   path: '/rob-run/items/valuables',
 });
 
 /*
- * 貴重品の売値一覧（2026-12-03）。データは src/content/rob-run/valuables.ts（コミュニティ情報・未確認）。
+ * アイテムの売値一覧（2026-12-03。最初の名前は「貴重品の売値一覧」）。データは src/content/rob-run/valuables.ts（コミュニティ情報・未確認）。
  * 説明文はこのサイトで書いたもの（CLAUDE.md ルール6）。
  */
 
@@ -30,11 +30,11 @@ export default function ValuablesPage() {
           アイテム
         </Link>
         <span aria-hidden> › </span>
-        <span>貴重品の売値一覧</span>
+        <span>アイテムの売値一覧</span>
       </nav>
 
       <header className="pt-4 pb-6">
-        <h1 className="text-2xl font-bold">貴重品の売値一覧</h1>
+        <h1 className="text-2xl font-bold">アイテムの売値一覧（アイテム一覧）</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
           故買屋（Fence）に売れる{VALUABLES.length}件を、売値の高い順に並べました。画像の地の色はレア度で、赤がエキゾチック、金がレジェンダリー、紫がエピック、緑がアンコモン、灰色がコモンです。見出しを押すと並べ替えられます。
         </p>

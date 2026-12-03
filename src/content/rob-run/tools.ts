@@ -40,8 +40,10 @@ export const ROB_RUN_TOOLS: RobRunTool[] = [
     href: '/rob-run/tools/decoder',
     name: 'デコーダー計算',
     note: '必要な数を計算',
-    description: 'デコーダーのティアごとの点数から、扉を開けるのに必要な数を計算します。',
-    ready: false,
+    description:
+      '拠点の建物を選び、警備パネルのヒューズを入れると、防御点と、落とすのに要るデコーダーの数・取り付け時間が出ます。手持ちから早さ優先・損の少なさ優先の組み合わせも出します。',
+    ready: true,
+    image: '/rob-run/tiles/decoder.png',
     size: 'small',
   },
   {

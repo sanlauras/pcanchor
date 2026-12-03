@@ -12,7 +12,7 @@
     "prebuild": "npm run data:build",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint && node scripts/check-jsx-spaces.mjs && node scripts/check-collections.mjs"
+    "lint": "eslint && node scripts/check-jsx-spaces.mjs && node scripts/check-collections.mjs && node scripts/check-decoder.mjs"
   },
   "dependencies": {
     "next": "16.3.3",
