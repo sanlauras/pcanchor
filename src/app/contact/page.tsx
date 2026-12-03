@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'お問い合わせ',
   description:
-    'PCアンカーへのお問い合わせ。数値の誤りのご指摘、実測データのご提供、掲載についてのご連絡はこちらから。',
+    'ゲームアンカーへのお問い合わせ。数値の誤りのご指摘、実測データのご提供、掲載についてのご連絡はこちらから。',
   path: '/contact',
 });
 

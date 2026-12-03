@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   // メニューと同じ「PC選びのガイド」に統一（2026-11-09 段階6。URL は /blog のまま）
   title: 'PC選びのガイド｜ゲーミングPCの選び方と性能の解説',
   description:
-    'PC ANCHOR のPC選びのガイド。ゲームと目標fpsから必要なGPU・CPUを選ぶ方法や、スペックの読み方を、当サイトの性能の推定値（誤差±15〜20%）と公式の情報をもとに解説します。',
+    'ゲームアンカーのPC選びのガイド。ゲームと目標fpsから必要なGPU・CPUを選ぶ方法や、スペックの読み方を、当サイトの性能の推定値（誤差±15〜20%）と公式の情報をもとに解説します。',
   path: '/blog',
 });
 
@@ -34,7 +34,7 @@ export default function BlogIndexPage() {
       <Breadcrumbs trail={[{ href: '/blog', label: BLOG_NAV.label }]} updated={latestUpdate} />
 
       <header className="border-b border-rule pt-8 pb-8">
-        <p className="mb-3 font-mono text-[11px] font-semibold tracking-[0.18em] text-accent">PC ANCHOR GUIDE</p>
+        <p className="mb-3 font-mono text-[11px] font-semibold tracking-[0.18em] text-accent">PC GUIDE</p>
         <h1 className="font-cond text-[clamp(1.9rem,5vw,2.8rem)] leading-tight font-bold">{BLOG_NAV.label}</h1>
         <p className="mt-2 font-cond text-lg font-bold text-dim">{BLOG_NAV.sub}</p>
         <p className="mt-4 max-w-[62ch] leading-[1.9] text-dim">

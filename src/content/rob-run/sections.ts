@@ -1,0 +1,61 @@
+/**
+ * ROB RUN のメニューの5つの節（2026-12-03・R1）。ヘッダー・スマホのメニュー・各節のページ・検索がここを読む。
+ * 並びはメニューの並び（ユーザーが承認した順）。
+ */
+
+export type RobRunSectionId = 'news' | 'tools' | 'items' | 'guides' | 'settings';
+
+export type RobRunSection = {
+  id: RobRunSectionId;
+  href: string;
+  /** メニューと見出しの名前 */
+  label: string;
+  /** スマホのメニューで名前の下に添える一言 */
+  sub: string;
+  /** 節のページの説明文（検索結果にも出る） */
+  description: string;
+};
+
+export const ROB_RUN_SECTIONS: RobRunSection[] = [
+  {
+    id: 'news',
+    href: '/rob-run/news',
+    label: 'ニュース',
+    sub: 'アップデートと公式の発表',
+    description: 'ROB RUN のアップデートと公式の発表を、日本語でまとめています。元の発表へのリンクを添えています。',
+  },
+  {
+    id: 'tools',
+    href: '/rob-run/tools',
+    label: 'ツール',
+    sub: 'コレクション表・デコーダー計算など',
+    description: 'ROB RUN のコレクション表、デコーダー計算、Shipments の費用計算などのツールです。計算はすべてブラウザの中で行います。',
+  },
+  {
+    id: 'items',
+    href: '/rob-run/items',
+    label: 'アイテム',
+    sub: 'アイテムの解説と比較',
+    description: 'ROB RUN のアイテムの解説です。値はゲーム内で確かめたもので、確認日とゲームのバージョンを添えています。',
+  },
+  {
+    id: 'guides',
+    href: '/rob-run/guides',
+    label: 'ガイド',
+    sub: '初心者向け・強盗・拠点',
+    description: 'ROB RUN の始め方、強盗、拠点づくりなどの攻略ガイドです。',
+  },
+  {
+    id: 'settings',
+    href: '/rob-run/settings',
+    label: '設定・デバイス',
+    sub: '有名プレイヤーの設定とデバイス',
+    description: 'ROB RUN の有名プレイヤーが公開している設定とデバイスを、出典と確認日を添えてまとめています。',
+  },
+];
+
+export function findSection(id: RobRunSectionId): RobRunSection {
+  const s = ROB_RUN_SECTIONS.find((x) => x.id === id);
+  if (!s) throw new Error(`ROB RUN の節が見つかりません: ${id}`);
+  return s;
+}

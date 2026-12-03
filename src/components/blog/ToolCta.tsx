@@ -18,7 +18,7 @@ export function ToolCta({
   return (
     <aside className="my-8 flex flex-col gap-4 rounded-xl border border-frame bg-panel p-5 sm:flex-row sm:items-center">
       <div className="min-w-0 flex-1">
-        <p className="mb-1 font-mono text-[11px] font-semibold tracking-[0.16em] text-accent">PC ANCHOR TOOL</p>
+        <p className="mb-1 font-mono text-[11px] font-semibold tracking-[0.16em] text-accent">PC TOOL</p>
         <p className="font-cond text-base font-bold">{title}</p>
         <p className="mt-1 text-sm leading-relaxed text-dim">{children}</p>
       </div>

@@ -7,7 +7,11 @@
  *
  * short は見出しやメニューで大きく出す短い名前。long は正式名で、見出しの下に小さく添える
  * （「見出しが長くて見にくい」への対応。2026-09-22 のデザインの作り直しで導入）。
+ *
+ * 2026-12-03（R1）: ヘッダーのメニューは ROB RUN の5つの節（MAIN_NAV）になった。
+ * TOOLS・TOOL_ORDER は旧コンテンツ（PC・fps のツール）のページが使っているので残している。
  */
+import { ROB_RUN_SECTIONS } from '@/content/rob-run/sections';
 
 export type SiteTool = {
   href: string;
@@ -78,60 +82,18 @@ export type NavLink = {
   section?: string;
 };
 
-/** ホーム。2026-11-09 からヘッダーではロゴがホームへのリンクを兼ね、スマホのメニューの先頭にだけ置く */
-export const HOME_NAV: NavLink = { href: '/', label: 'ホーム' };
-
 /**
- * ブログ（2026-10-13 追加）。2026-11-09 の全面再設計で、メニューでの名前を「PC選びのガイド」にした
- * （記事の中身＝ゲーミングPCの選び方に合わせた名前。URL は /blog のまま）
+ * 旧ブログ（2026-10-13 追加）。2026-12-03 からメニューには出さず、フッターの「PC・fps のツール（旧コンテンツ）」から入る。
+ * 名前はブログのページの見出しとパンくずで使っている
  */
 export const BLOG_NAV: NavLink = { href: '/blog', label: 'PC選びのガイド', sub: 'ゲーミングPCの選び方と解説' };
 
-export type NavGroup = { label: string; items: NavLink[] };
-
-/** サイトについての入口。メニューの「PC ANCHOR について」と、フッターで使う */
-export const SITE_INFO_NAV: NavLink[] = [
-  { href: '/about', label: 'このサイトについて・運営者', sub: '運営者と実測環境' },
-  { href: '/methodology', label: '算出方法', sub: '推定fpsと性能指数の計算のしかた' },
-  { href: '/changelog', label: '更新履歴', sub: 'データと計算の更新' },
-];
-
 /**
- * ヘッダーのメニュー（2026-11-09 の全面再設計。ユーザーの依頼の5項目）。
- *   1. PC診断・ツール   2. ゲーム別   3. GPU・CPUデータベース   4. PC選びのガイド（/blog。まとめではなく1つのリンク）
- *   5. PC ANCHOR について
- * 4 は NAV_LINK_AFTER_GROUPS として別に持つ（まとめではないため）。
- *
- * ゲームの項目は、対応しているゲームの一覧（src/lib/fps/games.ts）から作るので、引数で受け取る。
- * このファイルはヘッダーの部品（ブラウザで動く）からも読まれるため、計算の本体を含む games.ts をここで import しない。
- * 作るのはサーバー側の layout（src/app/layout.tsx）。
+ * ヘッダーのメニュー（2026-12-03・R1。ROB RUN の5つの節。ユーザーが承認した並び）。
+ * 中身は src/content/rob-run/sections.ts。旧コンテンツ（PC・fps）はメニューに出さない。
+ * ホームへはロゴから戻る。
  */
-export function mainNavGroups(gameLinks: NavLink[]): { before: NavGroup[]; after: NavGroup[] } {
-  return {
-    before: [
-      {
-        label: 'PC診断・ツール',
-        items: [
-          { href: TOOLS.fps.href, label: TOOLS.fps.short, sub: TOOLS.fps.long },
-          { href: TOOLS.build.href, label: TOOLS.build.short, sub: TOOLS.build.long },
-          { href: TOOLS.sensitivity.href, label: TOOLS.sensitivity.short, sub: TOOLS.sensitivity.long, section: 'その他のツール' },
-        ],
-      },
-      {
-        label: 'ゲーム別',
-        items: [...gameLinks, { href: TOOLS.games.href, label: 'ゲーム一覧', sub: TOOLS.games.long, section: 'すべてのゲーム' }],
-      },
-      {
-        label: 'GPU・CPUデータベース',
-        items: [
-          { href: '/gpu', label: 'GPU', sub: 'GPUスペック一覧' },
-          { href: '/cpu', label: 'CPU', sub: 'CPUスペック一覧' },
-        ],
-      },
-    ],
-    after: [{ label: 'PC ANCHOR について', items: SITE_INFO_NAV }],
-  };
-}
+export const MAIN_NAV: NavLink[] = ROB_RUN_SECTIONS.map((s) => ({ href: s.href, label: s.label, sub: s.sub }));
 
 /**
  * いま開いているページが、そのメニュー項目の中か（ヘッダーの下線とスマホのメニューの印に使う）。

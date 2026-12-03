@@ -17,7 +17,7 @@ const OG_IMAGE = {
   url: '/opengraph-image.jpg',
   width: 1200,
   height: 630,
-  alt: `${SITE.name}（PC ANCHOR）— ゲーミングPCとデバイスを、数字で選ぶ。`,
+  alt: `${SITE.name} — ROB RUN の攻略とツール（非公式）`,
 };
 
 export function pageMetadata({
@@ -28,7 +28,7 @@ export function pageMetadata({
   article,
   noindex = false,
 }: {
-  /** 検索結果に出る題名。absoluteTitle でなければ末尾に「｜PCアンカー」が付く */
+  /** 検索結果に出る題名。absoluteTitle でなければ末尾に「｜ゲームアンカー」が付く */
   title: string;
   description: string;
   /** このページの正規のパス（例: /gpu/geforce-rtx-5070）。canonical と og:url に使う */

@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: '更新履歴',
   description:
-    'PCアンカーの更新履歴です。対応ゲームの追加、ツールの追加、推定fpsの計算やページの内容の変更を、公開した日付とあわせて記録しています。',
+    'ゲームアンカーの更新履歴です。対応ゲームの追加、ツールの追加、推定fpsの計算やページの内容の変更を、公開した日付とあわせて記録しています。',
   path: '/changelog',
 });
 

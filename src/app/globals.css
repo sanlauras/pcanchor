@@ -54,7 +54,38 @@
    * 固定ヘッダーの高さ。ヘッダー自身と、その下に潜らせたくない
    * sticky 要素（右サイドの広告枠）の両方で使う。
    */
-  --header-h: 3.75rem;
+  /* 2026-12-03: ゲームアンカーのヘッダー（SiteHeader）に合わせた。スマホは1段（3.25rem＋線）、lg 以上は2段（下の @media） */
+  --header-h: 3.35rem;
+
+  /*
+   * ゲームアンカー（ROB RUN サイト）の配色（2026-12-03。見本の「B 夜の街の地図」をユーザーが選んだ）。
+   * 上の旧い変数（paper・ink など）は旧コンテンツ（PC・fps のページ）が使っているので残し、新しいページはこちらを使う。
+   * 濃い紺の地に、街灯のオレンジ（--lamp）を1色だけ差す。グラデーション・光・すりガラスは使わない（CLAUDE.md ルール8）。
+   *
+   * コントラスト（地 night / 帯 night-deep / 画像の枠 tile の上。AA は 4.5 以上）:
+   *   --fog       13.42 / 13.99 / 9.89   本文
+   *   --fog-dim    7.19 /  7.49 / 5.30   補足
+   *   --fog-mute   5.20 /  5.42 / 3.83   日付などの小さな文字。**tile の上には置かない**（見本の #6E7887 は 4.06 で足りず明るくした）
+   *   --lamp       8.65 /  9.01 / 6.37   見出しの小札・強調。lamp の面の上の文字は --night（8.65）
+   */
+  --night: #12161c;
+  --night-deep: #0e1116;
+  --night-soft: #1b2129;
+  --tile: #26303c;
+  --line: #2a323d;
+  --line-soft: #222a34;
+  --line-strong: #3a4553;
+  --fog: #d9dee5;
+  --fog-dim: #9aa4b1;
+  --fog-mute: #808a99;
+  --lamp: #f0a33a;
+}
+
+/* lg（1024px）以上のヘッダーは2段: ロゴと検索 3.5rem ＋ メニュー 2.5rem ＋ 線 */
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 6.15rem;
+  }
 }
 
 @theme inline {
@@ -75,6 +106,18 @@
   --color-cyan-soft: var(--cyan-soft);
   --color-caution: var(--caution);
   --color-caution-soft: var(--caution-soft);
+
+  --color-night: var(--night);
+  --color-night-deep: var(--night-deep);
+  --color-night-soft: var(--night-soft);
+  --color-tile: var(--tile);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+  --color-fog: var(--fog);
+  --color-fog-dim: var(--fog-dim);
+  --color-fog-mute: var(--fog-mute);
+  --color-lamp: var(--lamp);
 
   --shadow-glow: var(--glow);
 
@@ -104,12 +147,10 @@
 
 body {
   /*
-   * 上の方だけ、ほんのり青く光らせる（イメージ画像の奥行き）。
-   * no-repeat が無いと、この光が画面の高さごとに繰り返され、長いページで色の段差が出ていた（2026-09-30 に修正）
+   * 2026-12-03 のゲームアンカーへの作り直しで、地を --night の単色にした（上の青い光は外した。ルール8）。
+   * 文字の既定色は旧ページに合わせて --ink のまま。新しいページは text-fog を自分で付ける
    */
-  background:
-    radial-gradient(1200px 600px at 70% -10%, rgba(26, 111, 214, 0.16), transparent 70%) no-repeat,
-    var(--paper);
+  background: var(--night);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;

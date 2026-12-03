@@ -6,14 +6,15 @@
  * ここを変えれば canonical・sitemap・OGP がすべて追随する。
  */
 export const SITE = {
-  name: 'PCアンカー',
-  nameEn: 'PC Anchor',
-  tagline: 'ゲーミングPCの実測基準',
-  /** ヘッダーとフッターのロゴの下に添える文言（2026-09-30 ユーザーの指定） */
-  logoTagline: 'あなたのPCを、最高のパフォーマンスへ。',
+  // 2026-12-03 に「PCアンカー」から改名（ROB RUN の攻略・ツールサイトへの方向転換。ドメインは据え置き）
+  name: 'ゲームアンカー',
+  nameEn: 'Game Anchor',
+  tagline: 'ROB RUN の攻略とツール',
+  /** フッターのロゴの下に添える文言 */
+  logoTagline: 'ROB RUN の攻略とツール（非公式）',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pcanchor.jp',
   description:
-    'GPUとCPUを選ぶと、ゲームごとの推定fpsとボトルネックが分かります。モデル別の性能はメーカー公式スペックから自前で計算し、自前の実測を基準点にしています。',
+    'ROB RUN のアップデート情報、アイテム、設定とデバイス、コレクション表やデコーダー計算などのツールを日本語でまとめた非公式サイトです。データはゲーム内で確かめた値と公式の発表だけを使っています。',
 } as const;
 
 /**

@@ -39,7 +39,7 @@ export default function NotFound() {
   return (
     <main className="mx-auto max-w-[1240px] px-5">
       {/* 404 の題名（2026-11-09 段階6）。理由は DocumentTitle.tsx。noindex は Next.js が自動で付ける（out/404.html で確認済み） */}
-      <DocumentTitle title="ページが見つかりません｜PCアンカー" />
+      <DocumentTitle title="ページが見つかりません｜ゲームアンカー" />
       <header className="border-b border-frame pt-14 pb-8">
         <p className="mb-3 font-mono text-[11px] tracking-[0.18em] text-signal uppercase">
           404 NOT FOUND

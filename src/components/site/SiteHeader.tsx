@@ -1,0 +1,56 @@
+import Link from 'next/link';
+import { ROB_RUN_STATUS } from '@/content/rob-run/status';
+import { MAIN_NAV } from '@/lib/nav';
+import { searchEntries } from '@/lib/search-index';
+import { SITE } from '@/lib/site';
+import { DesktopNav, MobileNav } from './SiteNav';
+import { SiteSearch } from './SiteSearch';
+
+/**
+ * ヘッダー（2026-12-03・R1。承認された配置: 1段目にロゴと検索窓、2段目にメニュー、その下に細い状況の帯）。
+ *
+ * スクロールしても上に残す。高さは --header-h（globals.css）と合わせる。旧ページの sticky な部品もこの値を使う。
+ * スマホの幅ではロゴと「メニュー」だけの1段にし、検索窓はメニューの中に入れる。
+ * 背景のぼかし（すりガラス）は使わない（CLAUDE.md ルール8）。
+ */
+export function SiteHeader() {
+  const search = searchEntries();
+  return (
+    <header className="sticky top-0 z-20 border-b border-line bg-night text-fog">
+      <div className="relative mx-auto flex h-13 max-w-[1240px] items-center gap-5 px-5 lg:h-14">
+        <Link href="/" className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-wide">
+          <span aria-hidden className="size-3 bg-lamp" />
+          {SITE.name}
+        </Link>
+        <SiteSearch entries={search} className="hidden w-full max-w-md lg:block" />
+        <MobileNav items={MAIN_NAV} search={search} />
+      </div>
+      <DesktopNav items={MAIN_NAV} />
+    </header>
+  );
+}
+
+/**
+ * ヘッダーの下の細い帯。値があるものだけ出し、1つも無ければ何も出さない（数字を作らない。ルール2）。
+ * スクロールに付いてこない（ヘッダーの外に置く）。
+ */
+export function StatusStrip() {
+  const { gameVersion, dataCheckedAt } = ROB_RUN_STATUS;
+  const items = [
+    gameVersion && { label: 'ゲームのバージョン', value: gameVersion },
+    dataCheckedAt && { label: 'データ最終確認', value: dataCheckedAt },
+  ].filter((x): x is { label: string; value: string } => Boolean(x));
+  if (items.length === 0) return null;
+
+  return (
+    <div className="border-b border-line bg-night-deep text-xs text-fog-dim">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap gap-x-6 gap-y-1 px-5 py-2">
+        {items.map((it) => (
+          <span key={it.label}>
+            {it.label} <span className="font-mono text-fog">{it.value}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}

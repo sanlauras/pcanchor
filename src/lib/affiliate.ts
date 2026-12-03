@@ -43,7 +43,7 @@ export function hasAmazonTag(): boolean {
 
 /** 規約で指定された開示文。文言を勝手に変えないこと */
 export const AMAZON_DISCLOSURE =
-  'Amazonのアソシエイトとして、PCアンカーは適格販売により収入を得ています。';
+  'Amazonのアソシエイトとして、ゲームアンカーは適格販売により収入を得ています。';
 
 /**
  * 検索語はモデル名だけにする。
