@@ -8,7 +8,7 @@
  * short は見出しやメニューで大きく出す短い名前。long は正式名で、見出しの下に小さく添える
  * （「見出しが長くて見にくい」への対応。2026-09-22 のデザインの作り直しで導入）。
  *
- * 2026-12-03（R1）: ヘッダーのメニューは ROB RUN の5つの節（MAIN_NAV）になった。
+ * 2026-12-03（R1）: ヘッダーのメニューは ホーム＋ROB RUN の5つの節（MAIN_NAV）になった。
  * TOOLS・TOOL_ORDER は旧コンテンツ（PC・fps のツール）のページが使っているので残している。
  */
 import { ROB_RUN_SECTIONS } from '@/content/rob-run/sections';
@@ -93,7 +93,11 @@ export const BLOG_NAV: NavLink = { href: '/blog', label: 'PC選びのガイド',
  * 中身は src/content/rob-run/sections.ts。旧コンテンツ（PC・fps）はメニューに出さない。
  * ホームへはロゴから戻る。
  */
-export const MAIN_NAV: NavLink[] = ROB_RUN_SECTIONS.map((s) => ({ href: s.href, label: s.label, sub: s.sub }));
+/** 先頭はホーム（2026-12-03 ユーザーの要望で追加）。そのあとに ROB RUN の5つの節 */
+export const MAIN_NAV: NavLink[] = [
+  { href: '/', label: 'ホーム', sub: 'ROB RUN の攻略とツール' },
+  ...ROB_RUN_SECTIONS.map((s) => ({ href: s.href, label: s.label, sub: s.sub })),
+];
 
 /**
  * いま開いているページが、そのメニュー項目の中か（ヘッダーの下線とスマホのメニューの印に使う）。

@@ -215,3 +215,16 @@ body {
     font-weight: 600;
   }
 }
+
+/*
+ * コレクション表の品を置く地（2026-12-03）。盗品を並べる作業台のマットのイメージで、夜の地に細い方眼。
+ * 線は2色の境目をくっきり引くだけで、ぼかし・光の表現には使わない（CLAUDE.md ルール8）。
+ */
+.loot-mat {
+  background-color: var(--night-deep);
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 9px 9px;
+  background-position: -1px -1px;
+}

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { AMAZON_DISCLOSURE, hasAmazonTag } from '@/lib/affiliate';
 import { SITE } from '@/lib/site';
+import { Logo } from './Logo';
 
 /**
  * フッター（2026-12-03・R1）。
@@ -32,9 +33,9 @@ export function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-line bg-night-deep text-xs text-fog-dim">
       <div className="mx-auto max-w-[1240px] px-5 py-8">
-        <p className="mb-1 flex items-center gap-2 text-sm font-bold text-fog">
-          <span aria-hidden className="size-2.5 bg-lamp" />
-          {SITE.name}
+        <p className="mb-2 text-fog">
+          <Logo className="h-5 w-auto" />
+          <span className="sr-only">{SITE.name}</span>
         </p>
         <p className="mb-5">
           ROB RUN の非公式ファンサイトです。開発元の Kefir とは関係ありません。ゲーム名・ゲーム内の名称は各権利者のものです。

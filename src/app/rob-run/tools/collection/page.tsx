@@ -1,0 +1,93 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { CollectionTool } from '@/components/rob-run/CollectionTool';
+import { COLLECTION_SETS, COLLECTION_SOURCE, ITEM_IMAGE_CREDIT, TIERS } from '@/content/rob-run/collections';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'ROB RUN コレクション表｜全34セットの必要な品と報酬をチェック',
+  description:
+    'ROB RUN のコレクションテーブルの全34セット（基本・追加・特別・ユニーク）を、品の画像つきで並べました。持っている品を押すとセットの完成数と受け取れる報酬が分かり、次に探すべき品も出ます。',
+  path: '/rob-run/tools/collection',
+});
+
+/*
+ * コレクション表のツール（2026-12-03）。データは src/content/rob-run/collections.ts（コミュニティ情報・未確認）。
+ * 説明文はこのサイトで書いたもの。他サイトの文章・訳は使わない（CLAUDE.md ルール6）。
+ */
+
+const h2 = 'mb-3 text-lg font-bold text-fog';
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+export default function CollectionPage() {
+  return (
+    <main className="mx-auto max-w-[1240px] px-5 text-fog">
+      <nav aria-label="パンくず" className="pt-5 text-xs text-fog-mute">
+        <Link href="/" className="hover:text-fog">
+          ホーム
+        </Link>
+        <span aria-hidden> › </span>
+        <Link href="/rob-run/tools" className="hover:text-fog">
+          ツール
+        </Link>
+        <span aria-hidden> › </span>
+        <span>コレクション表</span>
+      </nav>
+
+      <header className="pt-4 pb-6">
+        <h1 className="text-2xl font-bold">コレクション表</h1>
+        <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
+          コレクションテーブルの{COLLECTION_SETS.length}セットを、必要な品の画像つきで並べました。持っている品を押すと印が付き、セットの完成数と、密輸業者に売ったときの報酬の合計が出ます。×10 のような数の要る品は −／＋ で数えられます。
+        </p>
+        <p className="mt-2 text-xs text-fog-mute">
+          中身はコミュニティ情報で、まだゲーム内で1つずつ確かめてはいません（確認日 {COLLECTION_SOURCE.checkedAt}）。アップデートで変わることがあります。
+        </p>
+      </header>
+
+      <CollectionTool />
+
+      <div className="max-w-[720px] space-y-10 py-12 text-sm leading-relaxed text-fog-dim">
+        <section>
+          <h2 className={h2}>コレクションの仕組み</h2>
+          <p>
+            拠点に置いたコレクションテーブルに、セットの品をすべて納めると、そのセットが1つの木箱に変わります。木箱は密輸業者（Smuggler）が買い取ってくれます。段ごとの木箱と買い取り額は次のとおりです。
+          </p>
+          <ul className="my-3 space-y-1">
+            {TIERS.map((t) => (
+              <li key={t.id} className="border-l-2 border-line-strong pl-3">
+                {t.name}（{t.en}）：{t.crate}・<span className="font-mono">{money(t.price)}</span>
+                {t.unlock ? `・${t.unlock}` : ''}
+              </li>
+            ))}
+          </ul>
+          <p>
+            基本と追加のセットは、名前の付いた品3つと、酒類や車の部品のような種類ごとの品10個でできています。特別とユニークのセットは、珍しい品3つが中心です。神像のように2つのセットで使う品は、このツールではセットごとに別々に数えます。
+          </p>
+        </section>
+
+        <section>
+          <h2 className={h2}>使い方のこつ</h2>
+          <ul className="space-y-2">
+            <li className="border-l-2 border-line-strong pl-3">「次に探すもの」は、あと1つで完成するセットが多い品ほど上に出ます。強盗の前に見ておくと、持ち帰る物を選びやすくなります。</li>
+            <li className="border-l-2 border-line-strong pl-3">ゲームは日本語に対応していないので、品の英語名も添えています。検索は日本語でも英語でもできます。</li>
+            <li className="border-l-2 border-line-strong pl-3">印はこのブラウザの中にだけ保存され、どこにも送信されません。ワイプの後は「チェックをすべて消す」で空にしてください。</li>
+          </ul>
+        </section>
+
+        <section className="text-xs text-fog-mute">
+          <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>
+          <ul className="space-y-1">
+            <li>
+              セットの中身:{' '}
+              <a href={COLLECTION_SOURCE.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
+                {COLLECTION_SOURCE.title}
+              </a>
+              （確認日 {COLLECTION_SOURCE.checkedAt}。{COLLECTION_SOURCE.note}）。日本語の名前と説明はこのサイトで書いたものです。
+            </li>
+            <li>{ITEM_IMAGE_CREDIT}</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  );
+}

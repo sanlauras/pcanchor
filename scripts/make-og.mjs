@@ -9,7 +9,7 @@
  *
  * 2026-12-03（R1）にゲームアンカー向けに作り直した。
  * 以前の画像は画像生成AIで作った背景の写真を敷いていたが、CLAUDE.md ルール8（生成画像を使わない）に合わせて外し、
- * サイトと同じ地の色と街灯のオレンジの四角、文字だけにした。
+ * サイトと同じ地の色と、ロゴ（錨の線画＋Dela Gothic One）、文字だけにした。
  * 作り直すのは、サイト名・キャッチコピー・配色を変えたときだけ。
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -40,6 +40,13 @@ const LAMP = '#f0a33a';
  * 日本語は Google Fonts の CSS API がサブセット（欧文のみ）を返すため、リポジトリから直接取る。
  */
 const FONTS = [
+  {
+    // ロゴの書体（2026-12-03 ロゴ案A）
+    file: 'dela-gothic-one.ttf',
+    url: 'https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf',
+    name: 'Dela',
+    weight: 400,
+  },
   {
     file: 'biz-udpgothic-bold.ttf',
     url: 'https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf',
@@ -82,8 +89,18 @@ async function main() {
     { width: OUT_W, height: OUT_H, flexDirection: 'column', backgroundColor: NIGHT, fontFamily: 'BizUD' },
     [
       box('main', { flex: 1, flexDirection: 'column', justifyContent: 'center', paddingLeft: 88, paddingRight: 88 }, [
-        box('logo', { alignItems: 'center', color: FOG, fontSize: 84 }, [
-          h('div', { key: 'sq', style: { width: 44, height: 44, backgroundColor: LAMP, marginRight: 28 } }),
+        // ロゴ。錨の線画はサイトのロゴ（src/components/site/Logo.tsx）と同じ形
+        box('logo', { alignItems: 'center', color: FOG, fontSize: 84, fontFamily: 'Dela' }, [
+          h(
+            'svg',
+            { key: 'anchor', width: 96, height: 96, viewBox: '0 0 32 32', style: { marginRight: 28 } },
+            h('g', { fill: 'none', stroke: LAMP, strokeWidth: 2.9, strokeLinecap: 'square' }, [
+              h('circle', { key: 'c', cx: 16, cy: 6, r: 2.8 }),
+              h('path', { key: 'v', d: 'M16 9v18' }),
+              h('path', { key: 'h', d: 'M10 13.5h12' }),
+              h('path', { key: 'a', d: 'M5 18c0 6 5 9 11 9s11-3 11-9' }),
+            ]),
+          ),
           h('div', { key: 'name' }, 'ゲームアンカー'),
         ]),
         box('tag', { marginTop: 30, color: FOG, fontSize: 40 }, 'ROB RUN の攻略とツール'),

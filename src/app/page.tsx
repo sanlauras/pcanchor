@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { FactChips } from '@/components/rob-run/FactChips';
 import { ArticleRow, ImageTile, Label, ToolButton, ToolTile } from '@/components/rob-run/parts';
+import { WipeNow } from '@/components/rob-run/WipeNow';
 import { articleHref, articlesNewestFirst, ROB_RUN_ARTICLES } from '@/content/rob-run/articles';
 import { ROB_RUN_SECTIONS } from '@/content/rob-run/sections';
 import { ROB_RUN_TOOLS } from '@/content/rob-run/tools';
@@ -44,12 +46,23 @@ export default function Home() {
 
   return (
     <main className="mx-auto max-w-[1240px] text-fog lg:px-5">
+      {/*
+        上部（2026-12-03・R2）: 左に見出し・紹介文・公式の事実の札、右に新サーバーとワイプの残り時間。
+        紹介文の事実は facts.ts と同じ公式の出典（札の「出典と確認日」）。
+      */}
+      <section className="grid gap-6 border-b border-line px-5 py-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:px-0">
+        <div>
+          <h1 className="text-[clamp(1.75rem,4.5vw,2.6rem)] leading-tight font-bold">ROB RUN（ロブラン）の攻略とツール</h1>
+          <p className="mt-3 mb-5 max-w-[62ch] text-sm leading-relaxed text-fog-dim">
+            ROB RUN は Kefir が Steam で 2026年11月4日に早期アクセスを始めた、基本無料の強盗ゲームです。ゲームは日本語に対応していないので、アップデートの内容を日本語でまとめ、新サーバーとワイプの時刻、コレクション表やデコーダー計算などのツールを置いています。数値は公式の発表とゲーム内で確かめたものだけを使い、確かめた日を添えます。
+          </p>
+          <FactChips />
+        </div>
+        <WipeNow />
+      </section>
+
       <div className={hasSide ? 'lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}>
         <div className={`px-5 py-6 lg:pl-0 ${hasSide ? 'lg:border-r lg:border-line lg:pr-6' : 'lg:max-w-[820px] lg:pr-0'}`}>
-          <h1 className="text-xl font-bold">ROB RUN の攻略とツール</h1>
-          <p className="mt-1.5 mb-7 max-w-[60ch] text-sm leading-relaxed text-fog-dim">
-            アップデートの日本語まとめと、コレクション表やデコーダー計算などのツールを置いています。数値はゲーム内で確かめたものと公式の発表だけを使い、確かめた日を添えます。
-          </p>
 
           {latestUpdate && (
             <section className="mb-8">

@@ -3,6 +3,7 @@ import { ROB_RUN_STATUS } from '@/content/rob-run/status';
 import { MAIN_NAV } from '@/lib/nav';
 import { searchEntries } from '@/lib/search-index';
 import { SITE } from '@/lib/site';
+import { Logo } from './Logo';
 import { DesktopNav, MobileNav } from './SiteNav';
 import { SiteSearch } from './SiteSearch';
 
@@ -18,9 +19,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-night text-fog">
       <div className="relative mx-auto flex h-13 max-w-[1240px] items-center gap-5 px-5 lg:h-14">
-        <Link href="/" className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-wide">
-          <span aria-hidden className="size-3 bg-lamp" />
-          {SITE.name}
+        <Link href="/" className="flex shrink-0 items-center hover:opacity-85">
+          <Logo className="h-6 w-auto lg:h-[26px]" />
+          <span className="sr-only">{SITE.name}</span>
         </Link>
         <SiteSearch entries={search} className="hidden w-full max-w-md lg:block" />
         <MobileNav items={MAIN_NAV} search={search} />

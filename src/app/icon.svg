@@ -1,9 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <!--
-    2026-12-03（R1）ゲームアンカーのロゴ。ヘッダーの「■ ゲームアンカー」の四角と同じ形。
-    地は night（#12161c）、四角は街灯のオレンジ lamp（#f0a33a。地の上で 8.65:1）。
+    2026-12-03 ロゴ案A（錨の線画）。ヘッダーのロゴの錨と同じ形（src/components/site/Logo.tsx の ANCHOR_PATHS）。
+    地は night（#12161c）、錨は街灯のオレンジ lamp（#f0a33a。地の上で 8.65:1）。
+    小さく表示しても線が消えないよう、ロゴより少し太い線にしている。
     変えたら npm run favicon と node scripts/make-logo.mjs を実行し直すこと。
   -->
   <rect width="32" height="32" rx="6" fill="#12161c"/>
-  <rect x="9" y="9" width="14" height="14" fill="#f0a33a"/>
+  <g fill="none" stroke="#f0a33a" stroke-width="3.2" stroke-linecap="square">
+    <circle cx="16" cy="6.5" r="2.6"/>
+    <path d="M16 9.5v17"/>
+    <path d="M10.5 14h11"/>
+    <path d="M5.5 18.5c0 5.5 4.6 8.2 10.5 8.2s10.5-2.7 10.5-8.2"/>
+  </g>
 </svg>
