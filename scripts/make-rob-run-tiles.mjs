@@ -71,42 +71,66 @@ await tile(
   { cols: 5, oy: -20 },
 );
 
-// デコーダー計算: ユーザーがくれた図（デコーダーのアイコンが 3×4 に並んだもの・assets/rob-run/decoder-cover.png）を、
-// 3列は丸ごと残し、上下の行を半分ずつ切って 16:9 にする（2026-12-03）
-await sharp('assets/rob-run/decoder-cover.png')
-  .extract({ left: 0, top: 23, width: 454, height: 255 })
-  .resize(W, H, { kernel: 'lanczos3' })
-  .png({ compressionLevel: 9 })
-  .toFile('public/rob-run/tiles/decoder.png');
-console.log('public/rob-run/tiles/decoder.png');
+// タイルは置き場所で形が変わり、どれも下に名前の帯が重なる（2026-12-03 ユーザー指摘で作り直し）。
+// 960×540 のうち、いつも見えるのはおおよそ次の帯:
+//   トップの大きいタイル y 36〜414 ／ ツール一覧 y 77〜353 ／ トップの小さいタイル y 157〜292
+// 中身はこの帯に収まるように置く。
 
-// コレクションテーブル チェックリスト: ユーザーがくれた2枚（ゲーム内のコレクション画面のスクショと、箱のアイコン）を組む（2026-12-03）。
-// 右に画面、左下に箱を少し重ねる。箱のまわりは地の色で縁取って、画面と分ける。
-  // タイルは横長に切られ、下に名前の帯が重なるので、2枚は小さめにして上寄せにする
+// デコーダー計算: ユーザーがくれた図（同じデコーダーのマスが 3×4 に並んだもの・assets/rob-run/decoder-cover.png）から
+// マスを1つ切り出して敷き詰め直す。1行の高さを 135 にして、トップの小さいタイルの帯（y 157〜292）にちょうど1行が入るようにする
 {
-  const rounded = (w, h, r) => Buffer.from(`<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" fill="#fff"/></svg>`);
-  const sh = 262;
-  const sw = Math.round((483 * sh) / 356);
-  const screen = await sharp('assets/rob-run/collection-cover-screen.png')
-    .resize(sw, sh, { kernel: 'lanczos3' })
-    .composite([{ input: rounded(sw, sh, 10), blend: 'dest-in' }])
+  const ch = 135;
+  const cell = await sharp('assets/rob-run/decoder-cover.png')
+    .extract({ left: 151, top: 75, width: 151, height: 76 })
+    .resize({ height: ch, kernel: 'lanczos3' })
     .png()
     .toBuffer();
-  const bs = 172;
-  const ring = 8;
+  const { width: cw } = await sharp(cell).metadata();
+  const top0 = 157 - ch * 2; // 帯の行（3行目）が y 157 から始まるよう、2行上から敷く
+  const cols = Math.ceil(W / cw) + 1;
+  const left0 = Math.round((W - cols * cw) / 2);
+  const layers = [];
+  for (let r = 0; top0 + r * ch < H; r++) {
+    for (let c = 0; c < cols; c++) layers.push({ x: left0 + c * cw, y: top0 + r * ch });
+  }
+  // composite は画面の外に出る位置を置けないので、余白つきの大きい画像に敷いてから切り出す
+  const pad = Math.max(cw, ch) * 2;
+  const big = await sharp({ create: { width: W + pad * 2, height: H + pad * 2, channels: 4, background: `rgb(${NIGHT_DEEP})` } })
+    .composite(layers.map((l) => ({ input: cell, left: l.x + pad, top: l.y + pad })))
+    .png()
+    .toBuffer();
+  await sharp(big).extract({ left: pad, top: pad, width: W, height: H }).png({ compressionLevel: 9 }).toFile('public/rob-run/tiles/decoder.png');
+  console.log('public/rob-run/tiles/decoder.png');
+}
+
+// コレクションテーブル チェックリスト: ユーザーがくれた2枚（ゲーム内のコレクション画面のスクショと、箱のアイコン）を組む。
+// 画面は上の見出し・段の切り替え・1行目の品だけを残して横長にし、大きく置く。左に箱を少し重ね、地の色で縁取って分ける
+{
+  const rounded = (w, h, r) => Buffer.from(`<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" fill="#fff"/></svg>`);
+  const cropH = 210;
+  const sh = 268;
+  const sw = Math.round((483 * sh) / cropH);
+  const screen = await sharp('assets/rob-run/collection-cover-screen.png')
+    .extract({ left: 0, top: 0, width: 483, height: cropH })
+    .resize(sw, sh, { kernel: 'lanczos3' })
+    .composite([{ input: rounded(sw, sh, 12), blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+  const bs = 212;
+  const ring = 9;
   const box = await sharp('assets/rob-run/collection-cover-box.png')
     .resize(bs, bs, { kernel: 'lanczos3' })
-    .composite([{ input: rounded(bs, bs, 18), blend: 'dest-in' }])
+    .composite([{ input: rounded(bs, bs, 22), blend: 'dest-in' }])
     .png()
     .toBuffer();
   const ringImg = Buffer.from(
-    `<svg width="${bs + ring * 2}" height="${bs + ring * 2}"><rect width="100%" height="100%" rx="${18 + ring}" fill="rgb(${NIGHT_DEEP})"/></svg>`,
+    `<svg width="${bs + ring * 2}" height="${bs + ring * 2}"><rect width="100%" height="100%" rx="${22 + ring}" fill="rgb(${NIGHT_DEEP})"/></svg>`,
   );
-  const overlap = 28;
+  const overlap = 44;
   const bx = Math.round((W - (bs + sw - overlap)) / 2);
   const sx = bx + bs - overlap;
-  const sy = 80;
-  const by = sy + sh - bs - 6;
+  const sy = 82;
+  const by = sy + Math.round((sh - bs) / 2) + 14;
   await sharp({ create: { width: W, height: H, channels: 4, background: `rgb(${NIGHT_DEEP})` } })
     .composite([
       { input: screen, left: sx, top: sy },
