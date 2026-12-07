@@ -51,8 +51,10 @@ export const ROB_RUN_TOOLS: RobRunTool[] = [
     href: '/rob-run/tools/shipments',
     name: 'Shipments の費用',
     note: '研究と購入の合計',
-    description: 'Shipments の研究費用と購入費用を足し合わせ、目当ての物までにかかるお金を計算します。',
-    ready: false,
+    description:
+      'Shipments の研究171件を分野ごとの木で並べ、欲しい物までの研究費・購入費の合計、研究の順番、必要な店のティアと刑期を出します。',
+    ready: true,
+    image: '/rob-run/tiles/shipments.png',
     size: 'small',
   },
   {

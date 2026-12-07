@@ -2,7 +2,7 @@
  * ROB RUN のタイル（表紙）の図を作る（2026-12-03）。画像を足したり並びを変えたら手で実行する: node scripts/make-rob-run-tiles.mjs
  * 許可を得たアイテムの切り抜き（public/rob-run/items。半透明の部分は無地にしてある）を、レア度の色の無地のマスに並べる。
  * 色は globals.css の --rarity-* と同じ値を、地の色に 30% 混ぜて使う。方眼や線は入れない（2026-12-03 ユーザー指摘）。
- * 出力: public/rob-run/tiles/collection.png（コレクションテーブル チェックリスト。ユーザーがくれた2枚の画像から作る）・items.png（アイテムの売値一覧）・decoder.png（デコーダー計算）
+ * 出力: public/rob-run/tiles/collection.png（コレクションテーブル チェックリスト。ユーザーがくれた2枚の画像から作る）・items.png（アイテムの売値一覧）・decoder.png（デコーダー計算）・shipments.png（Shipments の費用）
  */
 import { mkdirSync } from 'node:fs';
 import sharp from 'sharp';
@@ -140,4 +140,44 @@ await tile(
     .png({ compressionLevel: 9 })
     .toFile('public/rob-run/tiles/collection.png');
   console.log('public/rob-run/tiles/collection.png');
+}
+
+// Shipments の費用: 車の研究の道すじ（Fukurou Tensa → Royal E → Longhorn Wild → Buletti Soltempra）を、
+// レア度の色のマスと矢印で1列に並べる（2026-12-04）。トップの小さいタイルの帯（y 157〜292）に収まる高さにする
+{
+  const chain = [
+    { id: 'fukurou_tensa', rarity: 'uncommon' },
+    { id: 'royal_e', rarity: 'epic' },
+    { id: 'longhorn_wild', rarity: 'legendary' },
+    { id: 'buletti_soltempra', rarity: 'exotic' },
+  ];
+  const cw = 168;
+  const chh = 118;
+  const arrow = 46;
+  const left0 = Math.round((W - (chain.length * cw + (chain.length - 1) * arrow)) / 2);
+  const top = 225 - chh / 2;
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%" fill="rgb(${NIGHT_DEEP})"/>`;
+  chain.forEach((c, i) => {
+    const x = left0 + i * (cw + arrow);
+    svg += `<rect x="${x}" y="${top}" width="${cw}" height="${chh}" rx="8" fill="${mix(RARITY[c.rarity])}"/>`;
+    if (i < chain.length - 1) {
+      const ax = x + cw + 10;
+      const ay = top + chh / 2;
+      svg += `<path d="M${ax} ${ay} H${ax + arrow - 22} M${ax + arrow - 30} ${ay - 8} L${ax + arrow - 20} ${ay} L${ax + arrow - 30} ${ay + 8}" stroke="${LAMP}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+  });
+  svg += '</svg>';
+  const layers = await Promise.all(
+    chain.map(async (c, i) => {
+      const buf = await sharp(`assets/rob-run/shipments-original/${c.id}.webp`)
+        .resize({ width: cw - 24, height: chh - 24, fit: 'inside', kernel: 'lanczos3' })
+        .png()
+        .toBuffer();
+      const { width, height } = await sharp(buf).metadata();
+      const x = left0 + i * (cw + arrow);
+      return { input: buf, left: Math.round(x + (cw - width) / 2), top: Math.round(top + (chh - height) / 2) };
+    }),
+  );
+  await sharp(Buffer.from(svg)).composite(layers).png({ compressionLevel: 9 }).toFile('public/rob-run/tiles/shipments.png');
+  console.log('public/rob-run/tiles/shipments.png');
 }
