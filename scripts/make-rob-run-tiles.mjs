@@ -2,7 +2,7 @@
  * ROB RUN のタイル（表紙）の図を作る（2026-12-03）。画像を足したり並びを変えたら手で実行する: node scripts/make-rob-run-tiles.mjs
  * 許可を得たアイテムの切り抜き（public/rob-run/items。半透明の部分は無地にしてある）を、レア度の色の無地のマスに並べる。
  * 色は globals.css の --rarity-* と同じ値を、地の色に 30% 混ぜて使う。方眼や線は入れない（2026-12-03 ユーザー指摘）。
- * 出力: public/rob-run/tiles/collection.png（コレクションテーブル チェックリスト。ユーザーがくれた2枚の画像から作る）・items.png（アイテムの売値一覧）・decoder.png（デコーダー計算）・shipments.png（Shipments の費用）
+ * 出力: public/rob-run/tiles/collection.png（コレクションテーブル チェックリスト。ユーザーがくれた2枚の画像から作る）・items.png（アイテムの売値一覧）・decoder.png（デコーダー計算）・shipments.png（Shipments の費用）・keys.png（鍵と金庫の地図）
  */
 import { mkdirSync } from 'node:fs';
 import sharp from 'sharp';
@@ -180,4 +180,49 @@ await tile(
   );
   await sharp(Buffer.from(svg)).composite(layers).png({ compressionLevel: 9 }).toFile('public/rob-run/tiles/shipments.png');
   console.log('public/rob-run/tiles/shipments.png');
+}
+
+// 鍵と金庫の地図: 3色の鍵（金庫の鍵・部屋の鍵・カードキー）→ Mini Drill ×2 を1列に並べる（2026-12-07）。
+// 鍵の切り抜きは 48px と小さいので 2倍までにとどめる。トップの小さいタイルの帯（y 157〜292）に収める
+{
+  const keys = [
+    { file: 'assets/rob-run/keys-original/safe-key-strip-club.webp', rarity: 'uncommon' },
+    { file: 'assets/rob-run/keys-original/room-key-pharmacy-downtown.webp', rarity: 'epic' },
+    { file: 'assets/rob-run/keys-original/keycard.webp', rarity: 'legendary' },
+  ];
+  const cw = 118;
+  const chh = 118;
+  const gap = 12;
+  const arrow = 56;
+  const drillW = 250;
+  const total = keys.length * cw + (keys.length - 1) * gap + arrow + drillW;
+  const left0 = Math.round((W - total) / 2);
+  const top = 225 - chh / 2;
+  const drillX = left0 + keys.length * cw + (keys.length - 1) * gap + arrow;
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%" fill="rgb(${NIGHT_DEEP})"/>`;
+  keys.forEach((k, i) => {
+    svg += `<rect x="${left0 + i * (cw + gap)}" y="${top}" width="${cw}" height="${chh}" rx="8" fill="${mix(RARITY[k.rarity])}"/>`;
+  });
+  const ax = left0 + keys.length * cw + (keys.length - 1) * gap + 12;
+  const ay = top + chh / 2;
+  svg += `<path d="M${ax} ${ay} H${ax + arrow - 22} M${ax + arrow - 30} ${ay - 8} L${ax + arrow - 20} ${ay} L${ax + arrow - 30} ${ay + 8}" stroke="${LAMP}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  svg += `<rect x="${drillX}" y="${top}" width="${drillW}" height="${chh}" rx="8" fill="${mix(RARITY.epic, 0.16)}" stroke="${LAMP}" stroke-width="3"/>`;
+  svg += '</svg>';
+  const layers = await Promise.all(
+    keys.map(async (k, i) => {
+      const buf = await sharp(k.file).resize({ height: 96, kernel: 'lanczos3' }).png().toBuffer();
+      const { width, height } = await sharp(buf).metadata();
+      return { input: buf, left: Math.round(left0 + i * (cw + gap) + (cw - width) / 2), top: Math.round(top + (chh - height) / 2) };
+    }),
+  );
+  const drill = await sharp('assets/rob-run/shipments-original/mini_drill_1.webp').resize({ height: 92, kernel: 'lanczos3' }).png().toBuffer();
+  const { width: dw, height: dh } = await sharp(drill).metadata();
+  const step = Math.min(dw + 10, (drillW - 20 - dw));
+  const dx0 = Math.round(drillX + (drillW - (dw + step)) / 2);
+  layers.push(
+    { input: drill, left: dx0, top: Math.round(top + (chh - dh) / 2) },
+    { input: drill, left: dx0 + step, top: Math.round(top + (chh - dh) / 2) },
+  );
+  await sharp(Buffer.from(svg)).composite(layers).png({ compressionLevel: 9 }).toFile('public/rob-run/tiles/keys.png');
+  console.log('public/rob-run/tiles/keys.png');
 }

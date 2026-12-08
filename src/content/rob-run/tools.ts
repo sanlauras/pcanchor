@@ -58,6 +58,17 @@ export const ROB_RUN_TOOLS: RobRunTool[] = [
     size: 'small',
   },
   {
+    id: 'keys',
+    href: '/rob-run/tools/keys',
+    name: '鍵と金庫の地図',
+    note: '要るドリルの数',
+    description:
+      '鍵32本がどの建物の扉を開けるかを地区ごとに並べ、持っている鍵を押すと、行く建物の大きな金庫の数と、持っていく Mini Drill の本数・額を出します。',
+    ready: true,
+    image: '/rob-run/tiles/keys.png',
+    size: 'small',
+  },
+  {
     id: 'players',
     href: '/rob-run/tools/players',
     name: '同接の推移',
