@@ -1808,6 +1808,22 @@ Steam ストアの API（appdetails）と Steam ニュースの API（GetNewsFor
 ### 雰囲気と文言（ユーザー指定）
 AI が作ったと一目で分かる雰囲気・文言にしない。具体的な決まりは CLAUDE.md ルール8。
 
+### 同時接続の推移（2026-12-09・R4）
+- 出すのは Steam 全体の人数だけ。**自分で取った値だけ**を使い、SteamDB などのグラフ・数値は使わない。記録は取り始めた日から（発売直後の推移は持っていない。ページにそう書いた）
+- 取得元: Steam Web API `ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=4262460`。キー不要。返り値は `{"response":{"player_count":…,"result":1}}`
+  - 公式の説明: Steam に接続せずに遊んでいる人は数えない
+- 利用規約（https://steamcommunity.com/dev/apiterms ・2026-12-09 確認）:
+  - 1日10万回まで（こちらは10分ごとで1日144回）
+  - Valve との関係をほのめかさない。ページに「Steam は Valve の登録商標・Valve・Kefir とは関係なし」と書いた
+  - Valve へのリンクに nofollow を付けない
+- 仕組み: Cloudflare Worker `workers/players/`（サイトとは別にデプロイ）
+  - 10分ごとの Cron で取得し、D1（`gameanchor-players`、表 `samples(ts, players)`）に1行足す
+  - 取れなかった回は保存しない。グラフでは線を切る（数字を作らない）
+  - `GET /api/players?days=N`（1〜90日）で `[時刻（UTC 秒）, 人数]` の並びを返す。5分キャッシュ。キャッシュの鍵は日数だけ
+  - サイトと同じ `pcanchor.jp/api/players*` に Worker のルートを置く
+  - ローカルでは `.claude/launch.json` の players-worker（ポート 8788）で動かし、サイトはそこから読む（`src/lib/rob-run/players.ts` の `PLAYERS_API`）
+- ヘッダーの帯に今の人数を出すかは未決（全ページで API を読むことになるため）
+
 ## 技術スタック
 
 - Next.js / TypeScript / Tailwind CSS / Supabase / Vercel

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Cloudflare Worker（別にデプロイする。型は workers/players/tsconfig.json で確かめる）
+    "workers/**",
   ]),
 ]);
 

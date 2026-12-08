@@ -73,8 +73,8 @@ export const ROB_RUN_TOOLS: RobRunTool[] = [
     href: '/rob-run/tools/players',
     name: '同接の推移',
     note: 'Steam 全体',
-    description: 'Steam 全体の同時接続数の推移を、日本時間のグラフで見られます。地域別・サーバー別の数は公開されていないため扱いません。',
-    ready: false,
+    description: 'Steam 全体の同時接続数を10分ごとに記録し、24時間・7日・30日の推移を日本時間のグラフで見られます。地域別・サーバー別の数は公開されていないため扱いません。',
+    ready: true,
     size: 'button',
   },
   {

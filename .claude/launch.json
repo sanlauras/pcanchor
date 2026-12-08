@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "players-worker",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "workers/players", "run", "dev", "--", "--port", "8788"],
+      "port": 8788
     }
   ]
 }

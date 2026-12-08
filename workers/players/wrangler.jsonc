@@ -1,0 +1,19 @@
+// ROB RUN の同時接続数を10分ごとに取って D1 に残し、/api/players で返す Worker（2026-12-09・R4）。
+// サイト（Cloudflare Pages の静的書き出し）とは別にデプロイする: cd workers/players && npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gameanchor-players",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gameanchor-players",
+      // 2026-12-09 に npx wrangler d1 create gameanchor-players で作ったもの
+      "database_id": "adedc5dc-2e82-4d2e-8896-179e07b22b14"
+    }
+  ],
+  "routes": [{ "pattern": "pcanchor.jp/api/players*", "zone_name": "pcanchor.jp" }],
+  "observability": { "enabled": true }
+}
