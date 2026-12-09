@@ -74,7 +74,7 @@ URL を変えずに残し、フッターのリンク1つから入れるだけに
 - [x] `/rob-run/tools/wipe`: ゲームに出る経過時間（サーバー一覧の LIFETIME・起動時の表示）を入れて、開設時刻を逆算する／開設日時を手で入れる。ID・名前・種類も保存。計算はブラウザ内
 - [x] サーバーの種類（First-Timers・Veterans・Repeat Offenders）をゲーム内の画面で確かめた（2026-12-03）
 - [ ] Steam 全体の同時接続数の枠（R4 を前倒し。Cloudflare 側の定期取得が要る）
-- [ ] 記事の仕組み（`/rob-run/news` `/rob-run/guides`）。旧ブログの仕組みを流用するか R2 のプランで決める
+- [x] 記事の仕組み（2026-12-09: 記事1本 = `src/content/rob-run/articles/<slug>.tsx`。ページは `ArticlePage`、今はガイドの `/rob-run/guides/[slug]` だけ。ニュースは記事ができたら同じ形で足す）
 - [ ] 記事3〜5本（アップデート情報・初心者向け）
 - [ ] 公開
 

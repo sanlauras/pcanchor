@@ -1844,3 +1844,17 @@ AI が作ったと一目で分かる雰囲気・文言にしない。具体的�
 - modification の名前・画像・値段は Shipments のデータから引く（fan_1・water_pump_2・uv_lamp_3）
 - タイマーは台ごとに「植えた瞬間」をブラウザ（localStorage）に保存。modification を変えたときは育ち具合を保ったまま計算し直す。通知はページを開いている間だけ、許可した人だけ
 - 表紙は Shipments と同じ許可済みの切り抜きと、育ち具合の線の図（数字なし）
+
+### ROB RUN の記事の仕組み（2026-12-09）
+- 記事1本 = `src/content/rob-run/articles/<slug>.tsx`（`meta` と本文 `Body`）。`src/content/rob-run/articles.ts` の ALL に足すと、トップ・節のページ・サイト内検索・サイトマップに出る
+- `status: 'draft'` は開発中だけ出し、公開のビルドではページを作らない（旧ブログと同じ）。運営者が読んで OK を出してから published
+- ページは `src/components/rob-run/ArticlePage.tsx`（パンくず・日付・筆者・出典と確認日・Article と BreadcrumbList の構造化データ）。ルートは今 `/rob-run/guides/[slug]` だけ
+- 共有画像は `scripts/make-og.mjs` の CARDS に足す（スクショが無いうちは `steps` で手順の図）
+
+### 記事「サーバーの変え方」（2026-12-09）
+- きっかけ: Google トレンド（日本・90日、2026-12-09）の関連キーワードで「rob run サーバー」「サーバー 変え方」「サーバー 変更」が上位
+- 確認済み（運営者がゲーム内で・2026-12-09・バージョン 0.7.2.4073）: 手順「EXIT ZONE から外へ → 全体の地図で PRISON → SURRENDER TO FEDS → 確認 → 裁判（COURT RULING）で ACCEPT → 刑務所の中で走る人の印のある独房のトイレか壁のポスターを調べる（EXIT / Escape）→ CHOOSE WHO TO ESCAPE WITH で種類 → 一覧から選んで CONFIRM」。
+  裁判の画面の CONFISCATED は Possessions・Vehicles・Properties・Bank Account・Land ownership。Shipments の解放はやり直し、刑期は残る（運営者）。このときの刑期は自首で 40年
+- 画面の画像: 運営者の動画（2026-12-09）から Windows の動画の仕組み（PowerShell の Windows.Media.Editing）で切り出し、`assets/rob-run/change-server/` に元、`scripts/make-change-server-shots.mjs` で名前・チャット・自分の土地の名前・Windows の表示をぼかして webp に
+- 公式: 11/13 FAQ（今は自首して刑務所に戻る必要がある・簡単にする予定）、11/20 パッチノート（一覧にフレンドのいるサーバーが出る）、12/4 Update（1サーバーで積み上がる jail time+ は合計40年まで）
+- 書かなかったこと: 他サイトの「設定 → Other → Surrender to Feds」の道と、郵便の報酬が消える話（運営者の手順と違うか未確認）。12/4 の公式は「Seasoned servers」と書いているが、2026-12-09 の画面ではまだ VETERANS（記事は画面に合わせる）

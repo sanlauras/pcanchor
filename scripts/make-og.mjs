@@ -139,8 +139,20 @@ const CARDS = [
   { id: 'wipe', name: 'ワイプの残り時間', note: '新サーバーとワイプを日本時間で', tile: 'wipe' },
   { id: 'grow', name: '大麻の栽培タイマー', note: '育つ時間と収穫の時刻を日本時間で', tile: 'grow' },
   { id: 'players', name: '同接の推移', note: 'Steam 全体の同時接続数を10分ごとに記録。日本時間のグラフ' },
-  { id: 'tools', name: '攻略ツール', note: 'コレクション・デコーダー・鍵・栽培タイマーほか' },
+  {
+    id: 'tools',
+    name: '攻略ツール',
+    note: 'ワイプ・同接・鍵・栽培タイマーなど',
+    tiles: ['collection', 'keys', 'grow', 'wipe', 'decoder', 'shipments'],
+  },
   { id: 'valuables', name: 'アイテムの売値一覧', note: '高い順・レア度・1マスあたりの値段', tile: 'items' },
+  // 記事（2026-12-09）。手順を自前の図で右に並べる（画面の画像は記事の中で使う）
+  {
+    id: 'change-server',
+    name: 'サーバーの変え方',
+    note: '刑務所から選び直す手順と、消えるもの',
+    steps: ['EXIT ZONE から外へ', 'PRISON で自首する', 'トイレかポスターで脱出', 'サーバーを選び直す'],
+  },
 ];
 
 async function cards() {
@@ -149,12 +161,40 @@ async function cards() {
   const outDir = join(ROOT, 'public/og/rob-run');
   mkdirSync(outDir, { recursive: true });
   for (const c of CARDS) {
-    const tile = c.tile
-      ? `data:image/png;base64,${readFileSync(join(ROOT, `public/rob-run/tiles/${c.tile}.png`)).toString('base64')}`
+    const uri = (name) => `data:image/png;base64,${readFileSync(join(ROOT, `public/rob-run/tiles/${name}.png`)).toString('base64')}`;
+    const tile = c.tile ? uri(c.tile) : null;
+    // ツール一覧は、各ツールの表紙を 3×2 に並べる（文字だけだと何のサイトか伝わらないため。2026-12-09 ユーザー指摘）
+    const mosaic = c.tiles
+      ? box(
+          'mosaic',
+          { width: 560, flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
+          c.tiles.map((t) =>
+            h('img', {
+              key: t,
+              src: uri(t),
+              width: 180,
+              height: 112,
+              style: { borderRadius: 8, border: `2px solid ${LINE}`, objectFit: 'cover' },
+            }),
+          ),
+        )
+      : null;
+    // 手順の図（記事用）。番号つきの箱を縦に並べる
+    const steps = c.steps
+      ? box(
+          'steps',
+          { width: 470, flexDirection: 'column', rowGap: 14 },
+          c.steps.map((t, i) =>
+            box(`s${i}`, { alignItems: 'center', border: `2px solid ${i === 1 ? LAMP : LINE}`, borderRadius: 10, padding: '16px 20px', backgroundColor: NIGHT_DEEP }, [
+              box('n', { width: 44, color: LAMP, fontSize: 32, fontFamily: 'Dela' }, String(i + 1)),
+              box('t', { color: FOG, fontSize: 30 }, t),
+            ]),
+          ),
+        )
       : null;
     const el = box('root', { width: OUT_W, height: OUT_H, flexDirection: 'column', backgroundColor: NIGHT, fontFamily: 'BizUD' }, [
       box('main', { flex: 1, alignItems: 'center', paddingLeft: 64, paddingRight: 48 }, [
-        box('text', { flex: 1, flexDirection: 'column', paddingRight: tile ? 40 : 0 }, [
+        box('text', { flex: 1, flexDirection: 'column', paddingRight: tile || mosaic || steps ? 40 : 0 }, [
           box('logo', { alignItems: 'center', color: FOG_DIM, fontSize: 28, fontFamily: 'Dela' }, [
             h(
               'svg',
@@ -183,6 +223,8 @@ async function cards() {
               }),
             ]
           : []),
+        ...(mosaic ? [mosaic] : []),
+        ...(steps ? [steps] : []),
       ]),
       box(
         'foot',

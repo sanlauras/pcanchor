@@ -5,6 +5,7 @@ import type { MetadataRoute } from 'next';
 export const dynamic = 'force-static';
 import { sectionHasContent } from '@/components/rob-run/SectionPage';
 import { publishedPosts } from '@/content/blog';
+import { articleHref, ROB_RUN_ARTICLES } from '@/content/rob-run/articles';
 import { ITEM_PAGES } from '@/content/rob-run/item-pages';
 import { ROB_RUN_SECTIONS } from '@/content/rob-run/sections';
 import { ROB_RUN_TOOLS } from '@/content/rob-run/tools';
@@ -67,5 +68,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
           ...posts.map((p) => ({ url: absoluteUrl(`/blog/${p.meta.slug}`), lastModified: p.meta.updatedAt })),
         ];
 
-  return [...site, ...blog];
+  // ROB RUN の記事（2026-12-09）。公開済みだけ。日付は記事の更新日
+  const robRun = ROB_RUN_ARTICLES.filter((a) => a.status === 'published').map((a) => ({
+    url: absoluteUrl(articleHref(a)),
+    lastModified: a.updatedAt,
+  }));
+
+  return [...site, ...robRun, ...blog];
 }

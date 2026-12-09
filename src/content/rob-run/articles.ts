@@ -1,10 +1,14 @@
+import type { Source } from './facts';
 import type { RobRunSectionId } from './sections';
+import { article as changeServer } from './articles/change-server';
 
 /**
- * ROB RUN の記事の一覧（2026-12-03・R1 は型と空の一覧だけ）。
- * 記事の書き方・置き場所の仕組みは R2 で作る（ROADMAP.md）。ここに足した記事がトップ・節のページ・検索に出る。
+ * ROB RUN の記事の一覧（2026-12-03 に型だけ、2026-12-09 に記事の仕組み・R2）。
+ * 記事1本 = `src/content/rob-run/articles/<slug>.tsx` のファイル1つ。`meta` と本文の `Body` を export する。
+ * 記事を足したら、下の ALL に import を1行足す。ここに入った記事がトップ・節のページ・サイト内検索・サイトマップに出る。
  *
- * 架空の記事を入れない。中身のある記事ができてから足す。
+ * 下書き（status: 'draft'）は開発中（npm run dev）だけ出す。公開のビルドではページも作らず、一覧にもサイトマップにも出さない
+ * （旧ブログ src/content/blog と同じ）。架空の記事を入れない。中身と出典を運営者が確かめてから published にする。
  */
 
 export type RobRunArticle = {
@@ -13,18 +17,38 @@ export type RobRunArticle = {
   title: string;
   /** 一覧で題名の下に添える一文 */
   summary: string;
+  /** 検索結果と共有に出す説明文 */
+  description: string;
   /** YYYY-MM-DD */
   publishedAt: string;
   updatedAt: string;
+  status: 'draft' | 'published';
+  /** 公式の出典（Steam のお知らせなど）と確認日 */
+  sources: Source[];
   /** その記事が扱うゲームのバージョン（アップデート情報など） */
   gameVersion?: string;
   /** 自分で撮ったスクショ（public/ からのパス） */
   image?: string;
+  /** 共有画像（scripts/make-og.mjs が書き出す public/og/ のパス） */
+  ogImage?: string;
   /** トップの「まず読む記事」に出す（手で選ぶ。閲覧数のデータは持っていないので「人気」とは書かない） */
   pick?: boolean;
 };
 
-export const ROB_RUN_ARTICLES: RobRunArticle[] = [];
+export type RobRunArticleModule = { meta: RobRunArticle; Body: () => React.ReactNode };
+
+const ALL: RobRunArticleModule[] = [changeServer];
+
+const showDrafts = process.env.NODE_ENV === 'development';
+
+/** 見せてよい記事（公開済み。開発中は下書きも） */
+export const ROB_RUN_ARTICLE_MODULES: RobRunArticleModule[] = ALL.filter((a) => showDrafts || a.meta.status === 'published');
+
+export const ROB_RUN_ARTICLES: RobRunArticle[] = ROB_RUN_ARTICLE_MODULES.map((a) => a.meta);
+
+export function findArticle(section: RobRunArticle['section'], slug: string): RobRunArticleModule | undefined {
+  return ROB_RUN_ARTICLE_MODULES.find((a) => a.meta.section === section && a.meta.slug === slug);
+}
 
 export function articleHref(a: RobRunArticle): string {
   return `/rob-run/${a.section}/${a.slug}`;

@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-09',
+    title: '記事「サーバーの変え方」を追加',
+    body: 'ROB RUN でサーバーを変える手順（刑務所に戻って選び直す）と、変えると消えるもの・残るものをまとめました。手順と表は運営者がゲーム内で確かめた内容です。あわせて ROB RUN の記事を載せる仕組みを作りました。',
+    areas: ['/', '/rob-run/guides', '/rob-run/guides/change-server'],
+  },
+  {
+    date: '2026-12-09',
     title: '大麻の栽培タイマーを追加',
     body: 'Grow Room の栽培台で大麻が育つ時間を、付けている modification（Fan・Water Pump・UV Lamp）ごとに出し、台ごとに自分のタイマーを置けるようにしました。収穫の時刻は日本時間で出ます。育つ時間と短縮の割合はコミュニティ情報で、ゲームから抜けている間も育つことは運営者が確かめました。',
     areas: ['/', '/rob-run/tools', '/rob-run/tools/grow'],
