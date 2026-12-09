@@ -22,6 +22,12 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-10',
+    title: 'ツールの表紙と、共有したときの画像を新しく',
+    body: '大麻の栽培タイマーと Shipments の費用の表紙を、ゲーム内の画面にしました。X などにリンクを貼ったときに出る画像を、ゲームの画面とツールの実際の画面が見える形に作り直しました。',
+    areas: ['/', '/rob-run/tools', '/rob-run/tools/grow', '/rob-run/tools/shipments'],
+  },
+  {
     date: '2026-12-09',
     title: '記事の一覧を表紙つきのカードに',
     body: 'ガイドとニュースの一覧で、記事を表紙の画像つきのカードで並べるようにしました。ホームの記事の一覧にも小さな表紙を付けました。',

@@ -10,7 +10,7 @@
  * 2026-12-03（R1）にゲームアンカー向けに作り直した。
  * 以前の画像は画像生成AIで作った背景の写真を敷いていたが、CLAUDE.md ルール8（生成画像を使わない）に合わせて外し、
  * サイトと同じ地の色と、ロゴ（錨の線画＋Dela Gothic One）、文字だけにした。
- * 作り直すのは、サイト名・キャッチコピー・配色を変えたときだけ。
+ * 2026-12-10 にトップもページごとのカードと同じ作り（右にゲームの画面）にした。下の card() を見る。
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -80,162 +80,320 @@ async function loadFonts() {
 
 const h = React.createElement;
 
-async function main() {
-  const fonts = await loadFonts();
-  const box = (key, style, children) => h('div', { key, style: { display: 'flex', ...style } }, children);
-
-  const el = box(
-    'root',
-    { width: OUT_W, height: OUT_H, flexDirection: 'column', backgroundColor: NIGHT, fontFamily: 'BizUD' },
-    [
-      box('main', { flex: 1, flexDirection: 'column', justifyContent: 'center', paddingLeft: 88, paddingRight: 88 }, [
-        // ロゴ。錨の線画はサイトのロゴ（src/components/site/Logo.tsx）と同じ形
-        box('logo', { alignItems: 'center', color: FOG, fontSize: 84, fontFamily: 'Dela' }, [
-          h(
-            'svg',
-            { key: 'anchor', width: 96, height: 96, viewBox: '0 0 32 32', style: { marginRight: 28 } },
-            h('g', { fill: 'none', stroke: LAMP, strokeWidth: 2.9, strokeLinecap: 'square' }, [
-              h('circle', { key: 'c', cx: 16, cy: 6, r: 2.8 }),
-              h('path', { key: 'v', d: 'M16 9v18' }),
-              h('path', { key: 'h', d: 'M10 13.5h12' }),
-              h('path', { key: 'a', d: 'M5 18c0 6 5 9 11 9s11-3 11-9' }),
-            ]),
-          ),
-          h('div', { key: 'name' }, 'ゲームアンカー'),
-        ]),
-        box('tag', { marginTop: 30, color: FOG, fontSize: 40 }, 'ROB RUN の攻略とツール'),
-        box('sub', { marginTop: 14, color: FOG_DIM, fontSize: 26 }, 'アップデート・アイテム・設定とデバイス・コレクション表'),
-      ]),
-      box(
-        'foot',
-        { height: 64, alignItems: 'center', paddingLeft: 88, backgroundColor: NIGHT_DEEP, borderTop: `1px solid ${LINE}`, color: FOG_DIM, fontSize: 22 },
-        '非公式ファンサイト・Kefir とは関係ありません',
-      ),
-    ],
-  );
-
-  const png = Buffer.from(await new ImageResponse(el, { width: OUT_W, height: OUT_H, fonts }).arrayBuffer());
-  // 文字の輪郭が滲まないよう色間引きは無効にする
-  const jpg = await sharp(png).jpeg({ quality: 90, chromaSubsampling: '4:4:4' }).toBuffer();
-  writeFileSync(OUT, jpg);
-
-  console.log(`OGP画像を生成: ${OUT}`);
-  console.log(`  ${OUT_W}x${OUT_H} / ${(jpg.length / 1024).toFixed(0)} KB`);
-}
-
-await main();
-
 /*
- * ページごとのカード（2026-12-09）。X などに ROB RUN のツールのリンクを貼ったとき、そのページの絵が出るようにする。
- * 左にページの名前と一言、右にそのツールの表紙（public/rob-run/tiles。自前の図と運営者のスクショ）、下の帯に非公式の断り（ルール7）。
- * 表紙の無いページ（同接・ツール一覧）は文字だけ。同接は作った線を描かない（本物の記録に見えるため）。
- * 出力: public/og/rob-run/<id>.jpg。pageMetadata の image で各ページが指す。
+ * ページごとのカード（2026-12-09・2026-12-10 に作り直し）。X などに ROB RUN のページのリンクを貼ったときに出る絵。
+ *
+ * 2026-12-10 ユーザー指摘「ダサすぎる・AI で作った感が満載」を受けて、次の形にした:
+ * - 右に運営者が撮ったゲームの画面を大きく敷く（Steam のストアの画像のように、何のゲームかが一目で分かる）
+ * - その上に、ツールの本物の画面の切り抜きを「実際の画面」として重ねる（何ができるかが一目で分かる）。
+ *   切り抜きは scripts/capture-ui.mjs が撮る public/og/rob-run/ui/<id>.png。数字はツールが計算したもので、手で作っていない（ルール2）
+ * - 左は夜の色の一枚の地に、Dela Gothic One の題名。境目はぼかさず、街灯の色の線を1本だけ引く（ルール8）
+ * - 下に非公式の断りとドメイン（ルール7）
+ * 出力: public/og/rob-run/<id>.jpg と、サイトのトップの src/app/opengraph-image.jpg。
+ *
+ * bg: 背景のゲームの画面（PHOTO）。ui: [切り抜く範囲（ui の png の px。2倍の解像度）, 表示の幅]
+ *   node scripts/make-og.mjs grow shipments  … 名前を渡すとそのカードだけ作る（home はトップ）
  */
+const PHOTO = {
+  grow: 'assets/rob-run/og-bg/grow.jpg',
+  shipments: 'assets/rob-run/og-bg/shipments.jpg',
+  wipe: 'public/rob-run/tiles/wipe.png',
+  prison: 'public/rob-run/guides/change-server/prison.webp',
+};
+
 const CARDS = [
-  { id: 'collection', name: 'コレクションテーブル チェックリスト', note: '集めた物にチェックして報酬を計算', tile: 'collection' },
-  { id: 'decoder', name: 'デコーダー計算', note: '拠点に要るデコーダーの数と時間', tile: 'decoder' },
-  { id: 'shipments', name: 'Shipments の費用', note: '欲しい物までの研究費と購入費の合計', tile: 'shipments' },
-  { id: 'keys', name: '鍵と金庫の地図', note: '鍵で開く建物と、要る Mini Drill の数', tile: 'keys' },
-  { id: 'wipe', name: 'ワイプの残り時間', note: '新サーバーとワイプを日本時間で', tile: 'wipe' },
-  { id: 'grow', name: '大麻の栽培タイマー', note: '育つ時間と収穫の時刻を日本時間で', tile: 'grow' },
-  { id: 'players', name: '同接の推移', note: 'Steam 全体の同時接続数を10分ごとに記録。日本時間のグラフ' },
+  {
+    id: 'collection',
+    kind: '攻略ツール',
+    name: 'コレクション\nテーブル\nチェックリスト',
+    note: '集めた品に印を付けると、\n完成したセットと報酬の合計が出ます',
+    ui: [[80, 145, 1672, 583], 660],
+  },
+  {
+    id: 'decoder',
+    kind: '攻略ツール',
+    name: 'デコーダー\n計算',
+    note: '警備パネルの点から、\n要るデコーダーの数と時間を出します',
+    ui: [[280, 33, 2275, 1600], 640],
+  },
+  {
+    id: 'shipments',
+    kind: '攻略ツール',
+    name: 'Shipments\nの費用',
+    note: '欲しい物を押すと、\n研究の順番と合計の費用が出ます',
+    bg: 'shipments',
+    ui: [[1830, 40, 2530, 980], 330],
+  },
+  {
+    id: 'keys',
+    kind: '攻略ツール',
+    name: '鍵と金庫\nの地図',
+    note: '持っている鍵を押すと、開く建物と\n要る Mini Drill の数が出ます',
+    ui: [[1420, 40, 2540, 1445], 370],
+  },
+  {
+    id: 'wipe',
+    kind: '攻略ツール',
+    name: 'ワイプの\n残り時間',
+    note: '新サーバーが開く時刻と\nワイプまでの残りを日本時間で',
+    bg: 'wipe',
+    ui: [[1540, 30, 2260, 612], 470],
+  },
+  {
+    id: 'grow',
+    kind: '攻略ツール',
+    name: '大麻の\n栽培タイマー',
+    note: '台に付けた modification から、\n収穫の時刻を日本時間で出します',
+    bg: 'grow',
+    ui: [[200, 30, 1640, 660], 600],
+  },
+  {
+    id: 'players',
+    kind: '攻略ツール',
+    name: '同接の推移',
+    note: 'Steam 全体の同時接続数を10分ごとに\n記録して、日本時間のグラフで',
+    bg: 'wipe',
+  },
   {
     id: 'tools',
+    kind: '一覧',
     name: '攻略ツール',
-    note: 'ワイプ・同接・鍵・栽培タイマーなど',
-    tiles: ['collection', 'keys', 'grow', 'wipe', 'decoder', 'shipments'],
+    note: 'ワイプ・同接・鍵・栽培タイマー・\nShipments の費用など',
+    tiles: ['grow', 'shipments', 'keys', 'wipe', 'decoder', 'collection'],
   },
-  { id: 'valuables', name: 'アイテムの売値一覧', note: '高い順・レア度・1マスあたりの値段', tile: 'items' },
-  // 記事（2026-12-09）。手順を自前の図で右に並べる（画面の画像は記事の中で使う）
+  {
+    id: 'valuables',
+    kind: 'アイテム',
+    name: 'アイテムの\n売値一覧',
+    note: '故買屋に売れる232件を、\n高い順・レア度・1マスあたりで',
+    ui: [[80, 530, 1980, 1160], 660],
+  },
   {
     id: 'change-server',
-    name: 'サーバーの変え方',
-    note: '刑務所から選び直す手順と、消えるもの',
+    kind: '記事',
+    name: 'サーバーの\n変え方',
+    note: '刑務所から選び直す手順と、\n変えると消えるもの',
+    bg: 'prison',
     steps: ['EXIT ZONE から外へ', 'PRISON で自首する', 'トイレかポスターで脱出', 'サーバーを選び直す'],
   },
 ];
 
+/** 左の文字の地と、右の画面の境目（px） */
+const SPLIT = 470;
+
+const anchor = (size) =>
+  h(
+    'svg',
+    { key: 'anchor', width: size, height: size, viewBox: '0 0 32 32', style: { marginRight: Math.round(size * 0.32) } },
+    h('g', { fill: 'none', stroke: LAMP, strokeWidth: 2.9, strokeLinecap: 'square' }, [
+      h('circle', { key: 'c', cx: 16, cy: 6, r: 2.8 }),
+      h('path', { key: 'v', d: 'M16 9v18' }),
+      h('path', { key: 'h', d: 'M10 13.5h12' }),
+      h('path', { key: 'a', d: 'M5 18c0 6 5 9 11 9s11-3 11-9' }),
+    ]),
+  );
+
+/** 画像を JPEG の data URI に（Satori は webp を読めないため、いったん sharp を通す） */
+async function dataUri(input, { crop, width, height } = {}) {
+  let img = sharp(input);
+  if (crop) {
+    const [l, t, r, b] = crop;
+    img = img.extract({ left: l, top: t, width: r - l, height: b - t });
+  }
+  if (width || height) img = img.resize(width, height, { fit: 'cover' });
+  const buf = await img.jpeg({ quality: 90 }).toBuffer();
+  return `data:image/jpeg;base64,${buf.toString('base64')}`;
+}
+
+/** 1枚のカード。home はサイトのトップ用（題名の代わりにロゴを大きく） */
+async function card(c, fonts) {
+  const box = (key, style, children) => h('div', { key, style: { display: 'flex', ...style } }, children);
+  const R = OUT_W - SPLIT;
+  const layers = [];
+
+  // 右: ゲームの画面（無いときは少し深い夜の色）
+  if (c.bg) {
+    const src = await dataUri(join(ROOT, PHOTO[c.bg]), { width: R * 2, height: OUT_H * 2 });
+    layers.push(h('img', { key: 'bg', src, width: R, height: OUT_H, style: { position: 'absolute', left: SPLIT, top: 0 } }));
+    // 上に重ねる画面が読めるよう、少しだけ暗くする（平らな色。グラデーションにしない）
+    if (c.ui || c.steps) {
+      layers.push(
+        box('dim', { position: 'absolute', left: SPLIT, top: 0, width: R, height: OUT_H, backgroundColor: 'rgba(10,12,16,0.4)' }),
+      );
+    }
+  } else {
+    layers.push(
+      box('plain', { position: 'absolute', left: SPLIT, top: 0, width: R, height: OUT_H, backgroundColor: NIGHT_DEEP }),
+    );
+  }
+
+  // 右の上に重ねるもの: 本物の画面・ツールの表紙の並び・手順
+  const panel = (key, w, hgt, child, text) =>
+    box(
+      key,
+      {
+        position: 'absolute',
+        left: SPLIT + Math.round((R - w) / 2),
+        top: Math.round((OUT_H - hgt - 40) / 2),
+        flexDirection: 'column',
+      },
+      [
+        box(
+          'tape',
+          {
+            alignSelf: 'flex-start',
+            backgroundColor: LAMP,
+            color: NIGHT_DEEP,
+            fontSize: 18,
+            padding: '4px 12px',
+            marginBottom: 10,
+          },
+          text,
+        ),
+        box(
+          'frame',
+          {
+            width: w,
+            height: hgt,
+            border: `2px solid ${LINE}`,
+            borderRadius: 8,
+            overflow: 'hidden',
+            boxShadow: '0 22px 60px rgba(0,0,0,0.7)',
+            backgroundColor: NIGHT,
+          },
+          child,
+        ),
+      ],
+    );
+  if (c.ui) {
+    const [crop, w] = c.ui;
+    const hgt = Math.round((w * (crop[3] - crop[1])) / (crop[2] - crop[0]));
+    const src = await dataUri(join(ROOT, `public/og/rob-run/ui/${c.id}.png`), { crop, width: w * 2 });
+    layers.push(panel('ui', w, hgt, h('img', { key: 'shot', src, width: w - 4, height: hgt - 4 }), '実際の画面'));
+  }
+  if (c.tiles) {
+    const tw = 330;
+    const th = 186;
+    const imgs = await Promise.all(
+      c.tiles.map((t) => dataUri(join(ROOT, `public/rob-run/tiles/${t}.png`), { width: tw * 2, height: th * 2 })),
+    );
+    layers.push(
+      box(
+        'mosaic',
+        {
+          position: 'absolute',
+          left: SPLIT + 24,
+          top: 24,
+          width: R - 48,
+          height: OUT_H - 48,
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignContent: 'space-between',
+        },
+        imgs.map((src, i) => h('img', { key: `t${i}`, src, width: tw, height: th, style: { borderRadius: 6 } })),
+      ),
+    );
+  }
+  if (c.steps) {
+    const rows = c.steps.map((t, i) =>
+      box(`s${i}`, { alignItems: 'center', height: 66, padding: '0 22px', borderTop: i ? `1px solid ${LINE}` : 'none' }, [
+        box('n', { width: 46, color: LAMP, fontSize: 30, fontFamily: 'Dela' }, String(i + 1)),
+        box('t', { color: FOG, fontSize: 28 }, t),
+      ]),
+    );
+    layers.push(panel('steps', 460, 4 * 66 + 4, box('list', { flexDirection: 'column', width: '100%' }, rows), '手順'));
+  }
+
+  layers.push(box('edge', { position: 'absolute', left: SPLIT - 2, top: 0, width: 4, height: OUT_H, backgroundColor: LAMP }));
+
+  // 左: 文字
+  // 題名と説明は \n で決めた所でだけ折る（言葉の途中で折れないように）。題名はいちばん長い行が幅に収まる大きさにする
+  const lines = (t) => t.split('\n').map((l, i) => h('div', { key: `l${i}` }, l));
+  const em = (l) => [...l].reduce((a, ch) => a + (ch.charCodeAt(0) < 0x2000 ? 0.78 : 1), 0);
+  const widest = Math.max(...c.name.split('\n').map(em));
+  const titleSize = Math.min(72, Math.floor((SPLIT - 100) / widest));
+  layers.push(
+    box(
+      'left',
+      {
+        position: 'absolute',
+        left: 0,
+        top: 0,
+        width: SPLIT - 2,
+        height: OUT_H,
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        padding: '46px 40px 38px 52px',
+        backgroundColor: NIGHT,
+      },
+      [
+        box('logo', { alignItems: 'center', color: c.home ? FOG : FOG_DIM, fontSize: c.home ? 38 : 24, fontFamily: 'Dela' }, [
+          anchor(c.home ? 44 : 28),
+          h('div', { key: 'n' }, 'ゲームアンカー'),
+        ]),
+        box('mid', { flexDirection: 'column' }, [
+          box(
+            'kind',
+            { color: LAMP, fontSize: c.home ? 30 : 24, marginBottom: 14 },
+            c.home ? 'ROB RUN の攻略とツール' : `ROB RUN ／ ${c.kind}`,
+          ),
+          ...(c.home
+            ? []
+            : [
+                box(
+                  'title',
+                  { color: FOG, fontSize: titleSize, fontFamily: 'Dela', lineHeight: 1.18, flexDirection: 'column' },
+                  lines(c.name),
+                ),
+              ]),
+          box(
+            'note',
+            {
+              marginTop: 20,
+              color: c.home ? FOG : FOG_DIM,
+              fontSize: c.home ? 26 : 22,
+              lineHeight: 1.5,
+              flexDirection: 'column',
+            },
+            lines(c.note),
+          ),
+        ]),
+        box('foot', { flexDirection: 'column' }, [
+          box('dom', { color: FOG, fontSize: 22 }, 'pcanchor.jp'),
+          box('un', { marginTop: 4, color: FOG_DIM, fontSize: 17 }, '非公式ファンサイト・Kefir とは関係ありません'),
+        ]),
+      ],
+    ),
+  );
+
+  const el = box(
+    'root',
+    { position: 'relative', width: OUT_W, height: OUT_H, backgroundColor: NIGHT, fontFamily: 'BizUD' },
+    layers,
+  );
+  const png = Buffer.from(await new ImageResponse(el, { width: OUT_W, height: OUT_H, fonts }).arrayBuffer());
+  return sharp(png).jpeg({ quality: 88, chromaSubsampling: '4:4:4' }).toBuffer();
+}
+
 async function cards() {
   const fonts = await loadFonts();
-  const box = (key, style, children) => h('div', { key, style: { display: 'flex', ...style } }, children);
   const outDir = join(ROOT, 'public/og/rob-run');
   mkdirSync(outDir, { recursive: true });
+  const only = process.argv.slice(2);
   for (const c of CARDS) {
-    const uri = (name) => `data:image/png;base64,${readFileSync(join(ROOT, `public/rob-run/tiles/${name}.png`)).toString('base64')}`;
-    const tile = c.tile ? uri(c.tile) : null;
-    // ツール一覧は、各ツールの表紙を 3×2 に並べる（文字だけだと何のサイトか伝わらないため。2026-12-09 ユーザー指摘）
-    const mosaic = c.tiles
-      ? box(
-          'mosaic',
-          { width: 560, flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
-          c.tiles.map((t) =>
-            h('img', {
-              key: t,
-              src: uri(t),
-              width: 180,
-              height: 112,
-              style: { borderRadius: 8, border: `2px solid ${LINE}`, objectFit: 'cover' },
-            }),
-          ),
-        )
-      : null;
-    // 手順の図（記事用）。番号つきの箱を縦に並べる
-    const steps = c.steps
-      ? box(
-          'steps',
-          { width: 470, flexDirection: 'column', rowGap: 14 },
-          c.steps.map((t, i) =>
-            box(`s${i}`, { alignItems: 'center', border: `2px solid ${i === 1 ? LAMP : LINE}`, borderRadius: 10, padding: '16px 20px', backgroundColor: NIGHT_DEEP }, [
-              box('n', { width: 44, color: LAMP, fontSize: 32, fontFamily: 'Dela' }, String(i + 1)),
-              box('t', { color: FOG, fontSize: 30 }, t),
-            ]),
-          ),
-        )
-      : null;
-    const el = box('root', { width: OUT_W, height: OUT_H, flexDirection: 'column', backgroundColor: NIGHT, fontFamily: 'BizUD' }, [
-      box('main', { flex: 1, alignItems: 'center', paddingLeft: 64, paddingRight: 48 }, [
-        box('text', { flex: 1, flexDirection: 'column', paddingRight: tile || mosaic || steps ? 40 : 0 }, [
-          box('logo', { alignItems: 'center', color: FOG_DIM, fontSize: 28, fontFamily: 'Dela' }, [
-            h(
-              'svg',
-              { key: 'anchor', width: 34, height: 34, viewBox: '0 0 32 32', style: { marginRight: 12 } },
-              h('g', { fill: 'none', stroke: LAMP, strokeWidth: 2.9, strokeLinecap: 'square' }, [
-                h('circle', { key: 'c', cx: 16, cy: 6, r: 2.8 }),
-                h('path', { key: 'v', d: 'M16 9v18' }),
-                h('path', { key: 'h', d: 'M10 13.5h12' }),
-                h('path', { key: 'a', d: 'M5 18c0 6 5 9 11 9s11-3 11-9' }),
-              ]),
-            ),
-            h('div', { key: 'name' }, 'ゲームアンカー'),
-          ]),
-          box('game', { marginTop: 36, color: LAMP, fontSize: 30 }, 'ROB RUN'),
-          box('title', { marginTop: 8, color: FOG, fontSize: c.name.length > 8 ? 50 : 62, lineHeight: 1.2 }, c.name),
-          box('note', { marginTop: 22, color: FOG_DIM, fontSize: 28, lineHeight: 1.45 }, c.note),
-        ]),
-        ...(tile
-          ? [
-              h('img', {
-                key: 'tile',
-                src: tile,
-                width: 560,
-                height: 315,
-                style: { borderRadius: 10, border: `2px solid ${LINE}`, objectFit: 'cover' },
-              }),
-            ]
-          : []),
-        ...(mosaic ? [mosaic] : []),
-        ...(steps ? [steps] : []),
-      ]),
-      box(
-        'foot',
-        { height: 64, alignItems: 'center', paddingLeft: 64, backgroundColor: NIGHT_DEEP, borderTop: `1px solid ${LINE}`, color: FOG_DIM, fontSize: 22 },
-        '非公式ファンサイト・Kefir とは関係ありません',
-      ),
-    ]);
-    const png = Buffer.from(await new ImageResponse(el, { width: OUT_W, height: OUT_H, fonts }).arrayBuffer());
-    const jpg = await sharp(png).jpeg({ quality: 88, chromaSubsampling: '4:4:4' }).toBuffer();
+    if (only.length && !only.includes(c.id)) continue;
+    const jpg = await card(c, fonts);
     writeFileSync(join(outDir, `${c.id}.jpg`), jpg);
     console.log(`  public/og/rob-run/${c.id}.jpg (${(jpg.length / 1024).toFixed(0)} KB)`);
+  }
+  // サイトのトップ（2026-12-10 から同じ作り。背景はワイプの日に新サーバーへ走る人の群れ）
+  if (!only.length || only.includes('home')) {
+    const jpg = await card(
+      { home: true, name: '', note: 'ワイプ・同接・鍵・栽培タイマー\nShipments の費用\nアイテムの売値', bg: 'wipe' },
+      fonts,
+    );
+    writeFileSync(OUT, jpg);
+    console.log(`  src/app/opengraph-image.jpg (${(jpg.length / 1024).toFixed(0)} KB)`);
   }
 }
 

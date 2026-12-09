@@ -1858,3 +1858,18 @@ AI が作ったと一目で分かる雰囲気・文言にしない。具体的�
 - 画面の画像: 運営者の動画（2026-12-09）から Windows の動画の仕組み（PowerShell の Windows.Media.Editing）で切り出し、`assets/rob-run/change-server/` に元、`scripts/make-change-server-shots.mjs` で名前・チャット・自分の土地の名前・Windows の表示をぼかして webp に
 - 公式: 11/13 FAQ（今は自首して刑務所に戻る必要がある・簡単にする予定）、11/20 パッチノート（一覧にフレンドのいるサーバーが出る）、12/4 Update（1サーバーで積み上がる jail time+ は合計40年まで）
 - 書かなかったこと: 他サイトの「設定 → Other → Surrender to Feds」の道と、郵便の報酬が消える話（運営者の手順と違うか未確認）。12/4 の公式は「Seasoned servers」と書いているが、2026-12-09 の画面ではまだ VETERANS（記事は画面に合わせる）
+
+### 新しい情報の通知（2026-12-09）
+- Worker `gameanchor-players` が、運営者だけの Discord チャンネルに知らせる（スマホの Discord のプッシュ通知で届く）。秘密 `DISCORD_WEBHOOK_URL` が無ければ何も送らない
+  - Steam の新しい公式のお知らせ: GetNewsForApp を10分ごとに読み（以前は1時間ごと）、news 表に無い gid を知らせる
+  - ゲームのビルドの更新: api.steamcmd.net（第三者の無料サービス。Steam のアプリ情報をそのまま返す）の `depots.branches.public.buildid` を10分ごとに比べる。**通知だけに使い、サイトには出さない**。2026-12-09 の値は 27214746
+  - 同接の急な減り: 記録した人数が直前60分の最大の70%を下回ったとき（サイトのグラフの急な減りの始まりと同じ）。2時間に1回まで
+  - 覚え書きは D1 の `state` 表（buildid・drop_alert_ts・hello_sent）。秘密を登録した次の回に「設定ができました」を1回だけ送る
+- ウェブフックの URL は鍵と同じなので、運営者が自分で `npx wrangler secret put DISCORD_WEBHOOK_URL` で登録する（チャットやファイルに書かない）。手元の確かめ用は `workers/players/.dev.vars`（gitignore）
+- 公式 X は @ROBRUNGame（Steam のストアのページからのリンクで 2026-12-09 確認）。X の投稿を自動で読むには X の有料の API が要り、ページを機械で読むのは利用規約に反するので、Worker では読まない。X のアプリの通知（ベル）で受ける
+
+### 表紙と共有画像の作り直し（2026-12-10）
+- ユーザー指摘「共有画像がダサすぎる・AI で作った感が満載」。右にゲームの画面を敷き、その上にツールの本物の画面の切り抜きを「実際の画面」として重ね、左に Dela Gothic One の題名を置く形にした（Steam のストアの画像と、実際の画面を見せる GitHub・Vercel のカードを参考）
+- 作り方: `node scripts/make-covers.mjs`（運営者のスクショから表紙と背景）→ `npm run dev` を動かして `node scripts/capture-ui.mjs`（Edge のヘッドレスでツールを操作して撮る）→ `npm run og`
+- 栽培タイマーの表紙は Grow Room、Shipments の表紙は SHIPMENTS の木（どちらも運営者のスクショ・2026-12-10）。元の画像は仲間の名前が映るので `assets/rob-run/covers/` に置いて gitignore。栽培は左を切り落としてチャットと名前を外した
+- 画面の切り抜きに出る数字はツールが本物のデータから計算したもの（ルール2）。同接は手元で記録を読めないため、画面を載せずゲームの画面だけにした
