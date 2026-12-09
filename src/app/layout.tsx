@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import {
   BIZ_UDPGothic,
+  Dela_Gothic_One,
   Exo_2,
   IBM_Plex_Mono,
   IBM_Plex_Sans_Condensed,
@@ -65,16 +66,29 @@ const logoFont = Exo_2({
   display: 'swap',
 });
 
+/*
+ * トップの大見出し（2026-12-10・見本「A 写真の表紙」）。ロゴと同じ Dela Gothic One（SIL Open Font License）。
+ * 日本語のグリフは unicode-range で、使う文字のぶんだけ遅れて取得される（上の BIZ UDPGothic と同じ）。先読みはしない
+ */
+const headline = Dela_Gothic_One({
+  variable: '--font-dela',
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+  preload: false,
+});
+
 const fontVars = [
   plexMono.variable,
   plexCond.variable,
   jpHeading.variable,
   logoFont.variable,
+  headline.variable,
 ].join(' ');
 
 /** ブラウザのアドレスバーなどの色。地の色（--night）に合わせる */
 export const viewport: Viewport = {
-  themeColor: '#12161c',
+  themeColor: '#151311',
   colorScheme: 'dark',
 };
 

@@ -58,27 +58,29 @@
   --header-h: 3.35rem;
 
   /*
-   * ゲームアンカー（ROB RUN サイト）の配色（2026-12-03。見本の「B 夜の街の地図」をユーザーが選んだ）。
+   * ゲームアンカー（ROB RUN サイト）の配色（2026-12-10 に変更。見本「A 写真の表紙」をユーザーが選んだ）。
+   * 以前の「濃い紺の地に街灯のオレンジ」は生成デザインによくある配色に見えるため（ユーザー指摘）、
+   * 青みのない炭色の地に、ゲームの砂漠の砂の色（--lamp）を差す。変数の名前は使っている所が多いので変えない。
    * 上の旧い変数（paper・ink など）は旧コンテンツ（PC・fps のページ）が使っているので残し、新しいページはこちらを使う。
-   * 濃い紺の地に、街灯のオレンジ（--lamp）を1色だけ差す。グラデーション・光・すりガラスは使わない（CLAUDE.md ルール8）。
+   * グラデーション・光・すりガラスは使わない（CLAUDE.md ルール8）。
    *
-   * コントラスト（地 night / 帯 night-deep / 画像の枠 tile の上。AA は 4.5 以上）:
-   *   --fog       13.42 / 13.99 / 9.89   本文
-   *   --fog-dim    7.19 /  7.49 / 5.30   補足
-   *   --fog-mute   5.20 /  5.42 / 3.83   日付などの小さな文字。**tile の上には置かない**（見本の #6E7887 は 4.06 で足りず明るくした）
-   *   --lamp       8.65 /  9.01 / 6.37   見出しの小札・強調。lamp の面の上の文字は --night（8.65）
+   * コントラスト（地 night / 帯 night-deep / 箱 night-soft / 画像の枠 tile の上。AA は 4.5 以上）:
+   *   --fog       15.24 / 15.83 / 14.24 / 12.31   本文
+   *   --fog-dim    8.40 /  8.73 /  7.85 /  6.78   補足
+   *   --fog-mute   6.18 /  6.42 /  5.78 /  4.99   日付などの小さな文字
+   *   --lamp       9.94 / 10.33 /  9.29 /  8.03   見出しの小札・強調。lamp の面の上の文字は --night（9.94）
    */
-  --night: #12161c;
-  --night-deep: #0e1116;
-  --night-soft: #1b2129;
-  --tile: #26303c;
-  --line: #2a323d;
-  --line-soft: #222a34;
-  --line-strong: #3a4553;
-  --fog: #d9dee5;
-  --fog-dim: #9aa4b1;
-  --fog-mute: #808a99;
-  --lamp: #f0a33a;
+  --night: #151311;
+  --night-deep: #100e0d;
+  --night-soft: #1d1a17;
+  --tile: #2b2622;
+  --line: #2e2a25;
+  --line-soft: #25211d;
+  --line-strong: #433c35;
+  --fog: #efe8de;
+  --fog-dim: #b8ad9f;
+  --fog-mute: #a09385;
+  --lamp: #d9b98c;
   /* レア度（2026-12-03・ユーザー指定の5色を夜の地に合わせて少し落とした色）。金は街灯のオレンジと見分けられるよう黄寄り */
   --rarity-exotic: #e0564e;
   --rarity-legendary: #e3c04a;
@@ -136,6 +138,8 @@
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   /* ロゴ専用。イメージ画像に合わせた、すっきりした太い欧文（2026-09-27 に Rubik Distressed から替えた） */
   --font-display: var(--font-logo), var(--font-plex-cond), system-ui, sans-serif;
+  /* トップの大見出し（2026-12-10）。ロゴと同じ書体で、日本語も欧文も1つの書体で組む */
+  --font-headline: var(--font-dela), var(--font-jp), system-ui, sans-serif;
   /*
    * 見出し。フォントの選択は1文字ずつ行われるので、この順番に意味がある。
    * 英数字（GPU名・fps値・指数）は Plex Condensed の締まった字面のまま、

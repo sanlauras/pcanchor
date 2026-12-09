@@ -1873,3 +1873,9 @@ AI が作ったと一目で分かる雰囲気・文言にしない。具体的�
 - 作り方: `node scripts/make-covers.mjs`（運営者のスクショから表紙と背景）→ `npm run dev` を動かして `node scripts/capture-ui.mjs`（Edge のヘッドレスでツールを操作して撮る）→ `npm run og`
 - 栽培タイマーの表紙は Grow Room、Shipments の表紙は SHIPMENTS の木（どちらも運営者のスクショ・2026-12-10）。元の画像は仲間の名前が映るので `assets/rob-run/covers/` に置いて gitignore。栽培は左を切り落としてチャットと名前を外した
 - 画面の切り抜きに出る数字はツールが本物のデータから計算したもの（ルール2）。同接は手元で記録を読めないため、画面を載せずゲームの画面だけにした
+### トップと配色の作り直し（2026-12-10）
+- ユーザー指摘「紺とオレンジが典型的な AI の配色」。Impeccable（デザインの skill）の考え方で見本を作り、本物のトップに色だけ替えた4案 → 作りも替えた3案（`prototype/home-a〜c.html`）のうち、ユーザーが「A 写真の表紙」を選んだ
+- 配色: 地は青みのない炭色 #151311、差し色（変数名は --lamp のまま）はゲームの砂漠の砂の色 #d9b98c。文字の色は AA を満たす値で、表は globals.css のコメント。レア度の5色は変えていない。ファビコン・共有画像・X のアイコンはまだ旧い色
+- トップの上: 左に題名（Dela Gothic One。`--font-headline`）・紹介文・公式の事実、右に写真を画面の右端まで。写真の被写体を隠さないよう文字は写真に重ねない。その下の帯に `WipeNow` / `PlayersNow` の `variant="band"`
+- 写真はユーザーが渡したヘリと車の画面（運営者のスクショ・2026-12-10）。元は HUD に名前やチャンネル名が映るので `assets/rob-run/covers/home-heli.webp`（gitignore）。`scripts/make-covers.mjs` でゲームの表示を含まない範囲だけ切り抜き、`public/rob-run/home/hero.webp`（PC）と `hero-sp.webp`（スマホ）
+- ツールは表紙の下に名前と短い説明（`parts.tsx` の `ToolCard`）。ツール一覧のページは `ToolTile` のまま

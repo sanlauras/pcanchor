@@ -12,7 +12,7 @@ import { range, type Stop } from '@/lib/rob-run/keys';
  */
 
 /** globals.css の --lamp と同じ値（SVG の属性では var() が効かない環境があるため、値で書く） */
-const LAMP = '#f0a33a';
+const LAMP = '#d9b98c';
 
 export function LootyMap({
   stops,

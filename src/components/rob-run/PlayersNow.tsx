@@ -11,12 +11,12 @@ import { usePlayers } from '@/lib/rob-run/use-players';
  * 読めないときはそう出すだけで、数字を作らない（ルール2）。
  */
 
-const LAMP = '#f0a33a';
+const LAMP = '#d9b98c';
 const ALERT = '#e0564e';
 const W = 320;
 const H = 48;
 
-export function PlayersNow() {
+export function PlayersNow({ variant = 'box' }: { variant?: 'box' | 'band' }) {
   const state = usePlayers(1);
   const data = state.status === 'ok' ? state.data : undefined;
   const samples = data?.samples ?? [];
@@ -27,6 +27,48 @@ export function PlayersNow() {
   // 24時間前にいちばん近い記録（記録を始めて24時間たっていなければ比べない）
   const dayAgo = latest ? samples.find((s) => s[0] >= latest[0] - 86400 && s[0] <= latest[0] - 86400 + 1800) : undefined;
   const diff = latest && dayAgo ? Math.round((latest[1] / dayAgo[1] - 1) * 100) : undefined;
+
+  // トップの写真の下の帯（2026-12-10）。枠の箱をやめ、人数を大きな数字で出す。中身は下の箱と同じ
+  if (variant === 'band') {
+    return (
+      <section aria-labelledby="players-now">
+        <h2 id="players-now" className="text-xs font-bold tracking-wide text-lamp">
+          いまの同時接続（Steam 全体）
+        </h2>
+        {state.status === 'error' && <p className="mt-3 text-sm text-fog-mute">いまは読み込めません。</p>}
+        {state.status === 'loading' && <p className="mt-3 text-sm text-fog-mute">読み込み中</p>}
+        {state.status === 'ok' && !latest && <p className="mt-3 text-sm text-fog-mute">記録はまだありません。</p>}
+        {latest && (
+          <>
+            <p className="mt-3 flex flex-wrap items-baseline gap-x-3">
+              <span className="font-cond text-[2.6rem] leading-none font-semibold text-fog tabular-nums">
+                {formatCount(latest[1])}
+              </span>
+              <span className="text-sm text-fog-dim">人</span>
+              {diff !== undefined && (
+                <span className="text-xs text-fog-dim tabular-nums">
+                  24時間前より {diff > 0 ? '+' : diff < 0 ? '−' : '±'}
+                  {Math.abs(diff)}%
+                </span>
+              )}
+            </p>
+            {live && (
+              <p className="mt-1.5 text-xs font-bold text-rarity-exotic">
+                {formatJst(live.drop.from, false)} から急に減っています
+              </p>
+            )}
+            <Spark samples={samples} drops={marked.map((m) => [m.drop.from, m.drop.to] as [number, number])} />
+          </>
+        )}
+        <Link
+          href="/rob-run/tools/players"
+          className="mt-2 inline-block text-xs text-fog-dim underline underline-offset-2 hover:text-lamp"
+        >
+          推移のグラフを見る
+        </Link>
+      </section>
+    );
+  }
 
   return (
     <section aria-labelledby="players-now" className="rounded-md border border-line bg-night-soft text-sm">

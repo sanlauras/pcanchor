@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FactChips } from '@/components/rob-run/FactChips';
-import { ArticleRow, ImageTile, Label, ToolTile } from '@/components/rob-run/parts';
+import { ArticleRow, ImageTile, Label, ToolCard } from '@/components/rob-run/parts';
 import { PlayersNow } from '@/components/rob-run/PlayersNow';
 import { WipeNow } from '@/components/rob-run/WipeNow';
 import { articleHref, articlesNewestFirst, ROB_RUN_ARTICLES } from '@/content/rob-run/articles';
@@ -43,27 +43,47 @@ export default function Home() {
   const hasSide = newest.length > 0 || picks.length > 0 || news.length > 0;
 
   return (
-    <main className="mx-auto max-w-[1240px] text-fog lg:px-5">
+    <main className="text-fog">
       {/*
-        上部（2026-12-03・R2）: 左に見出し・紹介文・公式の事実の札、右にいまの同時接続（2026-12-09〜）と、新サーバーとワイプの残り時間。
-        紹介文の事実は facts.ts と同じ公式の出典（札の「出典と確認日」）。
+        上部（2026-12-10 作り直し・見本「A 写真の表紙」をユーザーが選んだ）:
+        左に見出し・紹介文・公式の事実、右に運営者が撮ったゲーム画面（ヘリと車）を画面の右端まで。
+        写真の被写体を隠さないよう、文字は写真に重ねない。スマホは写真 → 見出しの順。
+        その下の帯に、新サーバーとワイプの残り時間と、いまの同時接続を大きな数字で。
+        紹介文の事実は facts.ts と同じ公式の出典（「出典と確認日」）。写真の切り抜きは scripts/make-covers.mjs。
       */}
-      <section className="grid gap-6 border-b border-line px-5 py-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:px-0">
-        <div>
-          <h1 className="text-[clamp(1.75rem,4.5vw,2.6rem)] leading-tight font-bold">ROB RUN の攻略とツール</h1>
-          <p className="mt-3 mb-5 max-w-[62ch] text-sm leading-relaxed text-fog-dim">
+      <section className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <picture className="relative block aspect-[13/8] lg:order-2 lg:aspect-auto lg:min-h-[440px]">
+          <source media="(min-width: 64rem)" srcSet="/rob-run/home/hero.webp" />
+          <img
+            src="/rob-run/home/hero-sp.webp"
+            alt="ROB RUN のゲーム画面。ヘリポートに止まった青いヘリと銀色の車"
+            className="absolute inset-0 size-full object-cover object-[28%_50%]"
+          />
+        </picture>
+        <div className="px-5 pt-7 pb-8 lg:flex lg:flex-col lg:justify-center lg:py-12 lg:pr-12 lg:pl-[max(1.25rem,calc((100vw-1200px)/2))]">
+          <h1 className="font-headline text-[clamp(1.9rem,3.6vw,3.1rem)] leading-[1.25] font-normal tracking-[0.01em] text-balance">
+            ROB RUN の攻略とツール
+          </h1>
+          <p className="mt-4 mb-5 max-w-[38em] text-sm leading-[1.85] text-fog-dim">
             ROB RUN は Kefir が Steam で
             2026年11月4日に早期アクセスを始めた、基本無料の強盗ゲームです。ゲームは日本語に対応していないので、アップデートの内容を日本語でまとめ、新サーバーとワイプの時刻、コレクションテーブルチェックリストやデコーダー計算などのツールを置いています。数値は公式の発表とゲーム内で確かめたものだけを使い、確かめた日を添えます。
           </p>
-          <FactChips />
-        </div>
-        <div className="flex flex-col gap-4">
-          <PlayersNow />
-          <WipeNow />
+          <FactChips variant="line" />
         </div>
       </section>
 
-      <div className={hasSide ? 'lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}>
+      <div className="border-y border-line bg-night-deep">
+        <div className="mx-auto grid max-w-[1240px] gap-x-12 gap-y-8 px-5 py-7 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <WipeNow variant="band" />
+          <div className="border-t border-line pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+            <PlayersNow variant="band" />
+          </div>
+        </div>
+      </div>
+
+      <div
+        className={`mx-auto max-w-[1240px] lg:px-5 ${hasSide ? 'lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}`}
+      >
         <div className={`px-5 py-6 lg:pl-0 ${hasSide ? 'lg:border-r lg:border-line lg:pr-6' : 'lg:max-w-[820px] lg:pr-0'}`}>
           {latestUpdate && (
             <section className="mb-8">
@@ -91,10 +111,10 @@ export default function Home() {
 
           <section className="mb-8">
             <Label>ツール</Label>
-            {/* 全部同じ大きさ・同じ横長の形（2026-12-09）。スマホの2列では名前の帯が表紙をほぼ隠すので、1列にする */}
-            <div className="grid gap-2 sm:grid-cols-2">
+            {/* 表紙の下に名前と説明（2026-12-10）。名前を画像に重ねないので、スマホでも2列にできる */}
+            <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
               {ROB_RUN_TOOLS.map((t) => (
-                <ToolTile key={t.id} tool={t} className="aspect-[12/5]" />
+                <ToolCard key={t.id} tool={t} />
               ))}
             </div>
           </section>

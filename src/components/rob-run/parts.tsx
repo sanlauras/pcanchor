@@ -78,6 +78,34 @@ export function ToolTile({ tool, className }: { tool: RobRunTool; className?: st
   );
 }
 
+/**
+ * トップのツールの札（2026-12-10・見本「A 写真の表紙」）。表紙の画像の下に名前と短い説明を置く
+ * （画像の上に帯を重ねないので、スクショが隠れない）。ツール一覧のページは ToolTile のまま。
+ */
+export function ToolCard({ tool }: { tool: RobRunTool }) {
+  const body = (
+    <>
+      <span className="relative block aspect-video overflow-hidden rounded-sm bg-tile">
+        {tool.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={tool.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+        ) : tool.cover === 'players-live' ? (
+          <PlayersCover />
+        ) : null}
+      </span>
+      <span className="mt-2.5 block text-[0.95rem] leading-snug font-bold text-fog group-hover:text-lamp">{tool.name}</span>
+      <span className="mt-0.5 block text-xs text-fog-dim">{tool.ready ? tool.note : '準備中'}</span>
+    </>
+  );
+  return tool.ready ? (
+    <Link href={tool.href} className="group block">
+      {body}
+    </Link>
+  ) : (
+    <div>{body}</div>
+  );
+}
+
 /** 記事の1行（題名と日付）。ホームの横の狭い一覧用。表紙があれば左に小さく出す */
 export function ArticleRow({ article, showSummary = false }: { article: RobRunArticle; showSummary?: boolean }) {
   return (

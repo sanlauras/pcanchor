@@ -43,6 +43,28 @@ async function blurred(input, [l, t, r, b]) {
   return { input: piece, left: l, top: t };
 }
 
+/**
+ * トップの表紙の写真（2026-12-10・ユーザーが渡したヘリと車の画面）。出力: public/rob-run/home/*.webp
+ * ゲームの表示（左上の地図・FPS・方位、左下のチャットと名前、右下の武器の欄、右端のアイコン）を含まない範囲だけを切る。
+ * 元の画像は 1919×1079。座標は [左, 上, 右, 下]
+ */
+const HOME = [
+  // PC: 文字の列の右に置く横長の写真。ヘリの回転翼から車のライトまで
+  { out: 'hero.webp', src: 'home-heli.webp', crop: [260, 180, 1800, 920] },
+  // スマホ: 題名の上に置く。ヘリの機体と車を中心に
+  { out: 'hero-sp.webp', src: 'home-heli.webp', crop: [250, 320, 1290, 960] },
+];
+
+mkdirSync('public/rob-run/home', { recursive: true });
+for (const h of HOME) {
+  const [l, t, r, b] = h.crop;
+  await sharp(`${SRC}/${h.src}`)
+    .extract({ left: l, top: t, width: r - l, height: b - t })
+    .webp({ quality: 82 })
+    .toFile(`public/rob-run/home/${h.out}`);
+  console.log(`  home/${h.out} (${r - l}×${b - t})`);
+}
+
 mkdirSync('public/rob-run/tiles', { recursive: true });
 mkdirSync('assets/rob-run/og-bg', { recursive: true });
 for (const c of COVERS) {

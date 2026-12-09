@@ -32,7 +32,7 @@ import {
  */
 
 /** globals.css の --lamp と同じ値（SVG の属性では var() が効かない環境があるため、値で書く） */
-const LAMP = '#f0a33a';
+const LAMP = '#d9b98c';
 /** グラフは画面の幅そのままの大きさで描く（縮めて描くと、スマホで文字が小さくなりすぎるため）。高さは幅で決める */
 const chartHeight = (w: number) => (w < 520 ? 220 : 300);
 const PAD = { l: 52, r: 14, t: 22, b: 30 };

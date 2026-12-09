@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-10',
+    title: 'トップと配色を新しく',
+    body: 'トップの上の部分を、運営者が撮ったゲーム画面（ヘリと車）を大きく置く形にし、新サーバーとワイプの残り時間と同時接続を大きな数字で並べました。サイト全体の色を、紺とオレンジから、炭色と砂の色に変えました。',
+    areas: ['/'],
+  },
+  {
+    date: '2026-12-10',
     title: 'ツールの表紙と、共有したときの画像を新しく',
     body: '大麻の栽培タイマーと Shipments の費用の表紙を、ゲーム内の画面にしました。X などにリンクを貼ったときに出る画像を、ゲームの画面とツールの実際の画面が見える形に作り直しました。',
     areas: ['/', '/rob-run/tools', '/rob-run/tools/grow', '/rob-run/tools/shipments'],

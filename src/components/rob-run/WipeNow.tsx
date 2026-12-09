@@ -13,9 +13,11 @@ import { formatJst, formatRemaining, nextScheduledOpen, nextWipeFrom } from '@/l
  * 自分のサーバーを設定していれば、その残り時間を一番上に出す。
  * サーバーは混雑に合わせてほぼ1時間おきにも開くので、地域の行は「定期開設」の時刻だと書く（2026-12-03 にゲーム内の一覧で確認）。
  */
-export function WipeNow({ showToolLink = true }: { showToolLink?: boolean }) {
+export function WipeNow({ showToolLink = true, variant = 'box' }: { showToolLink?: boolean; variant?: 'box' | 'band' }) {
   const now = useNow();
   const mine = useMyServer();
+
+  if (variant === 'band') return <WipeBand now={now} mine={mine} />;
 
   return (
     <section aria-labelledby="wipe-now" className="rounded-md border border-line bg-night-soft text-sm">
@@ -65,6 +67,51 @@ export function WipeNow({ showToolLink = true }: { showToolLink?: boolean }) {
           </>
         )}
       </div>
+    </section>
+  );
+}
+
+/**
+ * トップの写真の下の帯（2026-12-10・見本「A 写真の表紙」）。枠の箱をやめ、残り時間を大きな数字で横に並べる。
+ * 計算は上の箱と同じ。自分のサーバーを設定していれば先頭に出す。
+ */
+function WipeBand({ now, mine }: { now: number | undefined; mine: ReturnType<typeof useMyServer> }) {
+  const rows = [
+    ...(mine && now !== undefined
+      ? [{ id: 'mine', name: `自分のサーバー（${serverLabel(mine)}）`, at: nextWipeFrom(mine.openedAt, now), what: 'にワイプ' }]
+      : []),
+    ...REGION_SCHEDULES.map((r) => ({
+      id: r.id,
+      name: r.name,
+      at: now === undefined ? undefined : nextScheduledOpen(r, now),
+      what: 'に定期の新サーバー開設',
+    })),
+  ];
+  return (
+    <section aria-labelledby="wipe-now">
+      <h2 id="wipe-now" className="text-xs font-bold tracking-wide text-lamp">
+        次の新サーバーとワイプ（日本時間）
+      </h2>
+      <ul className="mt-3 grid gap-x-10 gap-y-5 sm:auto-cols-fr sm:grid-flow-col">
+        {rows.map((r) => (
+          <li key={r.id}>
+            <p className="text-sm font-bold text-fog">{r.name}</p>
+            <p className="mt-1 flex items-baseline gap-2">
+              <span className="text-sm text-fog-dim">あと</span>
+              <span className="font-cond text-[2.6rem] leading-none font-semibold text-lamp tabular-nums">
+                {r.at === undefined || now === undefined ? '計算中' : formatRemaining(r.at - now)}
+              </span>
+            </p>
+            <p className="mt-1.5 text-xs text-fog-mute">{r.at === undefined ? '—' : `${formatJst(r.at)} ${r.what}`}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-xs leading-relaxed text-fog-mute">
+        公式が発表している毎日の定期開設の時刻と、7日のワイプ周期からの計算です。7日前の同じ時刻に開いたサーバーがワイプされます。混雑に合わせて、これ以外の時刻にも新サーバーが開きます。{' '}
+        <Link href="/rob-run/tools/wipe" className="text-fog-dim underline underline-offset-2 hover:text-lamp">
+          {mine ? '自分のサーバーを変える' : '自分のサーバーを設定する'}
+        </Link>
+      </p>
     </section>
   );
 }

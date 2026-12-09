@@ -32,10 +32,10 @@ export function PlayersCover() {
       <rect width={W} height={H} fill="#0e1116" />
       <path
         d={`${d}L${x(to).toFixed(1)},${BOTTOM + 40}L${x(from).toFixed(1)},${BOTTOM + 40}Z`}
-        fill="#f0a33a"
+        fill="#d9b98c"
         fillOpacity={0.12}
       />
-      <path d={d} fill="none" stroke="#f0a33a" strokeWidth={5} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke="#d9b98c" strokeWidth={5} strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }

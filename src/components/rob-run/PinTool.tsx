@@ -13,7 +13,7 @@ import { BUILDINGS, DISTRICTS, keyImage, keysOf, MAP } from '@/content/rob-run/k
  */
 
 export const PIN_STORE = 'gameanchor:robrun:keys:pins';
-const LAMP = '#f0a33a';
+const LAMP = '#d9b98c';
 
 type Pins = Record<string, { x: number; y: number }>;
 
