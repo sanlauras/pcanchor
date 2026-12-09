@@ -13,3 +13,10 @@ CREATE TABLE IF NOT EXISTS news (
   title TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS news_ts ON news (ts);
+
+-- 通知（2026-12-09）の覚え書き。key: 'buildid'（前回のビルド番号）・'drop_alert_ts'（最後に急な減りを知らせた時刻）・
+-- 'hello_sent'（通知の設定ができたことを一度だけ知らせた）
+CREATE TABLE IF NOT EXISTS state (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
