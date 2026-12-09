@@ -29,14 +29,16 @@ export const ROB_RUN_SECTIONS: RobRunSection[] = [
     href: '/rob-run/tools',
     label: 'ツール',
     sub: 'コレクションテーブル チェックリスト・デコーダー計算など',
-    description: 'ROB RUN のコレクションテーブル チェックリスト、デコーダー計算、Shipments の費用計算などのツールです。計算はすべてブラウザの中で行います。',
+    description:
+      'ROB RUN の攻略ツールの一覧です。コレクションテーブル チェックリスト、デコーダー計算、Shipments の費用、鍵と金庫の地図、同接の推移、ワイプの残り時間があり、計算はすべてブラウザの中で行います。',
   },
   {
     id: 'items',
     href: '/rob-run/items',
     label: 'アイテム',
     sub: 'アイテムの解説と比較',
-    description: 'ROB RUN のアイテムの売値・レア度の一覧と解説です。値ごとに、ゲーム内で確かめたものか、コミュニティ情報かを出典と確認日つきで示しています。',
+    description:
+      'ROB RUN のアイテムの売値・レア度の一覧と解説です。値ごとに、ゲーム内で確かめたものか、コミュニティ情報かを出典と確認日つきで示しています。',
   },
   {
     id: 'guides',

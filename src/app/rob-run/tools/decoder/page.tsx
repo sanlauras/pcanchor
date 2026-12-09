@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
+import { toolJsonLd } from '@/content/rob-run/tools';
 import { DecoderTool } from '@/components/rob-run/DecoderTool';
 import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
 import { DECODER_SOURCE, DECODERS, FUSES, INSTALL_SECONDS } from '@/content/rob-run/decoder';
@@ -10,6 +11,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     'ROB RUN の拠点の建物とフェンスを選び、警備パネルに差さっているヒューズを入れると、防御点と、落とすのに要るデコーダーの数・取り付け時間が出ます。手持ちのデコーダーから、早さ優先と損の少なさ優先の組み合わせも出します。',
   path: '/rob-run/tools/decoder',
+  image: { url: '/og/rob-run/decoder.jpg', alt: 'ROB RUN デコーダー計算' },
 });
 
 /*
@@ -22,17 +24,13 @@ const h2 = 'mb-3 text-lg font-bold text-fog';
 export default function DecoderPage() {
   return (
     <main className="mx-auto max-w-[1000px] px-5 text-fog">
-      <nav aria-label="パンくず" className="pt-5 text-xs text-fog-mute">
-        <Link href="/" className="hover:text-fog">
-          ホーム
-        </Link>
-        <span aria-hidden> › </span>
-        <Link href="/rob-run/tools" className="hover:text-fog">
-          ツール
-        </Link>
-        <span aria-hidden> › </span>
-        <span>デコーダー計算</span>
-      </nav>
+      <RobRunCrumbs
+        trail={[
+          { href: '/rob-run/tools', label: 'ツール' },
+          { href: '/rob-run/tools/decoder', label: 'デコーダー計算' },
+        ]}
+        extra={[toolJsonLd('decoder')]}
+      />
 
       <header className="border-b border-line pt-4 pb-6">
         <h1 className="text-2xl font-bold">デコーダー計算</h1>
@@ -40,7 +38,8 @@ export default function DecoderPage() {
           狙う建物を選んで、警備パネルの枠にヒューズを入れていくと、防御点と、落とすのに要るデコーダーの数が出ます。手持ちの数を入れれば、どれを何個使うかも分かります。
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          値はコミュニティ情報で、まだゲーム内で確かめていません（確認日 {DECODER_SOURCE.checkedAt}）。アップデートで変わることがあります。
+          値はコミュニティ情報で、まだゲーム内で確かめていません（確認日 {DECODER_SOURCE.checkedAt}
+          ）。アップデートで変わることがあります。
         </p>
       </header>
 
@@ -55,12 +54,15 @@ export default function DecoderPage() {
         <section>
           <h2 className={h2}>パネルの仕組み</h2>
           <p>
-            拠点の建物とフェンスには、それぞれ警備パネルが付いています。防御点は、建物ごとの基本の点に、差したヒューズの点（アンコモン +{FUSES.uncommon.points}・エピック +
-            {FUSES.epic.points}・レジェンダリー +{FUSES.legendary.points}）を足したものです。デコーダーを1個差すたびにアンコモンで{DECODERS.uncommon.points}点、エピックで
-            {DECODERS.epic.points}点、レジェンダリーで{DECODERS.legendary.points}点減り、0 になると中に入れます。差したデコーダーは無くなります。
+            拠点の建物とフェンスには、それぞれ警備パネルが付いています。防御点は、建物ごとの基本の点に、差したヒューズの点（アンコモン
+            +{FUSES.uncommon.points}・エピック +{FUSES.epic.points}・レジェンダリー +{FUSES.legendary.points}
+            ）を足したものです。デコーダーを1個差すたびにアンコモンで{DECODERS.uncommon.points}点、エピックで
+            {DECODERS.epic.points}点、レジェンダリーで{DECODERS.legendary.points}点減り、0
+            になると中に入れます。差したデコーダーは無くなります。
           </p>
           <p className="mt-3">
-            1個の取り付けは{INSTALL_SECONDS}秒です。全部レジェンダリーで固めた小さな家（150点）をアンコモンだけで落とすと150個、30分かかります。レジェンダリーなら30個で6分です。持ち主はパネルで直せて、ヒューズは壊れないので、直されると防御点は元に戻ります。
+            1個の取り付けは{INSTALL_SECONDS}
+            秒です。全部レジェンダリーで固めた小さな家（150点）をアンコモンだけで落とすと150個、30分かかります。レジェンダリーなら30個で6分です。持ち主はパネルで直せて、ヒューズは壊れないので、直されると防御点は元に戻ります。
           </p>
           <p className="mt-3">
             ヒューズの差し方は外から見えないことがあります。そのときは、パネルの上に出している「空なら何点、全部レジェンダリーなら何点」の幅で見積もってください。
@@ -70,11 +72,13 @@ export default function DecoderPage() {
         <section>
           <h2 className={h2}>早さ優先と損の少なさ優先</h2>
           <p>
-            故買屋はレジェンダリーのデコーダーに {`$${DECODERS.legendary.sell.toLocaleString('en-US')}`}、アンコモンに {`$${DECODERS.uncommon.sell.toLocaleString('en-US')}`}
+            故買屋はレジェンダリーのデコーダーに {`$${DECODERS.legendary.sell.toLocaleString('en-US')}`}、アンコモンに{' '}
+            {`$${DECODERS.uncommon.sell.toLocaleString('en-US')}`}
             を払うとされています。1点あたりで見るとレジェンダリーがいちばん高くつくので、急がないならアンコモンから使うほうが損が少なくなります。逆に、守る人が来そうなら回数の少ない組み合わせが安全です。手持ちを入れると、この2つを並べて出します。
           </p>
           <p className="mt-3">
-            Black Market の物々交換では、アンコモン3個と $10,000 でエピック1個にできるとされています。減らせる点は同じ3点のままで、取り付けが2回分（24秒）短くなるだけです。
+            Black Market の物々交換では、アンコモン3個と $10,000
+            でエピック1個にできるとされています。減らせる点は同じ3点のままで、取り付けが2回分（24秒）短くなるだけです。
           </p>
         </section>
 
@@ -90,7 +94,12 @@ export default function DecoderPage() {
           <ul className="space-y-1">
             <li>
               建物の点・ヒューズとデコーダーの点・取り付け時間・買取額:{' '}
-              <a href={DECODER_SOURCE.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
+              <a
+                href={DECODER_SOURCE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-fog-dim underline hover:text-fog"
+              >
                 {DECODER_SOURCE.title}
               </a>
               （{DECODER_SOURCE.status}・確認日 {DECODER_SOURCE.checkedAt}）。日本語の名前と説明はこのサイトで書いたものです。

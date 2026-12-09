@@ -8,12 +8,17 @@
 /** [時刻（UTC の UNIX 秒）, 人数] */
 export type Sample = [number, number];
 
+/** Kefir の公式のお知らせ（Steam の Community Announcements）。題名とリンクだけ */
+export type NewsItem = { ts: number; title: string; url: string };
+
 export type PlayersData = {
   appId: number;
   intervalSec: number;
   /** いちばん古い記録の時刻。記録がまだ無ければ null */
   firstTs: number | null;
   samples: Sample[];
+  /** その期間（と、その3時間前から）のお知らせ。Worker の古い版では無いことがある */
+  news?: NewsItem[];
 };
 
 /** 本番はサイトと同じドメインの Worker。ローカルでは別のポートで動かす（.claude/launch.json の players-worker） */
@@ -155,4 +160,163 @@ export function nightBands(from: number, to: number): [number, number][] {
     if (b > a) bands.push([a, b]);
   }
   return bands;
+}
+
+/*
+ * 急な減りの印（2026-12-09 ユーザーの要望）。
+ * サーバーが落ちたときなどの「極端な減り」を、人数だけから機械的に見つける。理由は人数からは分からないので、
+ * 運営者の記録（player-events.ts）→ 近い時刻の公式のお知らせ → 「原因は未確認」の順に添える（推測を事実として書かない）。
+ */
+
+/** 直前の何秒を「ふだん」とみるか */
+const DROP_WINDOW_SEC = 3600;
+/**
+ * ふだん（直前60分の最大）のこの割合を下回ったら「急な減り」。
+ * 夜にかけての自然な減りは60分で1〜2割ほどなので、3割の減りで線を引いた（記録が増えたら見直す）
+ */
+const DROP_RATIO = 0.7;
+/**
+ * ふだんのこの割合まで戻ったら、急な減りの終わり。
+ * 9割にすると、夜にかけて自然に減る時間帯では戻りきらず、帯が何時間も続いてしまうので8割にした
+ */
+const RECOVER_RATIO = 0.8;
+/** これより長く記録が空いた所は「記録なし」 */
+const GAP_SEC = 30 * 60;
+/** お知らせを結び付ける範囲: 減りの始まりの3時間前から、終わりの1時間後まで */
+const NEWS_BEFORE_SEC = 3 * 3600;
+const NEWS_AFTER_SEC = 3600;
+
+export type Drop = {
+  /** 減る直前の記録の時刻（帯の左端） */
+  from: number;
+  /** 戻った記録の時刻（帯の右端）。続いているなら最後の記録の時刻 */
+  to: number;
+  ongoing: boolean;
+  /** 減る前のふだんの人数（直前60分の最大） */
+  before: number;
+  /** いちばん少なかった記録 */
+  low: Sample;
+};
+
+export function detectDrops(samples: Sample[]): Drop[] {
+  const drops: Drop[] = [];
+  let cur: Drop | null = null;
+  for (let i = 0; i < samples.length; i++) {
+    const s = samples[i];
+    if (!cur) {
+      let base = 0;
+      for (let j = i - 1; j >= 0 && samples[j][0] >= s[0] - DROP_WINDOW_SEC; j--) base = Math.max(base, samples[j][1]);
+      if (base > 0 && s[1] < base * DROP_RATIO) cur = { from: samples[i - 1][0], to: s[0], ongoing: true, before: base, low: s };
+    } else {
+      if (s[1] < cur.low[1]) cur.low = s;
+      cur.to = s[0];
+      if (s[1] >= cur.before * RECOVER_RATIO) {
+        cur.ongoing = false;
+        drops.push(cur);
+        cur = null;
+      }
+    }
+  }
+  if (cur) drops.push(cur);
+  return drops;
+}
+
+/** 記録が空いた区間（Steam から人数を取れなかった時間）。[空く前の記録, 空いた後の記録] */
+export function gaps(samples: Sample[]): [number, number][] {
+  const out: [number, number][] = [];
+  for (let i = 1; i < samples.length; i++)
+    if (samples[i][0] - samples[i - 1][0] > GAP_SEC) out.push([samples[i - 1][0], samples[i][0]]);
+  return out;
+}
+
+export type ReasonKind = 'checked' | 'official' | 'news' | 'unknown';
+
+export type Reason = {
+  kind: ReasonKind;
+  /** 画面に出す札 */
+  badge: string;
+  text: string;
+  source?: { title: string; url: string };
+};
+
+/** 運営者の記録の時刻（ISO）を UNIX 秒に */
+const isoSec = (s: string) => Math.floor(Date.parse(s) / 1000);
+
+/** 急な減りの理由。運営者の記録 → 近い時刻の公式のお知らせ → 未確認 の順 */
+export function reasonFor(
+  drop: Drop,
+  events: { from: string; to?: string; reason: string; status: '確認済み' | '公式'; source?: { title: string; url: string } }[],
+  news: NewsItem[] = [],
+): Reason {
+  const ev = events.find((e) => {
+    const a = isoSec(e.from);
+    const b = e.to ? isoSec(e.to) : a + 3600;
+    return a <= drop.to && b >= drop.from;
+  });
+  if (ev)
+    return {
+      kind: ev.status === '確認済み' ? 'checked' : 'official',
+      badge: ev.status,
+      text: ev.reason,
+      source: ev.source,
+    };
+  const near = news.filter((n) => n.ts >= drop.from - NEWS_BEFORE_SEC && n.ts <= drop.to + NEWS_AFTER_SEC);
+  if (near.length) {
+    const n = near[near.length - 1];
+    return {
+      kind: 'news',
+      badge: 'お知らせあり・未確認',
+      text: `同じ時間帯に公式のお知らせ「${n.title}」（${formatJst(n.ts)}）が出ています。アップデートの配信などでサーバーが止まった可能性がありますが、確かめていません。`,
+      source: { title: n.title, url: n.url },
+    };
+  }
+  return {
+    kind: 'unknown',
+    badge: '原因は未確認',
+    text: drop.ongoing
+      ? 'いま人数が急に減っています。理由はまだ分かっていません。'
+      : '理由は分かっていません。サーバーの不具合やメンテナンスのほか、Steam 側の不調でも同じように減ります。',
+  };
+}
+
+/** 減った割合（%・整数） */
+export function dropPct(d: Drop): number {
+  return Math.round((1 - d.low[1] / d.before) * 100);
+}
+
+/**
+ * 点を通る滑らかな線の SVG パス（2026-12-09 ユーザーの要望「かくかくしすぎ」）。
+ * 単調な3次補間（Fritsch–Carlson。d3 の curveMonotoneX と同じ考え方）。どの記録の点も必ず通り、
+ * 点と点の間で前後の記録より上や下にふくらまない。記録に無い山や谷を描かない（数字を作らない）ため、この方式にした。
+ */
+export function smoothPath(pts: [number, number][]): string {
+  const n = pts.length;
+  if (n === 0) return '';
+  const f = (v: number) => v.toFixed(1);
+  if (n < 3) return pts.map(([x, y], i) => `${i ? 'L' : 'M'}${f(x)},${f(y)}`).join('');
+  const dx: number[] = [];
+  const sl: number[] = [];
+  for (let i = 0; i < n - 1; i++) {
+    dx.push(pts[i + 1][0] - pts[i][0]);
+    sl.push(dx[i] ? (pts[i + 1][1] - pts[i][1]) / dx[i] : 0);
+  }
+  const m: number[] = [sl[0]];
+  for (let i = 1; i < n - 1; i++) {
+    // 向きが変わる点（山・谷）は平らにする。そうでなければ両側の傾きの調和平均
+    if (sl[i - 1] * sl[i] <= 0) m.push(0);
+    else {
+      const w1 = 2 * dx[i] + dx[i - 1];
+      const w2 = dx[i] + 2 * dx[i - 1];
+      m.push((w1 + w2) / (w1 / sl[i - 1] + w2 / sl[i]));
+    }
+  }
+  m.push(sl[n - 2]);
+  let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
+  for (let i = 0; i < n - 1; i++) {
+    const [x0, y0] = pts[i];
+    const [x1, y1] = pts[i + 1];
+    const h = dx[i] / 3;
+    d += `C${f(x0 + h)},${f(y0 + m[i] * h)},${f(x1 - h)},${f(y1 - m[i + 1] * h)},${f(x1)},${f(y1)}`;
+  }
+  return d;
 }

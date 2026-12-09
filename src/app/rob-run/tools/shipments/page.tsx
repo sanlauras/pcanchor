@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
+import { toolJsonLd } from '@/content/rob-run/tools';
 import Link from 'next/link';
 import { ShipmentsTool } from '@/components/rob-run/ShipmentsTool';
 import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
@@ -10,6 +12,7 @@ export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN Shipments の費用｜研究の木と、欲しい物までの研究費・購入費',
   description: `ROB RUN の Shipments（Lenny のパソコンでの研究）${SHIPMENTS.length}件を、分野ごとの木で並べました。欲しい物を押すと、前提の研究を含めた研究費と購入費の合計、研究の順番、必要な店のティアと刑期が分かります。`,
   path: '/rob-run/tools/shipments',
+  image: { url: '/og/rob-run/shipments.jpg', alt: 'ROB RUN Shipments の費用' },
 });
 
 /*
@@ -23,25 +26,23 @@ const allResearch = SHIPMENTS.reduce((n, s) => n + s.research, 0);
 export default function ShipmentsPage() {
   return (
     <main className="mx-auto max-w-[1360px] px-5 text-fog">
-      <nav aria-label="パンくず" className="pt-5 text-xs text-fog-mute">
-        <Link href="/" className="hover:text-fog">
-          ホーム
-        </Link>
-        <span aria-hidden> › </span>
-        <Link href="/rob-run/tools" className="hover:text-fog">
-          ツール
-        </Link>
-        <span aria-hidden> › </span>
-        <span>Shipments の費用</span>
-      </nav>
+      <RobRunCrumbs
+        trail={[
+          { href: '/rob-run/tools', label: 'ツール' },
+          { href: '/rob-run/tools/shipments', label: 'Shipments の費用' },
+        ]}
+        extra={[toolJsonLd('shipments')]}
+      />
 
       <header className="border-b border-line pt-4 pb-6">
         <h1 className="text-2xl font-bold">Shipments の費用</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
-          Black Market で売られる物は、先に Lenny のパソコン（Shipments）で研究しておく必要があります。研究には順番があり、欲しい物の手前にある研究もすべて済ませなければなりません。このページでは、その順番を木の形で見せ、欲しい物までにかかるお金を足し合わせます。
+          Black Market で売られる物は、先に Lenny
+          のパソコン（Shipments）で研究しておく必要があります。研究には順番があり、欲しい物の手前にある研究もすべて済ませなければなりません。このページでは、その順番を木の形で見せ、欲しい物までにかかるお金を足し合わせます。
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          値はコミュニティ情報で、まだゲーム内で確かめていません（確認日 {SHIPMENTS_SOURCE.checkedAt}）。アップデートやサーバーによって変わることがあります。
+          値はコミュニティ情報で、まだゲーム内で確かめていません（確認日 {SHIPMENTS_SOURCE.checkedAt}
+          ）。アップデートやサーバーによって変わることがあります。
         </p>
       </header>
 
@@ -56,20 +57,26 @@ export default function ShipmentsPage() {
         <section>
           <h2 className={h2}>研究と購入は別のお金</h2>
           <p>
-            研究費は、その物を Black Market の品ぞろえに出すために一度だけ払うお金です。購入費は、実際に1つ買うたびに払うお金です。たとえば Longhorn Van は研究に $50,000、1台買うのに $180,000 かかります。このツールの「購入費」は、欲しい物をそれぞれ1つずつ買う場合の額です。手前の物は研究するだけで、買わなくても先へ進めます。
+            研究費は、その物を Black Market
+            の品ぞろえに出すために一度だけ払うお金です。購入費は、実際に1つ買うたびに払うお金です。たとえば Longhorn Van は研究に
+            $50,000、1台買うのに $180,000
+            かかります。このツールの「購入費」は、欲しい物をそれぞれ1つずつ買う場合の額です。手前の物は研究するだけで、買わなくても先へ進めます。
           </p>
           <p className="mt-3">
-            {BRANCHES.length}分野{SHIPMENTS.length}件をすべて研究すると、研究費だけで {money(allResearch)} になります。全部を追うより、欲しい物を決めて、その道すじだけを進めるほうが現実的です。研究も購入した物も、ワイプでなくなります。
+            {BRANCHES.length}分野{SHIPMENTS.length}件をすべて研究すると、研究費だけで {money(allResearch)}{' '}
+            になります。全部を追うより、欲しい物を決めて、その道すじだけを進めるほうが現実的です。研究も購入した物も、ワイプでなくなります。
           </p>
         </section>
 
         <section>
           <h2 className={h2}>店のティアと刑期</h2>
           <p>
-            品ごとの「店 I〜III」は、その物を売っている店のティアです。ティアは地区のレベルに合わせて上がり、ティア III の物はティア III の地区でしか買えないとされています。
+            品ごとの「店 I〜III」は、その物を売っている店のティアです。ティアは地区のレベルに合わせて上がり、ティア III
+            の物はティア III の地区でしか買えないとされています。
           </p>
           <p className="mt-3">
-            一部の品は、研究するのに刑務所で過ごした年数（刑期）が必要です。合計の欄には、選んだ道すじの中でいちばん長い刑期を出しています。DRM-14 の系統のように1000年近く要るものもあるので、狙うなら早めに確かめておくと安心です。
+            一部の品は、研究するのに刑務所で過ごした年数（刑期）が必要です。合計の欄には、選んだ道すじの中でいちばん長い刑期を出しています。DRM-14
+            の系統のように1000年近く要るものもあるので、狙うなら早めに確かめておくと安心です。
           </p>
         </section>
 
@@ -92,7 +99,12 @@ export default function ShipmentsPage() {
           <ul className="space-y-1">
             <li>
               研究費・購入費・前提・店のティア・刑期・レア度:{' '}
-              <a href={SHIPMENTS_SOURCE.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
+              <a
+                href={SHIPMENTS_SOURCE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-fog-dim underline hover:text-fog"
+              >
                 {SHIPMENTS_SOURCE.title}
               </a>
               （{SHIPMENTS_SOURCE.status}・確認日 {SHIPMENTS_SOURCE.checkedAt}）。日本語の名前と説明はこのサイトで書いたものです。

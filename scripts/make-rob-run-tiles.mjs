@@ -226,3 +226,66 @@ await tile(
   await sharp(Buffer.from(svg)).composite(layers).png({ compressionLevel: 9 }).toFile('public/rob-run/tiles/keys.png');
   console.log('public/rob-run/tiles/keys.png');
 }
+
+// ワイプの残り時間（2026-12-09）: 運営者が自分で撮ったゲーム内のスクショ（Lenny's Motel の前を、バッグを背負った仲間と走る場面。assets/rob-run/wipe-cover.webp）。
+// 元は 1317×736。ほぼ 16:9 なので、横 1309 に切って 960×540 に縮める。
+// ほかのプレイヤーの名前（頭の上の Cryptbloom・NINJAKDollar と、左下のボイスの欄）は強くぼかす。
+{
+  const src = 'assets/rob-run/wipe-cover.webp';
+  const crop = { left: 4, top: 0, width: 1309, height: 736 };
+  const blurBoxes = [
+    { left: 440, top: 196, width: 210, height: 40 }, // 頭の上の名前
+    { left: 20, top: 660, width: 210, height: 46 }, // ボイスの欄
+  ];
+  const layers = await Promise.all(
+    blurBoxes.map(async (b) => ({ input: await sharp(src).extract(b).blur(12).toBuffer(), left: b.left - crop.left, top: b.top - crop.top })),
+  );
+  const buf = await sharp(src).extract(crop).composite(layers).png().toBuffer();
+  await sharp(buf).resize(W, H, { kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toFile('public/rob-run/tiles/wipe.png');
+  console.log('public/rob-run/tiles/wipe.png');
+}
+
+// 大麻の栽培タイマー（2026-12-09）: 栽培台 ＋ 3つの modification（Fan・Water Pump・UV Lamp）を並べ、下に伸びていく線（ゲームの育ち具合の線に合わせた図）。
+// 画像は Shipments と同じ、許可を得た robrun-wiki の切り抜き。数字は入れない。中身は y 140〜320（ホームの横長の箱で帯に隠れない範囲）
+{
+  const items = [
+    { id: 'cargo_charge_workbench_garden_bed', rarity: 'uncommon' },
+    { id: 'fan_1', rarity: 'uncommon' },
+    { id: 'water_pump_2', rarity: 'epic' },
+    { id: 'uv_lamp_3', rarity: 'legendary' },
+  ];
+  const cw = 130;
+  const gap = 14;
+  const plus = 50;
+  const total = items.length * cw + (items.length - 1) * gap + plus;
+  const left0 = Math.round((W - total) / 2);
+  const top = 140;
+  const xOf = (i) => left0 + i * (cw + gap) + (i > 0 ? plus : 0);
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%" fill="rgb(${NIGHT_DEEP})"/>`;
+  items.forEach((it, i) => {
+    svg += `<rect x="${xOf(i)}" y="${top}" width="${cw}" height="${cw}" rx="8" fill="${mix(RARITY[it.rarity])}"/>`;
+  });
+  // 栽培台と modification の間の「＋」
+  const px = left0 + cw + gap / 2 + plus / 2;
+  const py = top + cw / 2;
+  svg += `<path d="M${px - 13} ${py} H${px + 13} M${px} ${py - 13} V${py + 13}" stroke="${LAMP}" stroke-width="5" stroke-linecap="round"/>`;
+  // 育ち具合の線（左から6割ほど伸びたところ）
+  const bx = xOf(0);
+  const bw = xOf(items.length - 1) + cw - bx;
+  const by = top + cw + 34;
+  svg += `<rect x="${bx}" y="${by}" width="${bw}" height="14" rx="7" fill="rgb(40,46,56)"/>`;
+  svg += `<rect x="${bx}" y="${by}" width="${Math.round(bw * 0.62)}" height="14" rx="7" fill="#e8ecf1"/>`;
+  svg += '</svg>';
+  const layers = await Promise.all(
+    items.map(async (it, i) => {
+      const buf = await sharp(`public/rob-run/shipments/${it.id}.webp`)
+        .resize({ width: cw - 24, height: cw - 24, fit: 'inside', kernel: 'lanczos3' })
+        .png()
+        .toBuffer();
+      const { width, height } = await sharp(buf).metadata();
+      return { input: buf, left: Math.round(xOf(i) + (cw - width) / 2), top: Math.round(top + (cw - height) / 2) };
+    }),
+  );
+  await sharp(Buffer.from(svg)).composite(layers).png({ compressionLevel: 9 }).toFile('public/rob-run/tiles/grow.png');
+  console.log('public/rob-run/tiles/grow.png');
+}

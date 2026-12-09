@@ -23,6 +23,46 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-09',
+    title: '大麻の栽培タイマーを追加',
+    body: 'Grow Room の栽培台で大麻が育つ時間を、付けている modification（Fan・Water Pump・UV Lamp）ごとに出し、台ごとに自分のタイマーを置けるようにしました。収穫の時刻は日本時間で出ます。育つ時間と短縮の割合はコミュニティ情報で、ゲームから抜けている間も育つことは運営者が確かめました。',
+    areas: ['/', '/rob-run/tools', '/rob-run/tools/grow'],
+  },
+  {
+    date: '2026-12-09',
+    title: 'ツールのページに共有用の画像と構造化データ',
+    body: 'X などにツールのページのリンクを貼ったとき、そのツールの絵が出るようにしました。同接と鍵のページは、探されやすい言葉に合わせて題名を直し、サイトの説明文を、値ごとに出典と確認日を添えているという実際のやり方に合わせました。',
+    areas: [
+      '/',
+      '/rob-run/tools',
+      '/rob-run/tools/collection',
+      '/rob-run/tools/decoder',
+      '/rob-run/tools/keys',
+      '/rob-run/tools/players',
+      '/rob-run/tools/shipments',
+      '/rob-run/tools/wipe',
+      '/rob-run/items/valuables',
+    ],
+  },
+  {
+    date: '2026-12-09',
+    title: '運営者の紹介を更新',
+    body: '運営者の紹介に、ROB RUN を遊んでいる時間を書き足しました。',
+    areas: ['/about'],
+  },
+  {
+    date: '2026-12-09',
+    title: 'ツールの入口を同じ大きさにそろえた',
+    body: 'トップとツール一覧で、ツールの入口の大きさがツールごとに違っていたのを、全部同じ横長の形にそろえました。同接の推移には直近24時間の記録から描く小さな折れ線、ワイプの残り時間には運営者が撮ったゲーム内のスクリーンショットを付けています。',
+    areas: ['/', '/rob-run/tools'],
+  },
+  {
+    date: '2026-12-09',
+    title: 'ホームにいまの同時接続、グラフに急な減りの印',
+    body: 'ホームの右上で、いまの同時接続と24時間の小さな折れ線を見られるようにしました。推移のグラフでは、人数が急に減った所を赤い帯と番号で示し、グラフの下に、何人から何人に減ったかと理由を出します。理由は運営者が確かめたもの、同じ時間帯の公式のお知らせの順に添え、分からないものは「原因は未確認」と書きます。',
+    areas: ['/', '/rob-run/tools/players'],
+  },
+  {
+    date: '2026-12-09',
     title: '同時接続の推移を追加',
     body: 'ROB RUN の Steam 全体の同時接続数を10分ごとに記録し、24時間・7日・30日の推移を日本時間のグラフと日ごとの最大・最小の表で見られるようにしました。記録はこのサイトで取り始めた日からです。',
     areas: ['/', '/rob-run/tools', '/rob-run/tools/players', '/privacy'],
@@ -235,5 +275,7 @@ export function lastUpdated(path: string): string {
 
 /** サイト全体の最終更新日 */
 export function siteLastUpdated(): string {
-  return CHANGELOG.map((e) => e.date).sort().at(-1)!;
+  return CHANGELOG.map((e) => e.date)
+    .sort()
+    .at(-1)!;
 }

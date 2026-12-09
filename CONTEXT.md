@@ -1823,9 +1823,24 @@ AI が作ったと一目で分かる雰囲気・文言にしない。具体的�
   - サイトと同じ `pcanchor.jp/api/players*` に Worker のルートを置く
   - ローカルでは `.claude/launch.json` の players-worker（ポート 8788）で動かし、サイトはそこから読む（`src/lib/rob-run/players.ts` の `PLAYERS_API`）
 - ヘッダーの帯に今の人数を出すかは未決（全ページで API を読むことになるため）
+- **ホームの箱と急な減りの印（2026-12-09 ユーザーの要望）**
+  - ホーム右上に `PlayersNow`（いまの人数・24時間前との差・24時間の小さな折れ線）。読み込みはホームと推移のページで共通の `usePlayers(days)`（`src/lib/rob-run/use-players.ts`）
+  - 急な減り: `detectDrops`（`src/lib/rob-run/players.ts`）。直前60分の最大の **70%を下回ったら始まり、80%まで戻ったら終わり**。90%にすると夜の自然な減りで戻りきらず帯が何時間も続いたので80%にした。30分以上の空きは「記録なし」の斜線
+  - 理由は人数からは分からないので推測しない（ルール2）。順番: ①運営者の記録 `src/content/rob-run/player-events.ts`（確認済み／公式・出典つき。最初は空）②減りの3時間前〜終わりの1時間後に出た Kefir の公式のお知らせ（札は「お知らせあり・未確認」）③「原因は未確認」
+  - お知らせ: Worker が毎時0分の回（と表が空のとき）に `ISteamNews/GetNewsForApp/v2` を読み、`feedname = steam_community_announcements` だけを D1 の表 `news(gid, ts, title)` に残す。本文は保存しない。ニュースサイト・SteamDB の記事は除く。2026-12-09 に全件を見た限り、メンテナンスの告知は無く、パッチの配信（Patch Notes・Update）はある
+  - 運営者が「◯日◯時の減りは◯◯」と言ったら player-events.ts に足す（自分の言葉で書き、公式の文を写さない）
 
 ## 技術スタック
 
 - Next.js / TypeScript / Tailwind CSS / Supabase / Vercel
 - Claude Code（VS Code拡張）で実装、手動承認モードを使用
 - 複雑なタスクではプランモードを使う
+
+### 大麻の栽培タイマー（2026-12-09）
+- ページ `/rob-run/tools/grow`。データ `src/content/rob-run/grow.ts`、計算と保存 `src/lib/rob-run/grow.ts`、画面 `src/components/rob-run/GrowTimer.tsx`
+- 値（コミュニティ情報・未確認。4サイトが一致）: 何も付けない栽培台で1株60分（100段階×36秒）。株のレア度で時間は変わらない。Fan +12%・Water Pump +14%・UV Lamp +24%、1台3つまで足し算。時間 = 60分 ×（1 − 合計）で、3つ全部で30分
+  - robrunstatus.com はゲームデータ（Steam ビルド 26615022）から読んだ値。robruncompanion.com は何も付けない台を60分と測った。3つ全部の30分を遊んで測った確かな出典は無い（割り算の40分とするサイトも無い）
+- 運営者が確かめた（2026-12-09）: ゲームから抜けている間も育つ。ゲームでは育ち具合が白い線で出るだけで数字は出ない → 途中からは線の伸び具合をつまみ（5%刻み）で合わせる
+- modification の名前・画像・値段は Shipments のデータから引く（fan_1・water_pump_2・uv_lamp_3）
+- タイマーは台ごとに「植えた瞬間」をブラウザ（localStorage）に保存。modification を変えたときは育ち具合を保ったまま計算し直す。通知はページを開いている間だけ、許可した人だけ
+- 表紙は Shipments と同じ許可済みの切り抜きと、育ち具合の線の図（数字なし）

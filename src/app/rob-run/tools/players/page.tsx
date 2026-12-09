@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
+import { toolJsonLd } from '@/content/rob-run/tools';
 import { PlayersChart } from '@/components/rob-run/PlayersChart';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN の同時接続数の推移（Steam 全体・日本時間）',
+  title: 'ROB RUN の同接（同時接続数）の推移｜Steam 全体・日本時間',
   description:
-    'ROB RUN の Steam 全体の同時接続数を10分ごとに記録し、24時間・7日・30日の推移を日本時間のグラフで出します。日ごとの最大と最小の表つき。地域別・サーバー別の人数は公開されていないため扱いません。',
+    'ROB RUN の Steam 全体の同時接続数を10分ごとに記録し、24時間・7日・30日の推移を日本時間のグラフで出します。急に減った所には印と理由を付け、日ごとの最大と最小の表も載せています。',
   path: '/rob-run/tools/players',
+  image: { url: '/og/rob-run/players.jpg', alt: 'ROB RUN 同接の推移' },
 });
 
 /*
@@ -20,17 +22,13 @@ const h2 = 'mb-3 text-lg font-bold text-fog';
 export default function PlayersPage() {
   return (
     <main className="mx-auto max-w-[1000px] px-5 text-fog">
-      <nav aria-label="パンくず" className="pt-5 text-xs text-fog-mute">
-        <Link href="/" className="hover:text-fog">
-          ホーム
-        </Link>
-        <span aria-hidden> › </span>
-        <Link href="/rob-run/tools" className="hover:text-fog">
-          ツール
-        </Link>
-        <span aria-hidden> › </span>
-        <span>同時接続の推移</span>
-      </nav>
+      <RobRunCrumbs
+        trail={[
+          { href: '/rob-run/tools', label: 'ツール' },
+          { href: '/rob-run/tools/players', label: '同時接続の推移' },
+        ]}
+        extra={[toolJsonLd('players')]}
+      />
 
       <header className="border-b border-line pt-4 pb-6">
         <h1 className="text-2xl font-bold">同時接続の推移</h1>
@@ -54,6 +52,18 @@ export default function PlayersPage() {
           <p className="mt-3">
             Steam の説明どおり、Steam に接続していない状態で遊んでいる人は入りません。取れなかった回（Steam
             側の不調など）は数を埋めずに、グラフの線を切っています。
+          </p>
+        </section>
+
+        <section>
+          <h2 className={h2}>グラフの赤い印</h2>
+          <p>
+            直前1時間の最大から3割以上減った所を、記録から自動で見つけて赤い帯と番号を付けています。夜にかけての自然な減りはここまで急ではないので、印が付くのはサーバーの停止やアップデートの配信、Steam
+            の不調などで人が一斉に抜けたときです。
+          </p>
+          <p className="mt-3">
+            人数だけでは理由は分かりません。運営者が確かめた理由があればそれを、無ければ同じ時間帯に出た Kefir
+            の公式のお知らせ（Steam）を添えます。お知らせは「関係がありそう」というだけで、原因だと確かめたものではありません。どちらも無ければ「原因は未確認」と出します。
           </p>
         </section>
 

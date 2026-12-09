@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { articleHref, type RobRunArticle } from '@/content/rob-run/articles';
 import type { RobRunTool } from '@/content/rob-run/tools';
+import { PlayersCover } from './PlayersCover';
 
 /**
  * ROB RUN のページで共通に使う小さな部品（2026-12-03・R1）。
@@ -22,6 +23,7 @@ export function ImageTile({
   title,
   note,
   image,
+  cover,
   href,
   status,
   className = '',
@@ -29,6 +31,8 @@ export function ImageTile({
   title: string;
   note?: string;
   image?: string;
+  /** 画像の代わりに敷く部品（その場で描く表紙） */
+  cover?: React.ReactNode;
   href?: string;
   /** 「準備中」など、名前の右に添える札 */
   status?: string;
@@ -40,6 +44,7 @@ export function ImageTile({
         // eslint-disable-next-line @next/next/no-img-element
         <img src={image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
       )}
+      {cover}
       <span className="relative mt-auto flex w-full flex-wrap items-baseline gap-x-2 bg-night-deep px-3 py-2">
         <span className="text-sm text-fog">{title}</span>
         {note && <span className="text-xs text-fog-mute">{note}</span>}
@@ -64,28 +69,11 @@ export function ToolTile({ tool, className }: { tool: RobRunTool; className?: st
       title={tool.name}
       note={tool.note}
       image={tool.image}
+      cover={tool.cover === 'players-live' ? <PlayersCover /> : undefined}
       href={tool.ready ? tool.href : undefined}
       status={tool.ready ? undefined : '準備中'}
       className={className}
     />
-  );
-}
-
-/** ツールの控えめなボタン（同接の推移・ワイプ） */
-export function ToolButton({ tool }: { tool: RobRunTool }) {
-  const inner = (
-    <>
-      <span className="text-fog">{tool.name}</span>
-      <span className="text-xs text-fog-mute">{tool.ready ? tool.note : '準備中'}</span>
-    </>
-  );
-  const cls = 'flex flex-1 flex-wrap items-baseline gap-x-2 rounded border border-line-strong px-3 py-2 text-sm';
-  return tool.ready ? (
-    <Link href={tool.href} className={`${cls} hover:border-lamp`}>
-      {inner}
-    </Link>
-  ) : (
-    <div className={cls}>{inner}</div>
   );
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
+import { toolJsonLd } from '@/content/rob-run/tools';
 import { WipeNow } from '@/components/rob-run/WipeNow';
 import { WipeTool } from '@/components/rob-run/WipeTool';
 import {
@@ -18,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     'ROB RUN の新サーバーが開く時刻と、ワイプまでの残り時間を日本時間で出します。ゲームに出る自分のサーバーの経過時間（LIFETIME）を入れると、次のワイプまでの残り時間がトップにも出ます。公式の開設時刻と7日の周期から計算しています。',
   path: '/rob-run/tools/wipe',
+  image: { url: '/og/rob-run/wipe.jpg', alt: 'ROB RUN ワイプの残り時間' },
 });
 
 /*
@@ -30,17 +32,13 @@ const h2 = 'mb-3 text-lg font-bold text-fog';
 export default function WipePage() {
   return (
     <main className="mx-auto max-w-[1000px] px-5 text-fog">
-      <nav aria-label="パンくず" className="pt-5 text-xs text-fog-mute">
-        <Link href="/" className="hover:text-fog">
-          ホーム
-        </Link>
-        <span aria-hidden> › </span>
-        <Link href="/rob-run/tools" className="hover:text-fog">
-          ツール
-        </Link>
-        <span aria-hidden> › </span>
-        <span>ワイプの残り時間</span>
-      </nav>
+      <RobRunCrumbs
+        trail={[
+          { href: '/rob-run/tools', label: 'ツール' },
+          { href: '/rob-run/tools/wipe', label: 'ワイプの残り時間' },
+        ]}
+        extra={[toolJsonLd('wipe')]}
+      />
 
       <header className="border-b border-line pt-4 pb-6">
         <h1 className="text-2xl font-bold">ワイプの残り時間</h1>
@@ -68,7 +66,9 @@ export default function WipePage() {
         <section>
           <h2 className={h2}>計算のしかた</h2>
           <p>
-            公式の FAQ では「現時点では、ワイプの周期は{WIPE_CYCLE_DAYS}日」とされています。サーバー一覧の LIFETIME や、ゲームを開いたときの表示は、サーバーが開いてからの経過時間です。このツールは「今 − 経過時間」を開設の時刻とし、その
+            公式の FAQ では「現時点では、ワイプの周期は{WIPE_CYCLE_DAYS}日」とされています。サーバー一覧の LIFETIME
+            や、ゲームを開いたときの表示は、サーバーが開いてからの経過時間です。このツールは「今 −
+            経過時間」を開設の時刻とし、その
             {WIPE_CYCLE_DAYS}日後をワイプとして出しています。
           </p>
           <p className="mt-3">
@@ -82,7 +82,8 @@ export default function WipePage() {
             ))}
           </ul>
           <p>
-            米国東部の 8 PM ET は夏時間で日本時間が変わり、冬（11月〜3月ごろ）は 10:00、夏は 9:00 になります。ヨーロッパは一年中 2:00 です。{EXTRA_OPENINGS_NOTE}
+            米国東部の 8 PM ET は夏時間で日本時間が変わり、冬（11月〜3月ごろ）は 10:00、夏は 9:00 になります。ヨーロッパは一年中
+            2:00 です。{EXTRA_OPENINGS_NOTE}
           </p>
         </section>
 
@@ -99,7 +100,8 @@ export default function WipePage() {
             </li>
           </ul>
           <p className="mt-3 text-xs text-fog-mute">
-            {SERVER_TYPES_CHECKED}。Veterans の条件は 2026年12月1日の公式のお知らせとも一致します。種類によってワイプの周期が違うという情報は無いので、計算は種類に関係なく同じです。
+            {SERVER_TYPES_CHECKED}。Veterans の条件は
+            2026年12月1日の公式のお知らせとも一致します。種類によってワイプの周期が違うという情報は無いので、計算は種類に関係なく同じです。
           </p>
         </section>
 
@@ -107,7 +109,8 @@ export default function WipePage() {
           <h2 className={h2}>分かっていないこと</h2>
           <ul className="space-y-2">
             <li className="border-l-2 border-line-strong pl-3">
-              「開設のちょうど{WIPE_CYCLE_DAYS}日後」にワイプされることは、公式には書かれていません。周期と経過時間からの計算です。ずれていたら、ゲーム内の表示を優先してください。
+              「開設のちょうど{WIPE_CYCLE_DAYS}
+              日後」にワイプされることは、公式には書かれていません。周期と経過時間からの計算です。ずれていたら、ゲーム内の表示を優先してください。
             </li>
             <li className="border-l-2 border-line-strong pl-3">
               経過時間の表示は分単位（日だけのこともあります）なので、出てくる時刻もその細かさでずれます。

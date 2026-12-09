@@ -42,6 +42,7 @@ export default function AboutPage() {
             <p className="text-base font-bold text-fog">{OPERATOR.name}</p>
             <p className="mt-2">
               {'小学生のころから FPS を遊んでいて、もう10年以上になります。好きな FPS / TPS は Fortnite と VALORANT。'}
+              {'最近は ROB RUN にも大はまり中で、1か月で300時間以上遊んでいます。'}
               {'ほかにもマインクラフトや Apex Legends など、いろいろなゲームを遊んでいます。'}
             </p>
           </div>

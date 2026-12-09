@@ -27,6 +27,7 @@ export function pageMetadata({
   absoluteTitle = false,
   article,
   noindex = false,
+  image,
 }: {
   /** 検索結果に出る題名。absoluteTitle でなければ末尾に「｜ゲームアンカー」が付く */
   title: string;
@@ -46,7 +47,13 @@ export function pageMetadata({
    * canonical は自分自身のまま。サイトマップからは外す（sitemap.ts）
    */
   noindex?: boolean;
+  /**
+   * このページ専用の共有画像（2026-12-09。scripts/make-og.mjs が public/og/ に書き出す 1200×630）。
+   * 渡さないページはサイト共通の画像
+   */
+  image?: { url: string; alt: string };
 }): Metadata {
+  const og = image ? { ...OG_IMAGE, ...image } : OG_IMAGE;
   const fullTitle = absoluteTitle ? title : `${title}｜${SITE.name}`;
   const common = {
     locale: 'ja_JP',
@@ -54,7 +61,7 @@ export function pageMetadata({
     title: fullTitle,
     description,
     url: absoluteUrl(path),
-    images: [OG_IMAGE],
+    images: [og],
   };
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -75,7 +82,7 @@ export function pageMetadata({
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [OG_IMAGE.url],
+      images: [og.url],
     },
   };
 }

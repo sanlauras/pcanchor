@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { articlesNewestFirst } from '@/content/rob-run/articles';
 import { ITEM_PAGES } from '@/content/rob-run/item-pages';
 import { findSection, type RobRunSectionId } from '@/content/rob-run/sections';
 import { ROB_RUN_TOOLS } from '@/content/rob-run/tools';
 import { pageMetadata } from '@/lib/seo';
 import { ArticleRow, ImageTile, ToolTile } from './parts';
+import { RobRunCrumbs } from './RobRunCrumbs';
 
 /**
  * ROB RUN の節のページ（/rob-run/news など5つ）の共通の中身（2026-12-03・R1）。
@@ -23,7 +23,9 @@ export function sectionHasContent(id: RobRunSectionId): boolean {
 export function sectionMetadata(id: RobRunSectionId): Metadata {
   const s = findSection(id);
   return pageMetadata({
-    title: `ROB RUN の${s.label}`,
+    // ツールの節だけは「攻略ツール一覧」で探されるので題名を変える。共有画像もツールの節だけ専用（2026-12-09）
+    title: id === 'tools' ? 'ROB RUN の攻略ツール一覧' : `ROB RUN の${s.label}`,
+    ...(id === 'tools' ? { image: { url: '/og/rob-run/tools.jpg', alt: 'ROB RUN の攻略ツール' } } : {}),
     description: s.description,
     path: s.href,
     noindex: !sectionHasContent(id),
@@ -34,13 +36,7 @@ export function SectionPage({ id }: { id: RobRunSectionId }) {
   const s = findSection(id);
   return (
     <main className="mx-auto max-w-[1240px] px-5 text-fog">
-      <nav aria-label="パンくず" className="pt-5 text-xs text-fog-mute">
-        <Link href="/" className="hover:text-fog">
-          ホーム
-        </Link>
-        <span aria-hidden> › </span>
-        <span>{s.label}</span>
-      </nav>
+      <RobRunCrumbs trail={[{ href: s.href, label: s.label }]} />
       <header className="border-b border-line pt-4 pb-6">
         <h1 className="text-2xl font-bold">ROB RUN の{s.label}</h1>
         <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-fog-dim">{s.description}</p>
@@ -70,7 +66,7 @@ function ToolList() {
     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {ROB_RUN_TOOLS.map((t) => (
         <li key={t.id} className="flex flex-col gap-2">
-          <ToolTile tool={t} className="min-h-32" />
+          <ToolTile tool={t} className="aspect-[12/5]" />
           <p className="text-xs leading-relaxed text-fog-dim">{t.description}</p>
         </li>
       ))}

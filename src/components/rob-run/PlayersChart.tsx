@@ -1,18 +1,26 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { PLAYER_EVENTS } from '@/content/rob-run/player-events';
+import { usePlayers } from '@/lib/rob-run/use-players';
 import {
   dailyStats,
+  detectDrops,
+  type Drop,
+  dropPct,
+  gaps,
+  reasonFor,
+  type Reason,
   formatCount,
   formatDay,
   formatJst,
   nightBands,
-  PLAYERS_API,
   type PlayersData,
   RANGES,
   type Sample,
   segments,
   shortCount,
+  smoothPath,
   xTicks,
   yTicks,
 } from '@/lib/rob-run/players';
@@ -27,28 +35,22 @@ import {
 const LAMP = '#f0a33a';
 /** グラフは画面の幅そのままの大きさで描く（縮めて描くと、スマホで文字が小さくなりすぎるため）。高さは幅で決める */
 const chartHeight = (w: number) => (w < 520 ? 220 : 300);
-const PAD = { l: 52, r: 14, t: 14, b: 30 };
+const PAD = { l: 52, r: 14, t: 22, b: 30 };
+/** globals.css の --rarity-exotic。急な減りの印。線のランプ色と見分けやすい赤 */
+const ALERT = '#e0564e';
 
-type State = { status: 'loading' } | { status: 'error' } | { status: 'ok'; data: PlayersData };
+/** 急な減りと、その理由 */
+export type Marked = { n: number; drop: Drop; reason: Reason };
+
+/** 期間の中の急な減りに番号と理由を付ける（ホームの箱でも使う） */
+export function markDrops(data: PlayersData): Marked[] {
+  return detectDrops(data.samples).map((drop, i) => ({ n: i + 1, drop, reason: reasonFor(drop, PLAYER_EVENTS, data.news) }));
+}
 
 export function PlayersChart() {
   const [days, setDays] = useState<number>(7);
-  // 期間ごとに読んだ結果を持つ。まだ無い期間は「読み込み中」。一度読んだ期間に戻るときは読み直さない
-  const [results, setResults] = useState<Record<number, State>>({});
-  const state: State = results[days] ?? { status: 'loading' };
-
-  useEffect(() => {
-    if (results[days]) return;
-    let alive = true;
-    const done = (s: State) => alive && setResults((p) => ({ ...p, [days]: s }));
-    fetch(`${PLAYERS_API}?days=${days}`)
-      .then((r) => (r.ok ? (r.json() as Promise<PlayersData>) : Promise.reject(new Error(String(r.status)))))
-      .then((data) => done({ status: 'ok', data }))
-      .catch(() => done({ status: 'error' }));
-    return () => {
-      alive = false;
-    };
-  }, [days, results]);
+  const state = usePlayers(days);
+  const marked = useMemo(() => (state.status === 'ok' ? markDrops(state.data) : []), [state]);
 
   const samples = state.status === 'ok' ? state.data.samples : [];
   const latest = samples[samples.length - 1];
@@ -97,11 +99,14 @@ export function PlayersChart() {
         {state.status === 'loading' && <Placeholder text="記録を読み込んでいます" />}
         {state.status === 'error' && <Placeholder text="いまは記録を読み込めません。少し待ってから開き直してください。" />}
         {state.status === 'ok' && samples.length === 0 && <Placeholder text="この期間の記録はまだありません。" />}
-        {state.status === 'ok' && samples.length > 0 && <Chart data={state.data} days={days} />}
+        {state.status === 'ok' && samples.length > 0 && <Chart data={state.data} days={days} marked={marked} />}
       </div>
       <p className="mt-2 text-[11px] leading-relaxed text-fog-mute">
-        網かけは日本時間の 0〜6時。線が途切れている所は、Steam から人数を取れなかった時間です。
+        網かけは日本時間の 0〜6時。赤い帯と番号は、人数が急に減った所（下の一覧に理由）。斜線は、Steam
+        から人数を取れなかった時間です。
       </p>
+
+      {state.status === 'ok' && samples.length > 0 && <DropList marked={marked} />}
 
       {state.status === 'ok' && samples.length > 0 && <DailyTable samples={samples} />}
     </div>
@@ -114,7 +119,7 @@ function Placeholder({ text }: { text: string }) {
   );
 }
 
-function Chart({ data, days }: { data: PlayersData; days: number }) {
+function Chart({ data, days, marked }: { data: PlayersData; days: number; marked: Marked[] }) {
   const { samples, intervalSec } = data;
   const svgRef = useRef<SVGSVGElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -144,9 +149,7 @@ function Chart({ data, days }: { data: PlayersData; days: number }) {
   }, [samples, days, W, H]);
 
   const segs = segments(samples, intervalSec);
-  const lines = segs
-    .filter((seg) => seg.length > 1)
-    .map((seg) => seg.map((s, i) => `${i ? 'L' : 'M'}${g.x(s[0]).toFixed(1)},${g.y(s[1]).toFixed(1)}`).join(''));
+  const lines = segs.filter((seg) => seg.length > 1).map((seg) => smoothPath(seg.map((s) => [g.x(s[0]), g.y(s[1])])));
   // 前後がつながらない1回だけの記録は、線にならないので点で出す（記録を始めた直後など）
   const dots = segs.filter((seg) => seg.length === 1).map((seg) => seg[0]);
 
@@ -169,6 +172,8 @@ function Chart({ data, days }: { data: PlayersData; days: number }) {
   }
 
   const hx = hover ? g.x(hover[0]) : 0;
+  const hoverDrop = hover ? marked.find((m) => hover[0] >= m.drop.from && hover[0] <= m.drop.to) : undefined;
+  const holes = gaps(samples);
 
   return (
     <div ref={boxRef} className="relative">
@@ -181,6 +186,25 @@ function Chart({ data, days }: { data: PlayersData; days: number }) {
       >
         {nightBands(g.from, g.to).map(([a, b]) => (
           <rect key={a} x={g.x(a)} y={PAD.t} width={g.x(b) - g.x(a)} height={H - PAD.t - PAD.b} fill="#1b2129" />
+        ))}
+        <defs>
+          <pattern id="players-gap" width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1={0} y1={0} x2={0} y2={6} stroke="#3a4553" strokeWidth={2} />
+          </pattern>
+        </defs>
+        {holes.map(([a, b]) => (
+          <rect key={a} x={g.x(a)} y={PAD.t} width={g.x(b) - g.x(a)} height={H - PAD.t - PAD.b} fill="url(#players-gap)" />
+        ))}
+        {marked.map((m) => (
+          <rect
+            key={m.n}
+            x={g.x(m.drop.from)}
+            y={PAD.t}
+            width={Math.max(4, g.x(m.drop.to) - g.x(m.drop.from))}
+            height={H - PAD.t - PAD.b}
+            fill={ALERT}
+            fillOpacity={0.18}
+          />
         ))}
         {g.ticksY.map((v) => (
           <g key={v}>
@@ -209,6 +233,22 @@ function Chart({ data, days }: { data: PlayersData; days: number }) {
         {dots.map((s) => (
           <circle key={s[0]} cx={g.x(s[0])} cy={g.y(s[1])} r={3} fill={LAMP} />
         ))}
+        {marked.map((m) => {
+          // 番号の丸は、枠の端で欠けないよう内側に収める
+          const cx = Math.min(
+            W - 10,
+            Math.max(PAD.l + 10, (g.x(m.drop.from) + Math.max(g.x(m.drop.from) + 4, g.x(m.drop.to))) / 2),
+          );
+          return (
+            <g key={m.n} pointerEvents="none">
+              <line x1={cx} x2={cx} y1={PAD.t} y2={g.y(m.drop.low[1])} stroke={ALERT} strokeWidth={1} strokeDasharray="2 3" />
+              <circle cx={cx} cy={PAD.t - 2} r={9} fill={ALERT} stroke="#0e1116" strokeWidth={2} />
+              <text x={cx} y={PAD.t + 2} textAnchor="middle" fontSize={11} fontWeight={700} fill="#0e1116">
+                {m.n}
+              </text>
+            </g>
+          );
+        })}
         {hover && (
           <g pointerEvents="none">
             <line x1={hx} x2={hx} y1={PAD.t} y2={H - PAD.b} stroke="#9aa4b1" strokeWidth={1} strokeDasharray="3 3" />
@@ -237,9 +277,75 @@ function Chart({ data, days }: { data: PlayersData; days: number }) {
         >
           <div className="text-fog-mute">{formatJst(hover[0])}</div>
           <div className="font-mono font-bold text-fog tabular-nums">{formatCount(hover[1])} 人</div>
+          {hoverDrop && (
+            <div className="mt-1 max-w-[16rem] border-t border-line pt-1 whitespace-normal">
+              <span className="font-bold text-rarity-exotic">
+                印{hoverDrop.n}: 急な減り −{dropPct(hoverDrop.drop)}%
+              </span>
+              <span className="block text-fog-dim">{hoverDrop.reason.badge}</span>
+            </div>
+          )}
         </div>
       )}
     </div>
+  );
+}
+
+const BADGE: Record<Reason['kind'], string> = {
+  checked: 'border-lamp text-lamp',
+  official: 'border-lamp text-lamp',
+  news: 'border-line-strong text-fog',
+  unknown: 'border-line-strong text-fog-mute',
+};
+
+/** グラフの印の一覧。理由は札の文字で分ける（色だけに頼らない） */
+function DropList({ marked }: { marked: Marked[] }) {
+  return (
+    <section className="mt-6" aria-labelledby="drops-title">
+      <h3 id="drops-title" className="text-sm font-bold text-fog">
+        グラフの印（人数が急に減った所）
+      </h3>
+      {marked.length === 0 ? (
+        <p className="mt-2 text-sm text-fog-mute">この期間に急な減りはありません。</p>
+      ) : (
+        <ol className="mt-2 divide-y divide-line-soft border-y border-line-soft">
+          {marked.map(({ n, drop, reason }) => (
+            <li key={n} id={`drop-${n}`} className="flex gap-3 py-3">
+              <span
+                aria-hidden
+                className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rarity-exotic font-mono text-xs font-bold text-night-deep"
+              >
+                {n}
+              </span>
+              <div className="min-w-0 text-sm">
+                <div className="text-fog">
+                  <span className="sr-only">印{n}: </span>
+                  {formatJst(drop.from)}〜{drop.ongoing ? 'いまも続いています' : formatJst(drop.to, false)}
+                </div>
+                <div className="font-mono text-fog-dim tabular-nums">
+                  {formatCount(drop.before)} 人 → {formatCount(drop.low[1])} 人
+                  <span className="ml-2 font-bold text-rarity-exotic">−{dropPct(drop)}%</span>
+                </div>
+                <p className="mt-1 leading-relaxed text-fog-dim">
+                  <span className={`mr-2 inline-block rounded border px-1.5 text-[11px] leading-5 ${BADGE[reason.kind]}`}>
+                    {reason.badge}
+                  </span>
+                  {reason.text}
+                  {reason.source && (
+                    <a href={reason.source.url} target="_blank" rel="noopener noreferrer" className="ml-1 text-lamp underline">
+                      {reason.kind === 'news' ? 'お知らせを開く' : '出典'}
+                    </a>
+                  )}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      <p className="mt-2 text-[11px] leading-relaxed text-fog-mute">
+        直前1時間の最大から3割以上減った所を、記録から自動で見つけています。理由は人数からは分からないので、運営者が確かめたもの、同じ時間帯に出た公式のお知らせ、の順に添えます。どちらも無ければ「原因は未確認」です。
+      </p>
+    </section>
   );
 }
 

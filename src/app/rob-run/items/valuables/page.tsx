@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { ValuablesList } from '@/components/rob-run/ValuablesList';
 import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
 import { VALUABLES, VALUABLES_SOURCE } from '@/content/rob-run/valuables';
@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN アイテムの売値一覧（アイテム一覧）｜高い順・レア度・1マスあたりの値段',
   description: `ROB RUN で故買屋に売れるアイテム${VALUABLES.length}件を、売値の高い順に並べました。1マスあたりの値段・バッグでの大きさ・レア度・使うコレクションも載せ、並べ替えと検索ができます。`,
   path: '/rob-run/items/valuables',
+  image: { url: '/og/rob-run/valuables.jpg', alt: 'ROB RUN アイテムの売値一覧' },
 });
 
 /*
@@ -21,25 +22,22 @@ const h2 = 'mb-3 text-lg font-bold text-fog';
 export default function ValuablesPage() {
   return (
     <main className="mx-auto max-w-[1240px] px-5 text-fog">
-      <nav aria-label="パンくず" className="pt-5 text-xs text-fog-mute">
-        <Link href="/" className="hover:text-fog">
-          ホーム
-        </Link>
-        <span aria-hidden> › </span>
-        <Link href="/rob-run/items" className="hover:text-fog">
-          アイテム
-        </Link>
-        <span aria-hidden> › </span>
-        <span>アイテムの売値一覧</span>
-      </nav>
+      <RobRunCrumbs
+        trail={[
+          { href: '/rob-run/items', label: 'アイテム' },
+          { href: '/rob-run/items/valuables', label: 'アイテムの売値一覧' },
+        ]}
+      />
 
       <header className="pt-4 pb-6">
         <h1 className="text-2xl font-bold">アイテムの売値一覧（アイテム一覧）</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
-          故買屋（Fence）に売れる{VALUABLES.length}件を、売値の高い順に並べました。画像の地の色はレア度で、赤がエキゾチック、金がレジェンダリー、紫がエピック、緑がアンコモン、灰色がコモンです。見出しを押すと並べ替えられます。
+          故買屋（Fence）に売れる{VALUABLES.length}
+          件を、売値の高い順に並べました。画像の地の色はレア度で、赤がエキゾチック、金がレジェンダリー、紫がエピック、緑がアンコモン、灰色がコモンです。見出しを押すと並べ替えられます。
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          値はコミュニティ情報で、まだゲーム内で1つずつ確かめてはいません（確認日 {VALUABLES_SOURCE.checkedAt}）。アップデートで変わることがあります。
+          値はコミュニティ情報で、まだゲーム内で1つずつ確かめてはいません（確認日 {VALUABLES_SOURCE.checkedAt}
+          ）。アップデートで変わることがあります。
         </p>
       </header>
 
@@ -49,13 +47,14 @@ export default function ValuablesPage() {
         <section>
           <h2 className={h2}>売値と「1マスあたり」の見方</h2>
           <p>
-            売値は、悪名（Notoriety）が 1 のときに故買屋が払う額です。悪名を上げると買い取り額も上がり、悪名 5 では 1.5倍になるとされています。
+            売値は、悪名（Notoriety）が 1 のときに故買屋が払う額です。悪名を上げると買い取り額も上がり、悪名 5 では
+            1.5倍になるとされています。
           </p>
           <p className="mt-3">
             バッグはマス目で区切られていて、大きい品ほど多くのマスを使います。「1マスあたり」は、1マスに詰めたときの値段です。重ねられる品は、重ねられる数をまとめて1マスとして数えています。バッグがいっぱいになったら、この値が低い物から置いていくと、持ち帰る額が大きくなります。
           </p>
           <p className="mt-3">
-            売値が安くても、コレクションに使う品は手元に残す価値があります。「コレクション」の欄のセット名を押すと、コレクションテーブル チェックリストのそのセットへ移ります。
+            売値が安くても、コレクションに使う品は手元に残す価値があります。「コレクション」の欄のセット名を押すと、コレクションテーブルチェックリストのそのセットへ移ります。
           </p>
         </section>
 
@@ -64,7 +63,12 @@ export default function ValuablesPage() {
           <ul className="space-y-1">
             <li>
               売値・大きさ・レア度:{' '}
-              <a href={VALUABLES_SOURCE.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
+              <a
+                href={VALUABLES_SOURCE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-fog-dim underline hover:text-fog"
+              >
                 {VALUABLES_SOURCE.title}
               </a>
               （確認日 {VALUABLES_SOURCE.checkedAt}。{VALUABLES_SOURCE.note}）。日本語の名前と説明はこのサイトで書いたものです。

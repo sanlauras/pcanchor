@@ -124,3 +124,77 @@ async function main() {
 }
 
 await main();
+
+/*
+ * ページごとのカード（2026-12-09）。X などに ROB RUN のツールのリンクを貼ったとき、そのページの絵が出るようにする。
+ * 左にページの名前と一言、右にそのツールの表紙（public/rob-run/tiles。自前の図と運営者のスクショ）、下の帯に非公式の断り（ルール7）。
+ * 表紙の無いページ（同接・ツール一覧）は文字だけ。同接は作った線を描かない（本物の記録に見えるため）。
+ * 出力: public/og/rob-run/<id>.jpg。pageMetadata の image で各ページが指す。
+ */
+const CARDS = [
+  { id: 'collection', name: 'コレクションテーブル チェックリスト', note: '集めた物にチェックして報酬を計算', tile: 'collection' },
+  { id: 'decoder', name: 'デコーダー計算', note: '拠点に要るデコーダーの数と時間', tile: 'decoder' },
+  { id: 'shipments', name: 'Shipments の費用', note: '欲しい物までの研究費と購入費の合計', tile: 'shipments' },
+  { id: 'keys', name: '鍵と金庫の地図', note: '鍵で開く建物と、要る Mini Drill の数', tile: 'keys' },
+  { id: 'wipe', name: 'ワイプの残り時間', note: '新サーバーとワイプを日本時間で', tile: 'wipe' },
+  { id: 'grow', name: '大麻の栽培タイマー', note: '育つ時間と収穫の時刻を日本時間で', tile: 'grow' },
+  { id: 'players', name: '同接の推移', note: 'Steam 全体の同時接続数を10分ごとに記録。日本時間のグラフ' },
+  { id: 'tools', name: '攻略ツール', note: 'コレクション・デコーダー・鍵・栽培タイマーほか' },
+  { id: 'valuables', name: 'アイテムの売値一覧', note: '高い順・レア度・1マスあたりの値段', tile: 'items' },
+];
+
+async function cards() {
+  const fonts = await loadFonts();
+  const box = (key, style, children) => h('div', { key, style: { display: 'flex', ...style } }, children);
+  const outDir = join(ROOT, 'public/og/rob-run');
+  mkdirSync(outDir, { recursive: true });
+  for (const c of CARDS) {
+    const tile = c.tile
+      ? `data:image/png;base64,${readFileSync(join(ROOT, `public/rob-run/tiles/${c.tile}.png`)).toString('base64')}`
+      : null;
+    const el = box('root', { width: OUT_W, height: OUT_H, flexDirection: 'column', backgroundColor: NIGHT, fontFamily: 'BizUD' }, [
+      box('main', { flex: 1, alignItems: 'center', paddingLeft: 64, paddingRight: 48 }, [
+        box('text', { flex: 1, flexDirection: 'column', paddingRight: tile ? 40 : 0 }, [
+          box('logo', { alignItems: 'center', color: FOG_DIM, fontSize: 28, fontFamily: 'Dela' }, [
+            h(
+              'svg',
+              { key: 'anchor', width: 34, height: 34, viewBox: '0 0 32 32', style: { marginRight: 12 } },
+              h('g', { fill: 'none', stroke: LAMP, strokeWidth: 2.9, strokeLinecap: 'square' }, [
+                h('circle', { key: 'c', cx: 16, cy: 6, r: 2.8 }),
+                h('path', { key: 'v', d: 'M16 9v18' }),
+                h('path', { key: 'h', d: 'M10 13.5h12' }),
+                h('path', { key: 'a', d: 'M5 18c0 6 5 9 11 9s11-3 11-9' }),
+              ]),
+            ),
+            h('div', { key: 'name' }, 'ゲームアンカー'),
+          ]),
+          box('game', { marginTop: 36, color: LAMP, fontSize: 30 }, 'ROB RUN'),
+          box('title', { marginTop: 8, color: FOG, fontSize: c.name.length > 8 ? 50 : 62, lineHeight: 1.2 }, c.name),
+          box('note', { marginTop: 22, color: FOG_DIM, fontSize: 28, lineHeight: 1.45 }, c.note),
+        ]),
+        ...(tile
+          ? [
+              h('img', {
+                key: 'tile',
+                src: tile,
+                width: 560,
+                height: 315,
+                style: { borderRadius: 10, border: `2px solid ${LINE}`, objectFit: 'cover' },
+              }),
+            ]
+          : []),
+      ]),
+      box(
+        'foot',
+        { height: 64, alignItems: 'center', paddingLeft: 64, backgroundColor: NIGHT_DEEP, borderTop: `1px solid ${LINE}`, color: FOG_DIM, fontSize: 22 },
+        '非公式ファンサイト・Kefir とは関係ありません',
+      ),
+    ]);
+    const png = Buffer.from(await new ImageResponse(el, { width: OUT_W, height: OUT_H, fonts }).arrayBuffer());
+    const jpg = await sharp(png).jpeg({ quality: 88, chromaSubsampling: '4:4:4' }).toBuffer();
+    writeFileSync(join(outDir, `${c.id}.jpg`), jpg);
+    console.log(`  public/og/rob-run/${c.id}.jpg (${(jpg.length / 1024).toFixed(0)} KB)`);
+  }
+}
+
+await cards();
