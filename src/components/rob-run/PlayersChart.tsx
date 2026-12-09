@@ -185,7 +185,7 @@ function Chart({ data, days, marked }: { data: PlayersData; days: number; marked
         aria-label="同時接続数の推移のグラフ"
       >
         {nightBands(g.from, g.to).map(([a, b]) => (
-          <rect key={a} x={g.x(a)} y={PAD.t} width={g.x(b) - g.x(a)} height={H - PAD.t - PAD.b} fill="#1b2129" />
+          <rect key={a} x={g.x(a)} y={PAD.t} width={g.x(b) - g.x(a)} height={H - PAD.t - PAD.b} fill="#1d1a17" />
         ))}
         <defs>
           <pattern id="players-gap" width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -209,7 +209,7 @@ function Chart({ data, days, marked }: { data: PlayersData; days: number; marked
         {g.ticksY.map((v) => (
           <g key={v}>
             <line x1={PAD.l} x2={W - PAD.r} y1={g.y(v)} y2={g.y(v)} stroke={v === 0 ? '#3a4553' : '#222a34'} strokeWidth={1} />
-            <text x={PAD.l - 8} y={g.y(v) + 4} textAnchor="end" fontSize={11} fill="#808a99">
+            <text x={PAD.l - 8} y={g.y(v) + 4} textAnchor="end" fontSize={11} fill="#a09385">
               {shortCount(v)}
             </text>
           </g>
@@ -222,7 +222,7 @@ function Chart({ data, days, marked }: { data: PlayersData; days: number; marked
             y={H - 10}
             textAnchor={g.x(t) > W - 40 ? 'end' : g.x(t) < PAD.l + 30 ? 'start' : 'middle'}
             fontSize={11}
-            fill="#808a99"
+            fill="#a09385"
           >
             {days === 1 ? formatJst(t, false) : formatDay(t, narrow)}
           </text>
@@ -242,8 +242,8 @@ function Chart({ data, days, marked }: { data: PlayersData; days: number; marked
           return (
             <g key={m.n} pointerEvents="none">
               <line x1={cx} x2={cx} y1={PAD.t} y2={g.y(m.drop.low[1])} stroke={ALERT} strokeWidth={1} strokeDasharray="2 3" />
-              <circle cx={cx} cy={PAD.t - 2} r={9} fill={ALERT} stroke="#0e1116" strokeWidth={2} />
-              <text x={cx} y={PAD.t + 2} textAnchor="middle" fontSize={11} fontWeight={700} fill="#0e1116">
+              <circle cx={cx} cy={PAD.t - 2} r={9} fill={ALERT} stroke="#100e0d" strokeWidth={2} />
+              <text x={cx} y={PAD.t + 2} textAnchor="middle" fontSize={11} fontWeight={700} fill="#100e0d">
                 {m.n}
               </text>
             </g>
@@ -251,8 +251,8 @@ function Chart({ data, days, marked }: { data: PlayersData; days: number; marked
         })}
         {hover && (
           <g pointerEvents="none">
-            <line x1={hx} x2={hx} y1={PAD.t} y2={H - PAD.b} stroke="#9aa4b1" strokeWidth={1} strokeDasharray="3 3" />
-            <circle cx={hx} cy={g.y(hover[1])} r={5} fill={LAMP} stroke="#0e1116" strokeWidth={2} />
+            <line x1={hx} x2={hx} y1={PAD.t} y2={H - PAD.b} stroke="#b8ad9f" strokeWidth={1} strokeDasharray="3 3" />
+            <circle cx={hx} cy={g.y(hover[1])} r={5} fill={LAMP} stroke="#100e0d" strokeWidth={2} />
           </g>
         )}
         {/* 触れる範囲は線より広く、グラフ全体 */}

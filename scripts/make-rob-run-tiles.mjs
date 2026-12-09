@@ -9,8 +9,8 @@ import sharp from 'sharp';
 
 const W = 960;
 const H = 540;
-const NIGHT_DEEP = [14, 17, 22];
-const LAMP = '#f0a33a';
+const NIGHT_DEEP = [16, 14, 13]; // --night-deep #100e0d（2026-12-10 に配色を変えた）
+const LAMP = '#d9b98c';
 const RARITY = {
   exotic: [224, 86, 78],
   legendary: [227, 192, 74],

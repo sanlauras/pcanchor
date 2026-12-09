@@ -28,12 +28,12 @@ const OUT_W = 1200;
 const OUT_H = 630;
 
 /** globals.css のゲームアンカーの色と同じ値 */
-const NIGHT = '#12161c';
-const NIGHT_DEEP = '#0e1116';
-const LINE = '#2a323d';
-const FOG = '#d9dee5';
-const FOG_DIM = '#9aa4b1';
-const LAMP = '#f0a33a';
+const NIGHT = '#151311';
+const NIGHT_DEEP = '#100e0d';
+const LINE = '#2e2a25';
+const FOG = '#efe8de';
+const FOG_DIM = '#b8ad9f';
+const LAMP = '#d9b98c';
 
 /**
  * フォント。Satori（画像にする部品）は WOFF2 を読めないので、TTF か WOFF を取る。
@@ -99,6 +99,8 @@ const PHOTO = {
   shipments: 'assets/rob-run/og-bg/shipments.jpg',
   wipe: 'public/rob-run/tiles/wipe.png',
   prison: 'public/rob-run/guides/change-server/prison.webp',
+  // トップの写真（2026-12-10）。トップの共有画像の背景
+  heli: 'public/rob-run/home/hero.webp',
 };
 
 const CARDS = [
@@ -389,7 +391,7 @@ async function cards() {
   // サイトのトップ（2026-12-10 から同じ作り。背景はワイプの日に新サーバーへ走る人の群れ）
   if (!only.length || only.includes('home')) {
     const jpg = await card(
-      { home: true, name: '', note: 'ワイプ・同接・鍵・栽培タイマー\nShipments の費用\nアイテムの売値', bg: 'wipe' },
+      { home: true, name: '', note: 'ワイプ・同接・鍵・栽培タイマー\nShipments の費用\nアイテムの売値', bg: 'heli' },
       fonts,
     );
     writeFileSync(OUT, jpg);

@@ -29,7 +29,7 @@ export function PlayersCover() {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
       {/* ほかの表紙と同じ夜の地の色（--night-deep） */}
-      <rect width={W} height={H} fill="#0e1116" />
+      <rect width={W} height={H} fill="#100e0d" />
       <path
         d={`${d}L${x(to).toFixed(1)},${BOTTOM + 40}L${x(from).toFixed(1)},${BOTTOM + 40}Z`}
         fill="#d9b98c"

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <!--
     2026-12-03 ロゴ案A（錨の線画）。ヘッダーのロゴの錨と同じ形（src/components/site/Logo.tsx の ANCHOR_PATHS）。
-    地は night（#12161c）、錨は街灯のオレンジ lamp（#f0a33a。地の上で 8.65:1）。
+    地は night（#151311）、錨は砂の色 lamp（#d9b98c。地の上で 9.94:1）。2026-12-10 にサイトの配色に合わせて色を変えた。
     小さく表示しても線が消えないよう、ロゴより少し太い線にしている。
     変えたら npm run favicon と node scripts/make-logo.mjs を実行し直すこと。
   -->
-  <rect width="32" height="32" rx="6" fill="#12161c"/>
-  <g fill="none" stroke="#f0a33a" stroke-width="3.2" stroke-linecap="square">
+  <rect width="32" height="32" rx="6" fill="#151311"/>
+  <g fill="none" stroke="#d9b98c" stroke-width="3.2" stroke-linecap="square">
     <circle cx="16" cy="6.5" r="2.6"/>
     <path d="M16 9.5v17"/>
     <path d="M10.5 14h11"/>
