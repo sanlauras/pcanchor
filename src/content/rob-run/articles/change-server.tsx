@@ -43,7 +43,7 @@ const meta: RobRunArticle = {
   status: 'published',
   sources: [NEWS.faq1113, NEWS.patch1120, NEWS.update1204, SOURCES.schedule, SOURCES.update1201],
   gameVersion: '0.7.2.4073',
-  image: '/rob-run/guides/change-server/court.webp',
+  image: '/rob-run/guides/change-server/prison.webp',
   ogImage: '/og/rob-run/change-server.jpg',
 };
 

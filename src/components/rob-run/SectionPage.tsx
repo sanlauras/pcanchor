@@ -4,7 +4,7 @@ import { ITEM_PAGES } from '@/content/rob-run/item-pages';
 import { findSection, type RobRunSectionId } from '@/content/rob-run/sections';
 import { ROB_RUN_TOOLS } from '@/content/rob-run/tools';
 import { pageMetadata } from '@/lib/seo';
-import { ArticleRow, ImageTile, ToolTile } from './parts';
+import { ArticleCard, ImageTile, ToolTile } from './parts';
 import { RobRunCrumbs } from './RobRunCrumbs';
 
 /**
@@ -80,9 +80,9 @@ function ArticleList({ id }: { id: Exclude<RobRunSectionId, 'tools'> }) {
     return <p className="text-sm text-fog-dim">まだ記事がありません。</p>;
   }
   return (
-    <ul className="max-w-[760px]">
+    <ul className="flex max-w-[820px] flex-col gap-4">
       {list.map((a) => (
-        <ArticleRow key={a.slug} article={a} showSummary />
+        <ArticleCard key={a.slug} article={a} />
       ))}
     </ul>
   );

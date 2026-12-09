@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-09',
+    title: '記事の一覧を表紙つきのカードに',
+    body: 'ガイドとニュースの一覧で、記事を表紙の画像つきのカードで並べるようにしました。ホームの記事の一覧にも小さな表紙を付けました。',
+    areas: ['/', '/rob-run/guides', '/rob-run/news'],
+  },
+  {
+    date: '2026-12-09',
     title: '記事「サーバーの変え方」を追加',
     body: 'ROB RUN でサーバーを変える手順（刑務所に戻って選び直す）と、変えると消えるもの・残るものをまとめました。手順と表は運営者がゲーム内で確かめた内容です。あわせて ROB RUN の記事を載せる仕組みを作りました。',
     areas: ['/', '/rob-run/guides', '/rob-run/guides/change-server'],
