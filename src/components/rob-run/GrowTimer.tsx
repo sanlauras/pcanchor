@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { DockFace, summarize } from '@/components/rob-run/GrowDock';
 import { GROW_MODS, type GrowModId } from '@/content/rob-run/grow';
 import { shipmentImage } from '@/content/rob-run/shipments';
 import {
@@ -9,6 +10,7 @@ import {
   formatDuration,
   type GrowTable,
   growSeconds,
+  leftMs,
   MAX_TABLES,
   plantedAtFor,
   progress,
@@ -22,6 +24,7 @@ import { formatJstTime } from '@/lib/rob-run/wipe';
  * 大麻の栽培タイマー（2026-12-09）。栽培台ごとに modification を選び、「今植えた」から収穫までを数える。
  * 途中からは、ゲームの線の伸び具合を目分量でつまみに合わせる（ゲームには数字が出ないため）。
  * ページを開いている間は、タブの題名にいちばん早い残り時間を出す。通知は押した人だけ（ブラウザが許可を聞く）。
+ * ほかのページでは右下の札（GrowDock）に残り時間が出る。収穫の通知も GrowDock が鳴らす（2026-12-10）。
  */
 
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -30,7 +33,6 @@ export function GrowTimer() {
   const tables = useGrowTables();
   const now = useNow();
   useTabTitle(tables, now);
-  useHarvestNotice(tables, now);
 
   if (tables === undefined || now === undefined) return <p className="text-sm text-fog-mute">読み込み中</p>;
 
@@ -79,6 +81,7 @@ export function GrowTimer() {
         </span>
         <NotifyButton />
       </div>
+      <DockHint tables={tables} now={now} />
     </div>
   );
 }
@@ -150,7 +153,9 @@ function TableCard({
         ) : ready ? (
           <span className="text-lg font-bold text-lamp">収穫できます</span>
         ) : (
-          <span className="font-mono text-2xl font-bold text-fog tabular-nums">あと {formatDuration((end! - now) / 1000)}</span>
+          <span className="font-mono text-2xl font-bold text-fog tabular-nums">
+            あと {formatDuration(leftMs(t, now)! / 1000)}
+          </span>
         )}
         {end !== null && <span className="text-xs text-fog-dim">{formatJstTime(end)} に収穫（日本時間）</span>}
       </div>
@@ -224,36 +229,57 @@ function useTabTitle(tables: GrowTable[] | undefined, now: number | undefined) {
   }, []);
   useEffect(() => {
     if (!tables || now === undefined || base.current === null) return;
-    const ends = tables.map(doneAt).filter((e): e is number => e !== null);
-    if (!ends.length) {
+    const s = summarize(tables, now);
+    if (!s.count) {
       document.title = base.current;
       return;
     }
-    const ready = ends.filter((e) => e <= now).length;
-    const next = ends.filter((e) => e > now).sort((a, b) => a - b)[0];
-    document.title = ready
-      ? `収穫できます（${ready}台）｜${base.current}`
-      : `あと ${formatDuration((next - now) / 1000)}｜${base.current}`;
+    document.title = s.ready
+      ? `収穫できます（${s.ready}台）｜${base.current}`
+      : `あと ${formatDuration(s.next / 1000)}｜${base.current}`;
   }, [tables, now]);
 }
 
-/** 通知を許可した人にだけ、収穫できた瞬間に1回知らせる（ページを開いている間だけ） */
-function useHarvestNotice(tables: GrowTable[] | undefined, now: number | undefined) {
-  const notified = useRef(new Set<string>());
+const HINT_KEY = 'gameanchor:robrun:grow-dock-hint';
+
+/** 初めて植えたときに一度だけ、ほかのページでも右下に残り時間が出ることを知らせる（札の見本つき） */
+function DockHint({ tables, now }: { tables: GrowTable[]; now: number }) {
+  const [seen, setSeen] = useState(true);
   useEffect(() => {
-    if (!tables || now === undefined) return;
-    for (const t of tables) {
-      const end = doneAt(t);
-      const key = `${t.id}:${end}`;
-      if (end === null || now < end || notified.current.has(key)) continue;
-      notified.current.add(key);
-      // 開いた時点で既に終わっていた台は知らせない（今まさに終わったものだけ）
-      if (now - end > 5000) continue;
-      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-        new Notification('収穫できます', { body: `${t.name} の大麻が育ちました（ゲームアンカー）` });
-      }
+    try {
+      // 見たかどうかはブラウザにしか無いので、開いた後に読む
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSeen(window.localStorage.getItem(HINT_KEY) === '1');
+    } catch {
+      // 保存できない環境では出さない
     }
-  }, [tables, now]);
+  }, []);
+  const s = summarize(tables, now);
+  if (seen || !s.count) return null;
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-md border border-lamp bg-night p-4">
+      <p className="min-w-[16rem] flex-1 text-sm leading-relaxed text-fog">
+        ほかのページを見ている間も、画面の右下にこのような札で残り時間が出ます。押すとここに戻れます。
+      </p>
+      <span aria-hidden className="flex items-baseline gap-2.5 rounded-md border border-line-strong bg-night-soft px-3 py-2.5">
+        <DockFace {...s} />
+      </span>
+      <button
+        type="button"
+        onClick={() => {
+          setSeen(true);
+          try {
+            window.localStorage.setItem(HINT_KEY, '1');
+          } catch {
+            // 同上
+          }
+        }}
+        className="rounded bg-lamp px-3 py-1.5 text-xs font-bold text-night-deep"
+      >
+        分かった
+      </button>
+    </div>
+  );
 }
 
 function NotifyButton() {
@@ -265,7 +291,7 @@ function NotifyButton() {
   }, []);
   if (perm === undefined || perm === 'unsupported') return null;
   if (perm === 'granted')
-    return <span className="text-xs text-fog-mute">収穫できたら通知します（このページを開いている間）</span>;
+    return <span className="text-xs text-fog-mute">収穫できたら通知します（このサイトを開いている間）</span>;
   if (perm === 'denied') return <span className="text-xs text-fog-mute">通知はブラウザの設定で止まっています</span>;
   return (
     <button

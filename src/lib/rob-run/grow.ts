@@ -38,6 +38,14 @@ export type GrowTable = {
 /** 終わる時刻（ミリ秒） */
 export const doneAt = (t: GrowTable) => (t.plantedAt === null ? null : t.plantedAt + growSeconds(t.mods) * 1000);
 
+/**
+ * 収穫までの残り（ミリ秒・0以下なら育ちきった）。植えていない台は null。
+ * 画面の now は1秒に1回しか進まないので、植えた直後は doneAt - now が育つ時間より少し長くなる（「1:00:01」と出ていた。2026-12-10）。
+ * 育つ時間で頭打ちにする
+ */
+export const leftMs = (t: GrowTable, now: number) =>
+  t.plantedAt === null ? null : Math.min(t.plantedAt + growSeconds(t.mods) * 1000 - now, growSeconds(t.mods) * 1000);
+
 /** 育ち具合（0〜1） */
 export function progress(t: GrowTable, now: number): number {
   if (t.plantedAt === null) return 0;

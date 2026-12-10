@@ -7,6 +7,7 @@ import {
   IBM_Plex_Sans_Condensed,
 } from 'next/font/google';
 import { Analytics } from '@/components/Analytics';
+import { GrowDock } from '@/components/rob-run/GrowDock';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader, StatusStrip } from '@/components/site/SiteHeader';
 import { OPERATOR, SITE } from '@/lib/site';
@@ -165,6 +166,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <div className="flex-1">{children}</div>
 
         <SiteFooter />
+        <GrowDock />
       </body>
     </html>
   );
