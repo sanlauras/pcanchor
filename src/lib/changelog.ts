@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-10',
+    title: 'ニュース「ソロ専用の街（SOLO）が追加」',
+    body: '12月10日のアップデートで試験的に入った、ソロだけの街のモードについて、入り方を実際の画面で説明し、MIXED との違いと同時に入った変更をまとめました。',
+    areas: ['/', '/rob-run/news', '/rob-run/news/solo-mode'],
+  },
+  {
+    date: '2026-12-10',
     title: 'タイマーが保存されていることを表示',
     body: '大麻の栽培タイマーとワイプの「自分のサーバー」に、このブラウザに自動で保存され、タブを閉じても PC を切っても消えないことを、見出しのすぐ下に出しました。保存できない環境では、そのことを知らせます。',
     areas: ['/', '/rob-run/tools/grow', '/rob-run/tools/wipe'],

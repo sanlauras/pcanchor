@@ -1,6 +1,7 @@
 import type { Source } from './facts';
 import type { RobRunSectionId } from './sections';
 import { article as changeServer } from './articles/change-server';
+import { article as soloMode } from './articles/solo-mode';
 
 /**
  * ROB RUN の記事の一覧（2026-12-03 に型だけ、2026-12-09 に記事の仕組み・R2）。
@@ -37,7 +38,7 @@ export type RobRunArticle = {
 
 export type RobRunArticleModule = { meta: RobRunArticle; Body: () => React.ReactNode };
 
-const ALL: RobRunArticleModule[] = [changeServer];
+const ALL: RobRunArticleModule[] = [changeServer, soloMode];
 
 const showDrafts = process.env.NODE_ENV === 'development';
 

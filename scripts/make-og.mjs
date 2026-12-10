@@ -99,6 +99,8 @@ const PHOTO = {
   shipments: 'assets/rob-run/og-bg/shipments.jpg',
   wipe: 'public/rob-run/tiles/wipe.png',
   prison: 'public/rob-run/guides/change-server/prison.webp',
+  // ニュース「ソロ専用の街」（運営者のスクショ・Windows の表示はぼかし済み。2026-12-10）
+  solo: 'public/rob-run/news/solo-mode/map-solo.webp',
   // トップの写真（2026-12-10）。トップの共有画像の背景
   heli: 'public/rob-run/home/hero.webp',
 };
@@ -177,6 +179,13 @@ const CARDS = [
     note: '刑務所から選び直す手順と、\n変えると消えるもの',
     bg: 'prison',
     steps: ['EXIT ZONE から外へ', 'PRISON で自首する', 'トイレかポスターで脱出', 'サーバーを選び直す'],
+  },
+  {
+    id: 'solo-mode',
+    kind: 'ニュース',
+    name: 'ソロ専用の街\nSOLO が追加',
+    note: '12/10 のアップデート。\n警察は3人、ボーナスは無し',
+    bg: 'solo',
   },
 ];
 

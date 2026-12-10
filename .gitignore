@@ -46,6 +46,7 @@ next-env.d.ts
 
 # 記事の画像の元（動画から切り出したまま。プレイヤーの名前が写っているので GitHub に上げない。2026-12-09）
 assets/rob-run/change-server/
+assets/rob-run/solo-mode/
 
 # Worker の手元用の秘密（2026-12-09）
 /workers/*/.dev.vars
