@@ -35,7 +35,7 @@ function Count({ ms }: { ms: number | undefined }) {
   );
 }
 
-type Cell = { id: string; name: string; at: number | undefined; sub: string; ended?: boolean };
+type Cell = { id: string; name: string; at: number | undefined; sub: string; ended?: boolean; saved?: boolean };
 
 export function TimerBand() {
   const now = useNow();
@@ -49,7 +49,7 @@ export function TimerBand() {
             const where = [mine.serverId || mine.name, findRegion(mine.region).name, SERVER_TYPES.find((t) => t.id === mine.type)?.name]
               .filter(Boolean)
               .join('・');
-            return { id: 'mine', name: '自分のサーバーのワイプ', at, sub: `${formatJst(at)}・${where}` };
+            return { id: 'mine', name: '自分のサーバーのワイプ', at, sub: `${formatJst(at)}・${where}`, saved: true };
           })(),
         ]
       : []),
@@ -74,8 +74,17 @@ export function TimerBand() {
       <ul className={`mt-3 grid gap-x-8 gap-y-6 sm:grid-cols-2 ${cells.length === 3 ? 'lg:grid-cols-3' : ''}`}>
         {cells.map((c) => (
           <li key={c.id} className="min-w-0">
-            <p className="truncate text-sm font-bold text-fog" title={c.name}>
-              {c.name}
+            <p className="flex items-center gap-2 text-sm font-bold text-fog">
+              <span className="truncate" title={c.name}>
+                {c.name}
+              </span>
+              {/* 自分のサーバーはブラウザに保存してあり、閉じても続く（SavedNote と同じ印） */}
+              {c.saved && (
+                <span className="flex shrink-0 items-center gap-1 text-[11px] font-normal text-lamp">
+                  <span aria-hidden className="size-1.5 rounded-full bg-lamp" />
+                  保存済み
+                </span>
+              )}
             </p>
             {c.ended ? (
               <p className="mt-1 text-sm leading-[2.6rem] text-fog-dim">終了しました（次の日時は分かりしだい）</p>

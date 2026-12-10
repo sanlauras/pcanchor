@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { GrowTable8, GrowTimer } from '@/components/rob-run/GrowTimer';
 import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
+import { SavedNote } from '@/components/rob-run/SavedNote';
 import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
 import { BASE_GROW_SECONDS, GROW_CONFIRMED, GROW_MODS, GROW_SOURCE } from '@/content/rob-run/grow';
 import { SHIPMENTS_SOURCE } from '@/content/rob-run/shipments';
@@ -50,9 +51,10 @@ export default function GrowPage() {
           <h2 id="timers" className={h2}>
             自分のタイマー
           </h2>
+          <SavedNote what="台と植えた時刻" />
           <GrowTimer />
           <p className="mt-4 text-xs leading-relaxed text-fog-mute">
-            台と植えた時刻は、このブラウザの中にだけ保存され、どこにも送信されません。ページを閉じても時間は進み、開き直すと続きから出ます。ほかのページに移っても、画面の右下に残り時間が出て、通知も届きます（このサイトを開いている間）。
+            台と植えた時刻は、このブラウザの中だけに保存し、どこにも送信しません。ほかのページに移っても、画面の右下に残り時間が出て、通知も届きます（このサイトを開いている間）。
           </p>
         </section>
 

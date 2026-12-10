@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { toolJsonLd } from '@/content/rob-run/tools';
+import { SavedNote } from '@/components/rob-run/SavedNote';
 import { SeasonNow } from '@/components/rob-run/SeasonNow';
 import { WipeNow } from '@/components/rob-run/WipeNow';
 import { WipeTool } from '@/components/rob-run/WipeTool';
@@ -53,9 +54,10 @@ export default function WipePage() {
           <h2 id="pick" className={h2}>
             自分のサーバーを設定する
           </h2>
+          <SavedNote what="自分のサーバー" />
           <WipeTool />
           <p className="mt-4 text-xs leading-relaxed text-fog-mute">
-            選んだ内容はこのブラウザの中にだけ保存され、どこにも送信されません。別の端末やブラウザでは、もう一度選んでください。
+            選んだ内容は、このブラウザの中だけに保存し、どこにも送信しません。
           </p>
         </section>
         <div className="space-y-4">
