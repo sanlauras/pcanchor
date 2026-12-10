@@ -1,0 +1,107 @@
+'use client';
+
+import Link from 'next/link';
+import { SeasonSource } from '@/components/rob-run/SeasonNow';
+import { REGION_SCHEDULES, SERVER_TYPES } from '@/content/rob-run/facts';
+import { SEASON } from '@/content/rob-run/season';
+import { useMyServer, useNow } from '@/lib/rob-run/my-server';
+import { findRegion, formatJst, nextScheduledOpen, nextWipeFrom } from '@/lib/rob-run/wipe';
+
+/**
+ * トップの写真の下の帯の残り時間（2026-12-10）。自分のサーバーのワイプ・地域ごとの定期の新サーバー・シーズンの終了を、
+ * 同じ形のマス（名前1行 → あと＋大きな数字 → 時刻1行）で1つの格子に並べる。
+ * ユーザー指摘「ずれがすごい気になる」: 別々の箱に分けていたため高さと位置がそろわず、狭い列で名前・数字が折り返していた。
+ * 名前は1行に収め（はみ出たら … で省略）、数字は折り返さない。マスが4つなら2×2、3つなら横3つ。
+ */
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** 残りの数字。日があるときは「日」を小さくして幅を抑える */
+function Count({ ms }: { ms: number | undefined }) {
+  if (ms === undefined) return <span className="text-fog-dim">計算中</span>;
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const d = Math.floor(s / 86400);
+  const hms = `${pad(Math.floor((s % 86400) / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
+  return (
+    <>
+      {d > 0 && (
+        <>
+          {d}
+          <span className="mr-1.5 ml-0.5 text-[0.55em]">日</span>
+        </>
+      )}
+      {hms}
+    </>
+  );
+}
+
+type Cell = { id: string; name: string; at: number | undefined; sub: string; ended?: boolean };
+
+export function TimerBand() {
+  const now = useNow();
+  const mine = useMyServer();
+
+  const cells: Cell[] = [
+    ...(mine && now !== undefined
+      ? [
+          (() => {
+            const at = nextWipeFrom(mine.openedAt, now);
+            const where = [mine.serverId || mine.name, findRegion(mine.region).name, SERVER_TYPES.find((t) => t.id === mine.type)?.name]
+              .filter(Boolean)
+              .join('・');
+            return { id: 'mine', name: '自分のサーバーのワイプ', at, sub: `${formatJst(at)}・${where}` };
+          })(),
+        ]
+      : []),
+    ...REGION_SCHEDULES.map((r) => {
+      const at = now === undefined ? undefined : nextScheduledOpen(r, now);
+      return { id: r.id, name: `${r.name}の新サーバー`, at, sub: at === undefined ? '—' : `${formatJst(at)} に定期の開設` };
+    }),
+    {
+      id: 'season',
+      name: 'シーズンの終了（バトルパス）',
+      at: SEASON.endsAt,
+      sub: `${formatJst(SEASON.endsAt)} に終了`,
+      ended: now !== undefined && now >= SEASON.endsAt,
+    },
+  ];
+
+  return (
+    <section aria-labelledby="timers-now">
+      <h2 id="timers-now" className="text-xs font-bold tracking-wide text-lamp">
+        残り時間（日本時間）
+      </h2>
+      <ul className={`mt-3 grid gap-x-8 gap-y-6 sm:grid-cols-2 ${cells.length === 3 ? 'lg:grid-cols-3' : ''}`}>
+        {cells.map((c) => (
+          <li key={c.id} className="min-w-0">
+            <p className="truncate text-sm font-bold text-fog" title={c.name}>
+              {c.name}
+            </p>
+            {c.ended ? (
+              <p className="mt-1 text-sm leading-[2.6rem] text-fog-dim">終了しました（次の日時は分かりしだい）</p>
+            ) : (
+              <p className="mt-1 flex items-baseline gap-2 whitespace-nowrap">
+                <span className="text-sm text-fog-dim">あと</span>
+                <span className="font-cond text-[clamp(1.9rem,2.5vw,2.6rem)] leading-none font-semibold text-lamp tabular-nums">
+                  <Count ms={c.at === undefined || now === undefined ? undefined : c.at - now} />
+                </span>
+              </p>
+            )}
+            <p className="mt-1.5 truncate text-xs text-fog-mute" title={c.sub}>
+              {c.sub}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-5 space-y-2 text-xs leading-relaxed text-fog-mute">
+        <p>
+          新サーバーは、公式が発表している毎日の定期開設の時刻と、7日のワイプ周期からの計算です。7日前の同じ時刻に開いたサーバーがワイプされます。混雑に合わせて、これ以外の時刻にも新サーバーが開きます。{' '}
+          <Link href="/rob-run/tools/wipe" className="text-fog-dim underline underline-offset-2 hover:text-lamp">
+            {mine ? '自分のサーバーを変える' : '自分のサーバーを設定する'}
+          </Link>
+        </p>
+        <SeasonSource prefix="シーズンの終了: " />
+      </div>
+    </section>
+  );
+}

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { FactChips } from '@/components/rob-run/FactChips';
 import { ArticleRow, ImageTile, Label, ToolCard } from '@/components/rob-run/parts';
 import { PlayersNow } from '@/components/rob-run/PlayersNow';
-import { WipeNow } from '@/components/rob-run/WipeNow';
+import { TimerBand } from '@/components/rob-run/TimerBand';
 import { articleHref, articlesNewestFirst, ROB_RUN_ARTICLES } from '@/content/rob-run/articles';
 import { ROB_RUN_SECTIONS } from '@/content/rob-run/sections';
 import { ROB_RUN_TOOLS } from '@/content/rob-run/tools';
@@ -73,8 +73,9 @@ export default function Home() {
       </section>
 
       <div className="border-y border-line bg-night-deep">
-        <div className="mx-auto grid max-w-[1240px] gap-x-12 gap-y-8 px-5 py-7 lg:grid-cols-[minmax(0,1fr)_300px]">
-          <WipeNow variant="band" />
+        {/* 残り時間（自分のサーバー・地域の新サーバー・シーズン）を同じ形のマスで｜右に同接 */}
+        <div className="mx-auto grid max-w-[1240px] gap-x-12 gap-y-8 px-5 py-7 lg:grid-cols-[minmax(0,1fr)_280px]">
+          <TimerBand />
           <div className="border-t border-line pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
             <PlayersNow variant="band" />
           </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { toolJsonLd } from '@/content/rob-run/tools';
+import { SeasonNow } from '@/components/rob-run/SeasonNow';
 import { WipeNow } from '@/components/rob-run/WipeNow';
 import { WipeTool } from '@/components/rob-run/WipeTool';
 import {
@@ -57,8 +58,9 @@ export default function WipePage() {
             選んだ内容はこのブラウザの中にだけ保存され、どこにも送信されません。別の端末やブラウザでは、もう一度選んでください。
           </p>
         </section>
-        <div>
+        <div className="space-y-4">
           <WipeNow showToolLink={false} />
+          <SeasonNow />
         </div>
       </div>
 
