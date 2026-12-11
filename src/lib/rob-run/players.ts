@@ -98,10 +98,10 @@ export type DayStat = {
 };
 
 /** 日本時間の日ごとの最大と最小。新しい日が先 */
-export function dailyStats(samples: Sample[]): DayStat[] {
+export function dailyStats(samples: Sample[], midnight: (ts: number) => number = jstMidnight): DayStat[] {
   const map = new Map<number, DayStat>();
   for (const s of samples) {
-    const day = jstMidnight(s[0]);
+    const day = midnight(s[0]);
     const cur = map.get(day);
     if (!cur) map.set(day, { day, max: s, min: s, n: 1 });
     else {
@@ -126,6 +126,16 @@ export function yTicks(max: number): number[] {
 }
 
 /** 「30万」「1.5万」のような短い表記（縦軸用） */
+/** 英語版の縦軸（「300k」「15k」。2026-12-11） */
+export function shortCountEn(n: number): string {
+  if (n === 0) return '0';
+  if (n >= 1000) {
+    const k = n / 1000;
+    return `${Number.isInteger(k) ? k : k.toFixed(1)}k`;
+  }
+  return n.toLocaleString('en-US');
+}
+
 export function shortCount(n: number): string {
   if (n === 0) return '0';
   if (n >= 10000) {
@@ -139,22 +149,22 @@ export function shortCount(n: number): string {
  * 横軸の目盛り（日本時間）。24時間なら6時間ごと、それより長ければ日ごと（30日は5日ごと）。
  * narrow（スマホの幅）では文字が重ならないよう、7日を2日ごと、30日を10日ごとにする
  */
-export function xTicks(from: number, to: number, narrow = false): number[] {
+export function xTicks(from: number, to: number, narrow = false, midnight: (ts: number) => number = jstMidnight): number[] {
   const span = to - from;
   const day = 86400;
   const step = span <= 2 * day ? 6 * 3600 : span <= 10 * day ? (narrow ? 2 : 1) * day : (narrow ? 10 : 5) * day;
   const ticks: number[] = [];
   // 日本時間の区切りにそろえる
-  let t = jstMidnight(from);
+  let t = midnight(from);
   while (t < from) t += step;
   for (; t <= to; t += step) ticks.push(t);
   return ticks;
 }
 
 /** 日本時間の 0〜6時の帯（グラフの背景） */
-export function nightBands(from: number, to: number): [number, number][] {
+export function nightBands(from: number, to: number, midnight: (ts: number) => number = jstMidnight): [number, number][] {
   const bands: [number, number][] = [];
-  for (let t = jstMidnight(from); t < to; t += 86400) {
+  for (let t = midnight(from); t < to; t += 86400) {
     const a = Math.max(from, t);
     const b = Math.min(to, t + 6 * 3600);
     if (b > a) bands.push([a, b]);
@@ -245,9 +255,11 @@ const isoSec = (s: string) => Math.floor(Date.parse(s) / 1000);
 /** 急な減りの理由。運営者の記録 → 近い時刻の公式のお知らせ → 未確認 の順 */
 export function reasonFor(
   drop: Drop,
-  events: { from: string; to?: string; reason: string; status: '確認済み' | '公式'; source?: { title: string; url: string } }[],
+  events: { from: string; to?: string; reason: string; reasonEn?: string; status: '確認済み' | '公式'; source?: { title: string; url: string } }[],
   news: NewsItem[] = [],
+  lang: 'ja' | 'en' = 'ja',
 ): Reason {
+  const en = lang === 'en';
   const ev = events.find((e) => {
     const a = isoSec(e.from);
     const b = e.to ? isoSec(e.to) : a + 3600;
@@ -256,8 +268,8 @@ export function reasonFor(
   if (ev)
     return {
       kind: ev.status === '確認済み' ? 'checked' : 'official',
-      badge: ev.status,
-      text: ev.reason,
+      badge: en ? (ev.status === '確認済み' ? 'Verified' : 'Official') : ev.status,
+      text: en ? (ev.reasonEn ?? 'The cause is noted on the Japanese version of this page.') : ev.reason,
       source: ev.source,
     };
   const near = news.filter((n) => n.ts >= drop.from - NEWS_BEFORE_SEC && n.ts <= drop.to + NEWS_AFTER_SEC);
@@ -265,17 +277,23 @@ export function reasonFor(
     const n = near[near.length - 1];
     return {
       kind: 'news',
-      badge: 'お知らせあり・未確認',
-      text: `同じ時間帯に公式のお知らせ「${n.title}」（${formatJst(n.ts)}）が出ています。アップデートの配信などでサーバーが止まった可能性がありますが、確かめていません。`,
+      badge: en ? 'Official post nearby (unverified)' : 'お知らせあり・未確認',
+      text: en
+        ? `Kefir posted "${n.title}" around the same time. Servers may have gone down for an update, but that isn't confirmed.`
+        : `同じ時間帯に公式のお知らせ「${n.title}」（${formatJst(n.ts)}）が出ています。アップデートの配信などでサーバーが止まった可能性がありますが、確かめていません。`,
       source: { title: n.title, url: n.url },
     };
   }
   return {
     kind: 'unknown',
-    badge: '原因は未確認',
-    text: drop.ongoing
-      ? 'いま人数が急に減っています。理由はまだ分かっていません。'
-      : '理由は分かっていません。サーバーの不具合やメンテナンスのほか、Steam 側の不調でも同じように減ります。',
+    badge: en ? 'Cause unknown' : '原因は未確認',
+    text: en
+      ? drop.ongoing
+        ? "Player count is dropping fast right now. No idea why yet."
+        : 'Cause unknown. Server problems, maintenance or a Steam outage all look like this.'
+      : drop.ongoing
+        ? 'いま人数が急に減っています。理由はまだ分かっていません。'
+        : '理由は分かっていません。サーバーの不具合やメンテナンスのほか、Steam 側の不調でも同じように減ります。',
   };
 }
 

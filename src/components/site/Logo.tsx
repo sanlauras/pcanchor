@@ -44,3 +44,20 @@ export function Logo({ className = 'h-6', markOnly = false }: { className?: stri
     </svg>
   );
 }
+
+/**
+ * 英語版のロゴ（2026-12-11）。錨は日本語版と同じ線画、文字は「Game Anchor」をトップの大見出しと同じ Dela Gothic One で。
+ * 欧文だけなので図形にせず文字のまま出す（この書体はトップの見出しで読み込んでいる）。
+ */
+export function LogoEn({ className = 'h-6' }: { className?: string }) {
+  return (
+    <span className={`inline-flex items-center gap-2 ${className}`} aria-hidden>
+      <svg viewBox="0 0 32 32" className="h-full w-auto">
+        <g fill="none" stroke="var(--lamp)" strokeWidth="2.9" strokeLinecap="square">
+          {ANCHOR_PATHS}
+        </g>
+      </svg>
+      <span className="font-headline text-[1.15rem] leading-none tracking-[0.01em] whitespace-nowrap lg:text-[1.25rem]">Game Anchor</span>
+    </span>
+  );
+}

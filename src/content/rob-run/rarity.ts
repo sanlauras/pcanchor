@@ -15,8 +15,9 @@ export const RARITIES: { id: RarityId; name: string; en: string }[] = [
   { id: 'common', name: 'コモン', en: 'Common' },
 ];
 
-export function rarityName(id: RarityId): string {
-  return RARITIES.find((r) => r.id === id)!.name;
+export function rarityName(id: RarityId, lang: 'ja' | 'en' = 'ja'): string {
+  const r = RARITIES.find((x) => x.id === id)!;
+  return lang === 'en' ? r.en : r.name;
 }
 
 /** 文字色のクラス（レア度の名前を色で出すとき） */

@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
    * 意図せずホスティング要件が上がるのを防ぐ歯止めにもなっている。
    */
   output: 'export',
+  /*
+   * どのページにも当たらないアドレスの「ページが見つかりません」（2026-12-11）。
+   * 英語版を足して外枠（ルートレイアウト）が日本語と英語の2つになったため、共通の 404 を
+   * src/app/global-not-found.tsx の1枚で出す（Next.js の決まり。node_modules/next/dist/docs の not-found の説明）
+   */
+  experimental: {
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

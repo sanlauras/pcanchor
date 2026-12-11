@@ -63,6 +63,15 @@ export function changeMods(t: GrowTable, mods: GrowModId[], now: number): GrowTa
 
 export const MAX_TABLES = 12;
 
+/**
+ * 台の名前を、見ている言語で出す（2026-12-11 英語版）。名前は入力した文字のまま保存しているので、
+ * 最初に付く名前（「栽培台1」／「Table 1」）のまま変えていない台だけ、もう一方の言語の形に置き換える。自分で付けた名前はそのまま。
+ */
+export function tableName(name: string, lang: 'ja' | 'en'): string {
+  if (lang === 'en') return name.replace(/^栽培台(\d+)$/, 'Table $1');
+  return name.replace(/^Table (\d+)$/, '栽培台$1');
+}
+
 const KEY = 'gameanchor:robrun:grow-tables';
 const EVENT = 'gameanchor:grow-tables-change';
 const MOD_IDS = new Set<string>(GROW_MODS.map((m) => m.id));

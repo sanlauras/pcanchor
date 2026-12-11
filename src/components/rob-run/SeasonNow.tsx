@@ -2,7 +2,9 @@
 
 import { SEASON } from '@/content/rob-run/season';
 import { useNow } from '@/lib/rob-run/my-server';
+import { formatLocal, formatRemainingEn } from '@/lib/rob-run/local-time';
 import { formatJst } from '@/lib/rob-run/wipe';
+import { useLang } from '@/lib/use-lang';
 
 /**
  * 今のシーズン（バトルパス）の終わりまでの残り（2026-12-10）。値は src/content/rob-run/season.ts。
@@ -20,6 +22,24 @@ function remaining(ms: number): string {
 }
 
 export function SeasonSource({ prefix = '' }: { prefix?: string }) {
+  const en = useLang() === 'en';
+  if (en) {
+    return (
+      <details className="text-xs text-fog-mute">
+        <summary className="cursor-pointer hover:text-fog">
+          {prefix}
+          {SEASON.en.status} · checked {SEASON.checkedAt}
+        </summary>
+        <p className="mt-1.5 max-w-[60ch] leading-relaxed">
+          Kefir hasn&apos;t announced an end date. {SEASON.en.how} (
+          <a href={SEASON.source.url} className="underline underline-offset-2 hover:text-fog" rel="noopener">
+            {SEASON.source.name}
+          </a>
+          ). Updates can push it later or bring it forward.
+        </p>
+      </details>
+    );
+  }
   return (
     <details className="text-xs text-fog-mute">
       <summary className="cursor-pointer hover:text-fog">
@@ -39,21 +59,28 @@ export function SeasonSource({ prefix = '' }: { prefix?: string }) {
 
 export function SeasonNow() {
   const now = useNow();
+  const en = useLang() === 'en';
   const ended = now !== undefined && now >= SEASON.endsAt;
-  const value = now === undefined ? '計算中' : remaining(SEASON.endsAt - now);
-  const endText = `${formatJst(SEASON.endsAt)} に終了（日本時間）`;
+  const value = now === undefined ? (en ? '…' : '計算中') : en ? formatRemainingEn(SEASON.endsAt - now) : remaining(SEASON.endsAt - now);
+  const endText = en
+    ? now === undefined
+      ? ''
+      : `Ends ${formatLocal(SEASON.endsAt)}`
+    : `${formatJst(SEASON.endsAt)} に終了（日本時間）`;
 
   return (
     <section aria-labelledby="season-now" className="rounded-md border border-line bg-night-soft p-4">
       <h2 id="season-now" className="text-sm font-bold text-fog">
-        {SEASON.label}の終了まで
+        {en ? `${SEASON.en.label} ends in` : `${SEASON.label}の終了まで`}
       </h2>
       {ended ? (
-        <p className="mt-2 text-sm text-fog-dim">終了しました。次のシーズンの日時は、分かりしだい載せます。</p>
+        <p className="mt-2 text-sm text-fog-dim">
+          {en ? "It's over. I'll add the next season's dates once they're known." : '終了しました。次のシーズンの日時は、分かりしだい載せます。'}
+        </p>
       ) : (
         <>
           <p className="mt-2 flex items-baseline gap-2">
-            <span className="text-sm text-fog-dim">あと</span>
+            {!en && <span className="text-sm text-fog-dim">あと</span>}
             <span className="font-cond text-[2rem] leading-none font-semibold text-lamp tabular-nums">{value}</span>
           </p>
           <p className="mt-1.5 text-xs text-fog-dim">{endText}</p>

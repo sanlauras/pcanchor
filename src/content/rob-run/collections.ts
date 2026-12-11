@@ -25,6 +25,8 @@ export type Tier = {
   price: number;
   /** 解放の条件（分かっている範囲） */
   unlock?: string;
+  /** 英語版の解放の条件（2026-12-11） */
+  unlockEn?: string;
 };
 
 export const TIERS: Tier[] = [
@@ -37,6 +39,7 @@ export const TIERS: Tier[] = [
     crateEn: 'Collection Crate',
     price: 50_000,
     unlock: 'Shipments での解放が必要',
+    unlockEn: 'Unlocked through Shipments',
   },
   {
     id: 'special',
@@ -46,6 +49,7 @@ export const TIERS: Tier[] = [
     crateEn: 'Rare Collection Crate',
     price: 150_000,
     unlock: 'Shipments での解放が必要',
+    unlockEn: 'Unlocked through Shipments',
   },
   {
     id: 'unique',
@@ -55,6 +59,7 @@ export const TIERS: Tier[] = [
     crateEn: 'Unique Collection Crate',
     price: 500_000,
     unlock: 'Shipments での解放が必要',
+    unlockEn: 'Unlocked through Shipments',
   },
 ];
 
@@ -85,10 +90,17 @@ export const COLLECTION_SOURCE = {
   url: 'https://robrun-wiki.com/en/tools/collection-tracker/',
   checkedAt: '2026-12-03',
   note: 'robrun-wiki.com も robrun.info の情報としていて、ゲーム内では未確認',
+  noteEn: 'robrun-wiki.com credits robrun.info for this data; not yet checked in-game',
 };
 
 /** 画像の出どころ（許可を得て使用） */
 export const ITEM_IMAGE_CREDIT = 'アイテム画像: robrun-wiki.com（許可を得て使用）・ゲームのアイコン © Kefir';
+/** 英語版の画像の表示（2026-12-11） */
+export const ITEM_IMAGE_CREDIT_EN = 'Item images: robrun-wiki.com (used with permission). Game icons © Kefir';
+
+export function itemImageCredit(lang: 'ja' | 'en'): string {
+  return lang === 'en' ? ITEM_IMAGE_CREDIT_EN : ITEM_IMAGE_CREDIT;
+}
 
 export function itemImage(id: string): string {
   return `/rob-run/items/${id}.webp`;

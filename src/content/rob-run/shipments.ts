@@ -249,6 +249,7 @@ export const shipmentImage = (id: string) => `/rob-run/shipments/${id}.webp`;
 export const SHIPMENTS_SOURCE = {
   status: 'コミュニティ情報・未確認' as const,
   title: 'robrun-wiki.com の Shipments プランナー（robrun.info のゲームデータが元）',
+  titleEn: 'robrun-wiki.com Shipments planner (based on game data from robrun.info)',
   url: 'https://robrun-wiki.com/ja/tools/shipments-planner/',
   checkedAt: '2026-12-04',
 };

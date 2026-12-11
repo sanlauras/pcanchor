@@ -22,6 +22,12 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-11',
+    title: '英語版を追加',
+    body: '海外のプレイヤーからの声を受けて、ROB RUN のページの英語版（/en）を作りました。ヘッダー右上の「English」で切り替えられます。英語版は検索には載せていません。',
+    areas: ['/'],
+  },
+  {
     date: '2026-12-10',
     title: 'ニュース「ソロ専用の街（SOLO）が追加」',
     body: '12月10日のアップデートで試験的に入った、ソロだけの街のモードについて、入り方を実際の画面で説明し、MIXED との違いと同時に入った変更をまとめました。',

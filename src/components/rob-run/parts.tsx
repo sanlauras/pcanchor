@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { articleHref, type RobRunArticle } from '@/content/rob-run/articles';
-import { findSection } from '@/content/rob-run/sections';
-import type { RobRunTool } from '@/content/rob-run/tools';
+import { findSection, sectionText } from '@/content/rob-run/sections';
+import { toolText, type RobRunTool } from '@/content/rob-run/tools';
+import { enDate, localePath, type Lang } from '@/lib/i18n';
 import { PlayersCover } from './PlayersCover';
 
 /**
@@ -64,15 +65,16 @@ export function ImageTile({
 }
 
 /** ツールのタイル。ready でないツールはリンクを付けず「準備中」と出す */
-export function ToolTile({ tool, className }: { tool: RobRunTool; className?: string }) {
+export function ToolTile({ tool, className, lang = 'ja' }: { tool: RobRunTool; className?: string; lang?: Lang }) {
+  const t = toolText(tool, lang);
   return (
     <ImageTile
-      title={tool.name}
-      note={tool.note}
+      title={t.name}
+      note={t.note}
       image={tool.image}
       cover={tool.cover === 'players-live' ? <PlayersCover /> : undefined}
-      href={tool.ready ? tool.href : undefined}
-      status={tool.ready ? undefined : '準備中'}
+      href={tool.ready ? localePath(lang, tool.href) : undefined}
+      status={tool.ready ? undefined : lang === 'en' ? 'Coming soon' : '準備中'}
       className={className}
     />
   );
@@ -82,7 +84,8 @@ export function ToolTile({ tool, className }: { tool: RobRunTool; className?: st
  * トップのツールの札（2026-12-10・見本「A 写真の表紙」）。表紙の画像の下に名前と短い説明を置く
  * （画像の上に帯を重ねないので、スクショが隠れない）。ツール一覧のページは ToolTile のまま。
  */
-export function ToolCard({ tool }: { tool: RobRunTool }) {
+export function ToolCard({ tool, lang = 'ja' }: { tool: RobRunTool; lang?: Lang }) {
+  const t = toolText(tool, lang);
   const body = (
     <>
       <span className="relative block aspect-video overflow-hidden rounded-sm bg-tile">
@@ -93,12 +96,12 @@ export function ToolCard({ tool }: { tool: RobRunTool }) {
           <PlayersCover />
         ) : null}
       </span>
-      <span className="mt-2.5 block text-[0.95rem] leading-snug font-bold text-fog group-hover:text-lamp">{tool.name}</span>
-      <span className="mt-0.5 block text-xs text-fog-dim">{tool.ready ? tool.note : '準備中'}</span>
+      <span className="mt-2.5 block text-[0.95rem] leading-snug font-bold text-fog group-hover:text-lamp">{t.name}</span>
+      <span className="mt-0.5 block text-xs text-fog-dim">{tool.ready ? t.note : lang === 'en' ? 'Coming soon' : '準備中'}</span>
     </>
   );
   return tool.ready ? (
-    <Link href={tool.href} className="group block">
+    <Link href={localePath(lang, tool.href)} className="group block">
       {body}
     </Link>
   ) : (
@@ -107,10 +110,18 @@ export function ToolCard({ tool }: { tool: RobRunTool }) {
 }
 
 /** 記事の1行（題名と日付）。ホームの横の狭い一覧用。表紙があれば左に小さく出す */
-export function ArticleRow({ article, showSummary = false }: { article: RobRunArticle; showSummary?: boolean }) {
+export function ArticleRow({
+  article,
+  showSummary = false,
+  lang = 'ja',
+}: {
+  article: RobRunArticle;
+  showSummary?: boolean;
+  lang?: Lang;
+}) {
   return (
     <li className="border-b border-line-soft last:border-0">
-      <Link href={articleHref(article)} className="group flex items-start gap-3 py-2 text-sm">
+      <Link href={localePath(lang, articleHref(article))} className="group flex items-start gap-3 py-2 text-sm">
         {article.image && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={article.image} alt="" loading="lazy" className="mt-0.5 h-9 w-16 shrink-0 rounded-sm border border-line object-cover" />
@@ -120,7 +131,7 @@ export function ArticleRow({ article, showSummary = false }: { article: RobRunAr
           {showSummary && <span className="mt-0.5 block text-xs text-fog-dim">{article.summary}</span>}
         </span>
         <time dateTime={article.publishedAt} className="shrink-0 font-mono text-xs text-fog-mute">
-          {article.publishedAt.slice(5).replace('-', '/')}
+          {lang === 'en' ? enDate(article.publishedAt).replace(/, \d+$/, '') : article.publishedAt.slice(5).replace('-', '/')}
         </time>
       </Link>
     </li>
@@ -132,12 +143,13 @@ export function ArticleRow({ article, showSummary = false }: { article: RobRunAr
  * 文字だけの行だと記事だと分からず、押せることも伝わらなかったため（ユーザー指摘）、表紙と「記事を読む」を付ける。
  * 表紙は運営者のスクショ。無い記事は夜の地に節の名前だけの箱（生成画像は使わない・ルール8）。
  */
-export function ArticleCard({ article }: { article: RobRunArticle }) {
-  const section = findSection(article.section).label;
+export function ArticleCard({ article, lang = 'ja' }: { article: RobRunArticle; lang?: Lang }) {
+  const section = sectionText(findSection(article.section), lang).label;
+  const en = lang === 'en';
   return (
     <li>
       <Link
-        href={articleHref(article)}
+        href={localePath(lang, articleHref(article))}
         className="group grid overflow-hidden rounded-md border border-line bg-night-deep transition-colors hover:border-lamp sm:grid-cols-[260px_minmax(0,1fr)]"
       >
         <span className="relative block aspect-[16/9] border-b border-line bg-night sm:border-r sm:border-b-0">
@@ -159,15 +171,16 @@ export function ArticleCard({ article }: { article: RobRunArticle }) {
           <span className="text-sm leading-relaxed text-fog-dim">{article.summary}</span>
           <span className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-fog-mute">
             <span className="font-mono">
-              <time dateTime={article.publishedAt}>{article.publishedAt}</time>
+              <time dateTime={article.publishedAt}>{en ? enDate(article.publishedAt) : article.publishedAt}</time>
               {article.updatedAt !== article.publishedAt && (
                 <>
                   {' '}
-                  ・ 更新 <time dateTime={article.updatedAt}>{article.updatedAt}</time>
+                  {en ? '· updated ' : '・ 更新 '}
+                  <time dateTime={article.updatedAt}>{en ? enDate(article.updatedAt) : article.updatedAt}</time>
                 </>
               )}
             </span>
-            <span className="text-fog-dim group-hover:text-lamp">記事を読む →</span>
+            <span className="text-fog-dim group-hover:text-lamp">{en ? 'Read →' : '記事を読む →'}</span>
           </span>
         </span>
       </Link>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { localePath, type Lang } from '@/lib/i18n';
 import { absoluteUrl } from '@/lib/site';
 
 /**
@@ -9,8 +10,13 @@ import { absoluteUrl } from '@/lib/site';
  */
 export type Crumb = { href: string; label: string };
 
-export function RobRunCrumbs({ trail, extra = [] }: { trail: Crumb[]; extra?: object[] }) {
-  const items = [{ href: '/', label: 'ホーム' }, ...trail];
+/**
+ * lang: 'en' のときは、trail の href に日本語のアドレス（/rob-run/...）を渡せば、英語のアドレス（/en/rob-run/...）に直して出す。
+ * label は英語で渡す
+ */
+export function RobRunCrumbs({ trail, extra = [], lang = 'ja' }: { trail: Crumb[]; extra?: object[]; lang?: Lang }) {
+  const en = lang === 'en';
+  const items = [{ href: '/', label: en ? 'Home' : 'ホーム' }, ...trail].map((c) => ({ ...c, href: localePath(lang, c.href) }));
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -33,7 +39,7 @@ export function RobRunCrumbs({ trail, extra = [] }: { trail: Crumb[]; extra?: ob
   };
   return (
     <>
-      <nav aria-label="パンくず" className="pt-5 text-xs text-fog-mute">
+      <nav aria-label={en ? 'Breadcrumb' : 'パンくず'} className="pt-5 text-xs text-fog-mute">
         {items.map((c, i) =>
           i < items.length - 1 ? (
             <span key={c.href}>

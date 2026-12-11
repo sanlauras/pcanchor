@@ -1,0 +1,53 @@
+import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@/components/Analytics';
+import { GrowDock } from '@/components/rob-run/GrowDock';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { SiteHeader, StatusStrip } from '@/components/site/SiteHeader';
+import { SITE } from '@/lib/site';
+import { fontVars } from '../fonts';
+import '../globals.css';
+
+/*
+ * 英語版の外枠（2026-12-11 ユーザー決定。詳細は CONTEXT.md「英語版」）。
+ *
+ * 日本語版（src/app/(ja)/layout.tsx）とは別のルートレイアウトにして、<html lang="en"> を出す。
+ * 英語版は検索に載せない: 全ページ noindex（下の robots と、各ページの pageMetadata の lang: 'en'）。サイトマップにも入れない。
+ * 栽培タイマーなどのブラウザの保存（localStorage）は日本語版と同じ名前で読むので、どちらで開いても続く。
+ */
+
+export const viewport: Viewport = {
+  themeColor: '#151311',
+  colorScheme: 'dark',
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.nameEn} | ROB RUN tools and notes (unofficial)`,
+    template: `%s | ${SITE.nameEn}`,
+  },
+  description:
+    'Unofficial ROB RUN tools: wipe and new server times, a Collection Table checklist, a decoder calculator, a keys and vaults map and item sell prices, each value with its source and check date.',
+  robots: { index: false, follow: true },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    siteName: SITE.nameEn,
+  },
+  twitter: { card: 'summary_large_image' },
+};
+
+export default function EnglishLayout({ children }: LayoutProps<'/en'>) {
+  return (
+    <html lang="en" className={`${fontVars} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <Analytics />
+        <SiteHeader lang="en" />
+        <StatusStrip lang="en" />
+        <div className="flex-1">{children}</div>
+        <SiteFooter lang="en" />
+        <GrowDock />
+      </body>
+    </html>
+  );
+}

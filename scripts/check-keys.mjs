@@ -4,10 +4,19 @@
  * - id が重ならない。鍵の建物がすべて実在する。画像を指定した鍵は、その画像（public/rob-run/keys/<image>.webp）がある
  * - 金庫の数が 0 以上の整数。金庫の鍵にドリルが付いていない。鍵の先の金庫が建物の金庫を超えない
  * - 地図の画像があり、地区の形と建物の印が画像の範囲に収まる。すべての建物に印がある（2026-12-08 に運営者が全件置いた）
+ * - 英語版（2026-12-11）: 日本語の「開ける物」「補足」に、英語の文がそろっている（足し忘れると英語のページに日本語が出る）
  * アップデートで数が変わったら、EXPECTED と src/content/rob-run/keys.ts を一緒に直す。
  */
 import { existsSync } from 'node:fs';
-import { BUILDINGS, DISTRICTS, KEYS, MAP } from '../src/content/rob-run/keys.ts';
+import {
+  BUILDING_NOTE_EN,
+  BUILDINGS,
+  DISTRICTS,
+  DRILL_NOTE_EN,
+  KEYS,
+  MAP,
+  OPENS_EN,
+} from '../src/content/rob-run/keys.ts';
 
 const EXPECTED = {
   kinds: { safe: 13, room: 14, keycard: 3, idcard: 2 },
@@ -56,6 +65,13 @@ for (const d of DISTRICTS) {
   if (pts.length < 3 || pts.some(([x, y]) => !(x >= 0 && x <= MAP.width && y >= 0 && y <= MAP.height))) errors.push(`地区の形がおかしい: ${d.id}`);
 }
 if (!existsSync(new URL(`../public${MAP.src}`, import.meta.url))) errors.push(`地図の画像が無い: ${MAP.src}`);
+for (const k of KEYS) {
+  if (!OPENS_EN[k.opens]) errors.push(`英語の「開ける物」が無い: ${k.opens}（OPENS_EN に足す）`);
+  if (k.drillNote && !DRILL_NOTE_EN[k.id]) errors.push(`英語の補足が無い: ${k.id}（DRILL_NOTE_EN に足す）`);
+}
+for (const b of BUILDINGS) {
+  if (b.note && !BUILDING_NOTE_EN[b.id]) errors.push(`英語の補足が無い: ${b.id}（BUILDING_NOTE_EN に足す）`);
+}
 
 if (errors.length) {
   console.error('鍵と金庫の地図のデータに問題があります:\n' + errors.map((e) => `  - ${e}`).join('\n'));

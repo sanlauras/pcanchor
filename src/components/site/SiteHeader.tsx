@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { ROB_RUN_STATUS } from '@/content/rob-run/status';
-import { MAIN_NAV } from '@/lib/nav';
+import type { Lang } from '@/lib/i18n';
+import { mainNav } from '@/lib/nav';
 import { searchEntries } from '@/lib/search-index';
 import { SITE } from '@/lib/site';
-import { Logo } from './Logo';
+import { LangSwitch } from './LangSwitch';
+import { Logo, LogoEn } from './Logo';
 import { DesktopNav, MobileNav } from './SiteNav';
 import { SiteSearch } from './SiteSearch';
 
@@ -14,19 +16,23 @@ import { SiteSearch } from './SiteSearch';
  * スマホの幅ではロゴと「メニュー」だけの1段にし、検索窓はメニューの中に入れる。
  * 背景のぼかし（すりガラス）は使わない（CLAUDE.md ルール8）。
  */
-export function SiteHeader() {
-  const search = searchEntries();
+export function SiteHeader({ lang = 'ja' }: { lang?: Lang }) {
+  const search = searchEntries(lang);
+  const nav = mainNav(lang);
+  const en = lang === 'en';
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-night text-fog">
       <div className="relative mx-auto flex h-13 max-w-[1240px] items-center gap-5 px-5 lg:h-14">
-        <Link href="/" className="flex shrink-0 items-center hover:opacity-85">
-          <Logo className="h-6 w-auto lg:h-[26px]" />
-          <span className="sr-only">{SITE.name}</span>
+        <Link href={en ? '/en' : '/'} className="flex shrink-0 items-center hover:opacity-85">
+          {en ? <LogoEn className="h-6 w-auto lg:h-[26px]" /> : <Logo className="h-6 w-auto lg:h-[26px]" />}
+          <span className="sr-only">{en ? SITE.nameEn : SITE.name}</span>
         </Link>
         <SiteSearch entries={search} className="hidden w-full max-w-md lg:block" />
-        <MobileNav items={MAIN_NAV} search={search} />
+        {/* 日本語 ⇔ 英語（2026-12-11）。スマホではメニューの左に */}
+        <LangSwitch className="ml-auto lg:ml-auto" />
+        <MobileNav items={nav} search={search} />
       </div>
-      <DesktopNav items={MAIN_NAV} />
+      <DesktopNav items={nav} />
     </header>
   );
 }
@@ -35,11 +41,12 @@ export function SiteHeader() {
  * ヘッダーの下の細い帯。値があるものだけ出し、1つも無ければ何も出さない（数字を作らない。ルール2）。
  * スクロールに付いてこない（ヘッダーの外に置く）。
  */
-export function StatusStrip() {
+export function StatusStrip({ lang = 'ja' }: { lang?: Lang }) {
   const { gameVersion, dataCheckedAt } = ROB_RUN_STATUS;
+  const en = lang === 'en';
   const items = [
-    gameVersion && { label: 'ゲームのバージョン', value: gameVersion },
-    dataCheckedAt && { label: 'データ最終確認', value: dataCheckedAt },
+    gameVersion && { label: en ? 'Game version' : 'ゲームのバージョン', value: gameVersion },
+    dataCheckedAt && { label: en ? 'Data last checked' : 'データ最終確認', value: dataCheckedAt },
   ].filter((x): x is { label: string; value: string } => Boolean(x));
   if (items.length === 0) return null;
 

@@ -13,4 +13,10 @@ export const SEASON = {
   checkedAt: '2026-12-10',
   how: '運営者がゲーム内のバトルパスの画面で、日本時間 12/10 15:00 ちょうどに残り「25D 11H」と確かめた。ゲームの表示は時間の単位までなので、分と秒はそこからの計算。他サイトには1時間遅い 1/5 3:00 とするものもある',
   source: { name: 'timesaver.gg', url: 'https://timesaver.gg/blog/rob-run-battle-pass' },
+  /** 英語版（2026-12-11）。中身は上の label・status・how と同じ事実 */
+  en: {
+    label: 'Current season (Battle Pass)',
+    status: 'Verified in-game',
+    how: 'I checked the Battle Pass screen in-game at exactly 06:00 UTC on Dec 10 and it showed "25D 11H" left. The game only shows hours, so minutes and seconds are calculated from that. Some sites list it one hour later, at 18:00 UTC on Jan 4',
+  },
 } as const;

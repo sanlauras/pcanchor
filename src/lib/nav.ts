@@ -11,7 +11,8 @@
  * 2026-12-03（R1）: ヘッダーのメニューは ホーム＋ROB RUN の5つの節（MAIN_NAV）になった。
  * TOOLS・TOOL_ORDER は旧コンテンツ（PC・fps のツール）のページが使っているので残している。
  */
-import { ROB_RUN_SECTIONS } from '@/content/rob-run/sections';
+import { ROB_RUN_SECTIONS, sectionText } from '@/content/rob-run/sections';
+import { localePath, type Lang } from './i18n';
 
 export type SiteTool = {
   href: string;
@@ -94,15 +95,24 @@ export const BLOG_NAV: NavLink = { href: '/blog', label: 'PC選びのガイド',
  * ホームへはロゴから戻る。
  */
 /** 先頭はホーム（2026-12-03 ユーザーの要望で追加）。そのあとに ROB RUN の5つの節 */
-export const MAIN_NAV: NavLink[] = [
-  { href: '/', label: 'ホーム', sub: 'ROB RUN の攻略とツール' },
-  ...ROB_RUN_SECTIONS.map((s) => ({ href: s.href, label: s.label, sub: s.sub })),
-];
+export const MAIN_NAV: NavLink[] = mainNav('ja');
+
+/** 言語ごとのメニュー（英語版は 2026-12-11）。リンク先はその言語のページ */
+export function mainNav(lang: Lang): NavLink[] {
+  return [
+    lang === 'en' ? { href: '/en', label: 'Home', sub: 'ROB RUN tools and notes' } : { href: '/', label: 'ホーム', sub: 'ROB RUN の攻略とツール' },
+    ...ROB_RUN_SECTIONS.map((s) => {
+      const t = sectionText(s, lang);
+      return { href: localePath(lang, s.href), label: t.label, sub: t.sub };
+    }),
+  ];
+}
 
 /**
  * いま開いているページが、そのメニュー項目の中か（ヘッダーの下線とスマホのメニューの印に使う）。
  * ホーム（/）は、ホームそのものを開いているときだけ当たりにする（全ページが / で始まるため）。
  */
 export function isCurrentSection(pathname: string, href: string): boolean {
-  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+  // 英語版のホーム（/en）も、ホームそのものだけを当たりにする
+  return href === '/' || href === '/en' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 }

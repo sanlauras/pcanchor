@@ -1902,3 +1902,25 @@ AI が作ったと一目で分かる雰囲気・文言にしない。具体的�
 - 公式: Steam のお知らせ「Update」2026-12-10 07:49 UTC（https://store.steampowered.com/news/app/4262460/view/1851729137113431）。SOLO は一時的なモード・パーティー不可・ソロのボーナス無し・警察3人。MIXED はソロが Notoriety レベル5から・警察5人。ほかに警察の補充 +2秒・閃光弾が減った・Most Wanted の基準・アンチチート
 - 画面: 運営者のスクショ（0.7.2.4074）。元は `assets/rob-run/solo-mode/`（Windows の表示が映るので gitignore）、`scripts/make-solo-mode-shots.mjs` でぼかして public に
 - 書かなかったこと: パネルの4つの印（lvl 1・+0%×3）それぞれの意味（未確認）。遊んだ手ごたえは運営者が遊んだら足す（ユーザー決定）
+
+### 英語版（2026-12-11）
+- ユーザー決定。X で「英語版が欲しい」という声があった。日本向けサイトなので検索には載せず、リンクから来た英語圏のプレイヤーが使えるようにする。
+  範囲は ROB RUN のページ全部と短い About（`/en/about`）。旧 PC・fps のページ、プライバシーポリシー・利用規約・お問い合わせは英語にしない（英語のフッターから「(Japanese)」と添えて日本語のページへ）
+- URL: 日本語のアドレスの頭に `/en` を付けるだけ（`/` → `/en`、`/rob-run/tools/grow` → `/en/rob-run/tools/grow`）。日本語の URL は1つも変えていない
+- 外枠: `<html lang>` を分けるため、日本語のページを全部ルートグループ `src/app/(ja)/` に移し（かっこは URL に出ない）、英語は `src/app/en/layout.tsx` を別の外枠にした。
+  共通の 404 は `experimental.globalNotFound` と `src/app/global-not-found.tsx`（日英の両方の文）。フォントの宣言は `src/app/fonts.ts` に出して2つの外枠で共有。
+  日本語 ⇔ 英語の行き来はページ全体の読み直しになる（外枠が違うため）ので、切り替え（`LangSwitch.tsx`・ヘッダー右上）は `<a>`
+- 検索: 英語のページは全部 `noindex, follow`（`pageMetadata` の `lang: 'en'` で必ず付く）。サイトマップに入れない。robots.txt では止めない（止めると noindex が読まれない）。
+  canonical は自分自身。**hreflang は付けない**: 英語版は検索に出さないので、日本語版と結んでも意味が無く、Google に食い違いを見せるだけ
+- 文言の持ち方: ゲームのデータ（`src/content/rob-run/*.ts`）は数字・出典・確認日・状態を1つのまま共有し、日本語で書いた説明の隣に英語の項目（`noteEn`・`titleEn`・`en: {...}`）を足す。
+  鍵の「開ける物」と補足は `keys.ts` の `OPENS_EN`・`DRILL_NOTE_EN`・`BUILDING_NOTE_EN`（足し忘れは `scripts/check-keys.mjs` が止める）。
+  部品（`src/components/rob-run/*.tsx`）は同じファイルの中に `T = { ja, en }` の文言表。言語は、サーバー側の部品は `lang` を引数で、ブラウザ側の部品は `useLang()`（`src/lib/use-lang.ts`・アドレスが /en で始まるか）で決める。
+  型と小さな道具（`localePath`・`enDate`・`statusLabel`）は `src/lib/i18n.ts`（'use client' を付けない。サーバー側からも呼ぶため）
+- ページの説明文は、英語のページを `src/app/en/...` に別のファイルとして英語で書き下ろした（日本語を1文ずつ訳していない）。ニュース記事も `src/content/rob-run/articles/en/` に別に書き、
+  公式の英語の文面（Steam のお知らせの API `ISteamNews/GetNewsForApp`・appid 4262460）でゲームの用語を確かめた
+- 英語版では、日本語で付けた名前（地区のカタカナ名・アイテムの日本語名）を出さず、ゲームの英語表記だけにする
+- 時刻: 英語版は見る人の端末の時間帯で出し、時間帯の短い名前を添える（`src/lib/rob-run/local-time.ts`）。静的書き出しで書き出した時点の時間帯にならないよう、時刻はブラウザで開いてから描く。
+  ワイプの手入力は端末の時間帯で読み、同接のグラフの日の区切りも端末の 0 時。日本語版の表示（日本時間）は変えていない
+- 確かめた度合いの札（ルール6）: 確認済み → Verified in-game／公式 → Official／コミュニティ情報・未確認 → Community info (unverified)。非公式の表示（ルール7）は英語のフッターと英語のトップ・About に
+- ブラウザの保存（localStorage）のキーは変えず、両方の言語で同じものを読む（日本語で置いた栽培タイマーが英語でも続く）
+- 後回し: 英語の共有画像（`public/og/` は日本語の文字入りなので、英語のページはサイト共通の画像）。X で英語のリンクが貼られるようなら作る

@@ -2,6 +2,7 @@
 
 import { DISTRICTS, type DistrictId, MAP, BUILDINGS } from '@/content/rob-run/keys';
 import { range, type Stop } from '@/lib/rob-run/keys';
+import { useLang } from '@/lib/use-lang';
 
 /**
  * ゲーム内のマップ（運営者のスクリーンショット）の上に、このサイトで描いた地区の形と印を重ねる（2026-12-07）。
@@ -24,6 +25,7 @@ export function LootyMap({
   peek: string | null;
   onDistrict: (id: DistrictId) => void;
 }) {
+  const en = useLang() === 'en';
   const lit = new Map<DistrictId, { count: number; lo: number; hi: number }>();
   for (const s of stops) {
     const d = lit.get(s.building.district) ?? { count: 0, lo: 0, hi: 0 };
@@ -43,7 +45,7 @@ export function LootyMap({
           viewBox={`0 0 ${MAP.width} ${MAP.height}`}
           className="block h-auto w-full"
           role="group"
-          aria-label="ルーティベイの地図"
+          aria-label={en ? 'Map of Looty Bay' : 'ルーティベイの地図'}
         >
           <image href={MAP.src} width={MAP.width} height={MAP.height} />
 
@@ -56,7 +58,7 @@ export function LootyMap({
                 points={d.shape}
                 role="button"
                 tabIndex={0}
-                aria-label={`${d.ja}（下の地区ボードへ）`}
+                aria-label={en ? `${d.en} (jump to the district below)` : `${d.ja}（下の地区ボードへ）`}
                 onClick={() => onDistrict(d.id)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -111,8 +113,11 @@ export function LootyMap({
           {DISTRICTS.map((d) => {
             const v = lit.get(d.id);
             if (!v) return null;
-            const label = `${v.count}か所・ドリル${range([v.lo, v.hi])}`;
-            const w = 24 + label.length * 19;
+            const label = en
+              ? `${v.count} ${v.count === 1 ? 'stop' : 'stops'} · ${range([v.lo, v.hi], 'en')} drills`
+              : `${v.count}か所・ドリル${range([v.lo, v.hi])}`;
+            // 札の幅は文字数から。英語は日本語より1文字が細い
+            const w = 24 + label.length * (en ? 11.5 : 19);
             return (
               <g key={d.id} pointerEvents="none" transform={`translate(${d.badge.x - w / 2} ${d.badge.y - 20})`}>
                 <rect width={w} height={40} rx={8} fill={LAMP} />
@@ -125,7 +130,9 @@ export function LootyMap({
         </svg>
       </div>
       <figcaption className="mt-1.5 text-[11px] leading-relaxed text-fog-mute">
-        選んだ鍵の地区がオレンジに光り、建物の場所に輪が出ます。白い点は鍵部屋や金庫のある建物の場所です（運営者がゲーム内で確かめた位置）。地区を押すと、下の一覧へ移ります。
+        {en
+          ? 'Districts with your keys light up orange and their buildings get a ring. White dots are buildings with key rooms or safes (placed where I found them in-game). Click a district to jump to its list below.'
+          : '選んだ鍵の地区がオレンジに光り、建物の場所に輪が出ます。白い点は鍵部屋や金庫のある建物の場所です（運営者がゲーム内で確かめた位置）。地区を押すと、下の一覧へ移ります。'}
       </figcaption>
     </figure>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { Lang } from './i18n';
 import { SITE, absoluteUrl } from './site';
 
 /**
@@ -28,6 +29,7 @@ export function pageMetadata({
   article,
   noindex = false,
   image,
+  lang = 'ja',
 }: {
   /** 検索結果に出る題名。absoluteTitle でなければ末尾に「｜ゲームアンカー」が付く */
   title: string;
@@ -52,22 +54,29 @@ export function pageMetadata({
    * 渡さないページはサイト共通の画像
    */
   image?: { url: string; alt: string };
+  /**
+   * 英語版のページ（2026-12-11）。path は英語のアドレス（/en/...）を渡す。
+   * 英語版は検索に載せないので、必ず noindex になる。題名の後ろは「 | Game Anchor」。hreflang は付けない（CONTEXT.md「英語版」）
+   */
+  lang?: Lang;
 }): Metadata {
-  const og = image ? { ...OG_IMAGE, ...image } : OG_IMAGE;
-  const fullTitle = absoluteTitle ? title : `${title}｜${SITE.name}`;
+  const en = lang === 'en';
+  const og = image ? { ...OG_IMAGE, ...image } : en ? { ...OG_IMAGE, alt: `${SITE.nameEn} — ROB RUN tools and notes (unofficial)` } : OG_IMAGE;
+  const fullTitle = absoluteTitle ? title : en ? `${title} | ${SITE.nameEn}` : `${title}｜${SITE.name}`;
   const common = {
-    locale: 'ja_JP',
-    siteName: SITE.name,
+    locale: en ? 'en_US' : 'ja_JP',
+    siteName: en ? SITE.nameEn : SITE.name,
     title: fullTitle,
     description,
     url: absoluteUrl(path),
     images: [og],
   };
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    // 英語版は layout の題名の型（｜ゲームアンカー）を使わないので、常に組み立てた題名をそのまま出す
+    title: absoluteTitle || en ? { absolute: fullTitle } : title,
     description,
     alternates: { canonical: path },
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    ...(noindex || en ? { robots: { index: false, follow: true } } : {}),
     openGraph: article
       ? {
           ...common,
@@ -97,10 +106,12 @@ export function webApplicationJsonLd({
   name,
   description,
   path,
+  lang = 'ja',
 }: {
   name: string;
   description: string;
   path: string;
+  lang?: Lang;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -110,7 +121,7 @@ export function webApplicationJsonLd({
     url: absoluteUrl(path),
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Web',
-    inLanguage: 'ja',
+    inLanguage: lang,
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
     publisher: { '@id': `${SITE.url}/#organization` },

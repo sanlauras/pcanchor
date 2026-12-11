@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useId, useState } from 'react';
+import { useLang } from '@/lib/use-lang';
 
 /**
  * サイト内検索（2026-12-03・R1）。
@@ -19,6 +20,7 @@ export function SiteSearch({ entries, className = '' }: { entries: SearchEntry[]
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const listId = useId();
+  const en = useLang() === 'en';
 
   const query = q.trim().toLowerCase();
   const hits =
@@ -40,13 +42,13 @@ export function SiteSearch({ entries, className = '' }: { entries: SearchEntry[]
       }}
     >
       <label className="sr-only" htmlFor={`${listId}-input`}>
-        サイト内を検索
+        {en ? 'Search this site' : 'サイト内を検索'}
       </label>
       <input
         id={`${listId}-input`}
         type="search"
         value={q}
-        placeholder="アイテム名・ツール名で検索"
+        placeholder={en ? 'Search items and tools' : 'アイテム名・ツール名で検索'}
         autoComplete="off"
         role="combobox"
         aria-expanded={open && query !== ''}
@@ -72,7 +74,7 @@ export function SiteSearch({ entries, className = '' }: { entries: SearchEntry[]
           className="absolute inset-x-0 top-full z-30 mt-1 overflow-hidden rounded border border-line-strong bg-night-deep text-sm"
         >
           {hits.length === 0 ? (
-            <li className="px-3 py-2.5 text-fog-dim">見つかりませんでした</li>
+            <li className="px-3 py-2.5 text-fog-dim">{en ? 'No matches' : '見つかりませんでした'}</li>
           ) : (
             hits.map((h) => (
               <li key={h.href}>

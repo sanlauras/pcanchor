@@ -6,50 +6,93 @@
  * 確かめ方: Steam ストアの API（appdetails）と、Steam ニュースの API（GetNewsForApp。公式のお知らせの本文）を読んだ。
  */
 
-export type Source = { title: string; url: string; checkedAt: string };
+export type Source = {
+  title: string;
+  url: string;
+  checkedAt: string;
+  /** 英語版で出す題名（2026-12-11）。無ければ title */
+  titleEn?: string;
+};
+
+/** 言語に合わせた出典の題名 */
+export function sourceTitle(s: Source, lang: 'ja' | 'en'): string {
+  return lang === 'en' ? (s.titleEn ?? s.title) : s.title;
+}
 
 const CHECKED = '2026-12-03';
 
 export const SOURCES = {
   store: {
     title: 'Steam ストア「ROB RUN」',
+    titleEn: 'ROB RUN on the Steam store',
     url: 'https://store.steampowered.com/app/4262460/ROB_RUN/',
     checkedAt: CHECKED,
   },
   schedule: {
     title: '公式のお知らせ「ROB RUN: First Changes & Server Schedule」（2026-11-04）',
+    titleEn: 'Official post: "ROB RUN: First Changes & Server Schedule" (Nov 4, 2026)',
     url: 'https://store.steampowered.com/news/app/4262460/view/1848557880479055',
     checkedAt: CHECKED,
   },
   faq: {
     title: '公式のお知らせ「Frequently Asked Questions」（2026-10-02）',
+    titleEn: 'Official post: "Frequently Asked Questions" (Oct 2, 2026)',
     url: 'https://store.steampowered.com/news/app/4262460/view/1845383656385404',
     checkedAt: CHECKED,
   },
   update1201: {
     title: '公式のお知らせ「ROB RUN: Update」（2026-12-01）',
+    titleEn: 'Official post: "ROB RUN: Update" (Dec 1, 2026)',
     url: 'https://store.steampowered.com/news/app/4262460/view/1850460853003599',
     checkedAt: CHECKED,
   },
 } satisfies Record<string, Source>;
 
 /** トップの札。label は札に出す短い文、source は出典 */
-export type Fact = { label: string; detail: string; source: Source };
+export type Fact = { label: string; detail: string; source: Source; en: { label: string; detail: string } };
 
 export const FACTS: Fact[] = [
-  { label: '基本無料', detail: '基本無料。アプリ内購入あり', source: SOURCES.store },
-  { label: '早期アクセス 2026年11月4日〜', detail: 'Steam の早期アクセスとして 2026年11月4日に発売', source: SOURCES.store },
-  { label: 'Windows（Steam）', detail: '対応 OS は Windows のみ。開発・発売は Kefir', source: SOURCES.store },
+  {
+    label: '基本無料',
+    detail: '基本無料。アプリ内購入あり',
+    source: SOURCES.store,
+    en: { label: 'Free to play', detail: 'Free to play, with in-app purchases' },
+  },
+  {
+    label: '早期アクセス 2026年11月4日〜',
+    detail: 'Steam の早期アクセスとして 2026年11月4日に発売',
+    source: SOURCES.store,
+    en: { label: 'Early Access since Nov 4, 2026', detail: 'Released into Steam Early Access on November 4, 2026' },
+  },
+  {
+    label: 'Windows（Steam）',
+    detail: '対応 OS は Windows のみ。開発・発売は Kefir',
+    source: SOURCES.store,
+    en: { label: 'Windows (Steam)', detail: 'Windows only. Developed and published by Kefir' },
+  },
   {
     label: '日本語非対応',
     detail: '対応言語は英語・ロシア語・フランス語・ドイツ語・スペイン語・ポルトガル語（ブラジル）。日本語は無い',
     source: SOURCES.store,
+    en: {
+      label: '6 languages',
+      detail: 'English, Russian, French, German, Spanish and Portuguese (Brazil)',
+    },
   },
-  { label: 'サーバー EU・米国東部', detail: 'サーバーの地域は EU と East US（米国東部）の2つ', source: SOURCES.schedule },
+  {
+    label: 'サーバー EU・米国東部',
+    detail: 'サーバーの地域は EU と East US（米国東部）の2つ',
+    source: SOURCES.schedule,
+    en: { label: 'Servers: EU and East US', detail: 'Two server regions: EU and East US' },
+  },
   {
     label: 'ワイプ 7日ごと',
     detail: '「現時点では、各ワイプの周期は7日」。将来変わる可能性があると書かれている',
     source: SOURCES.faq,
+    en: {
+      label: 'Wipes every 7 days',
+      detail: 'Each wipe cycle is 7 days "at the moment", and the FAQ says that may change',
+    },
   },
 ];
 
@@ -65,6 +108,8 @@ export type RegionSchedule = {
   id: RegionId;
   /** 画面に出す名前 */
   name: string;
+  /** 英語版の名前（2026-12-11） */
+  nameEn: string;
   /** 公式の書き方 */
   official: string;
   timeZone: string;
@@ -73,8 +118,8 @@ export type RegionSchedule = {
 };
 
 export const REGION_SCHEDULES: RegionSchedule[] = [
-  { id: 'eu', name: 'ヨーロッパ（EU）', official: 'EU — 5 PM UTC', timeZone: 'UTC', hour: 17, minute: 0 },
-  { id: 'us-east', name: '米国東部（East US）', official: 'East US — 8 PM ET', timeZone: 'America/New_York', hour: 20, minute: 0 },
+  { id: 'eu', name: 'ヨーロッパ（EU）', nameEn: 'EU', official: 'EU — 5 PM UTC', timeZone: 'UTC', hour: 17, minute: 0 },
+  { id: 'us-east', name: '米国東部（East US）', nameEn: 'East US', official: 'East US — 8 PM ET', timeZone: 'America/New_York', hour: 20, minute: 0 },
 ];
 
 /** ワイプの周期（公式 FAQ 2026-10-02「現時点では7日」） */

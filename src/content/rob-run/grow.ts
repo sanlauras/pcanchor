@@ -39,14 +39,24 @@ export const GROW_SOURCE = {
   sources: [
     {
       title: 'robrunstatus.com の Grow Room 計算（ゲームデータから読んだ値）',
+      titleEn: 'robrunstatus.com Grow Room calculator (values read from game data)',
       url: 'https://robrunstatus.com/grow-room-calculator',
     },
     {
       title: 'robruncompanion.com の大麻の育つ時間（何も付けない台を60分と測定）',
+      titleEn: 'robruncompanion.com weed grow time (timed a table with no mods at 60 minutes)',
       url: 'https://robruncompanion.com/guides/weed-grow-time/',
     },
-    { title: 'unofficialrobrun.com の大麻の栽培', url: 'https://unofficialrobrun.com/upgrades/weed' },
-    { title: 'getproplayer.com の大麻の栽培の手引き', url: 'https://getproplayer.com/guides/rob-run-weed-farm-guide' },
+    {
+      title: 'unofficialrobrun.com の大麻の栽培',
+      titleEn: 'unofficialrobrun.com weed upgrades',
+      url: 'https://unofficialrobrun.com/upgrades/weed',
+    },
+    {
+      title: 'getproplayer.com の大麻の栽培の手引き',
+      titleEn: 'getproplayer.com weed farm guide',
+      url: 'https://getproplayer.com/guides/rob-run-weed-farm-guide',
+    },
   ],
 };
 
@@ -55,4 +65,5 @@ export const GROW_CONFIRMED = {
   status: '確認済み' as const,
   checkedAt: '2026-12-09',
   offlineGrowth: 'ゲームから抜けている間も育ち続ける',
+  offlineGrowthEn: 'Plants keep growing while you are logged out',
 };

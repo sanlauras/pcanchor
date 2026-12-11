@@ -2,6 +2,8 @@ import type { Source } from './facts';
 import type { RobRunSectionId } from './sections';
 import { article as changeServer } from './articles/change-server';
 import { article as soloMode } from './articles/solo-mode';
+import { article as changeServerEn } from './articles/en/change-server';
+import { article as soloModeEn } from './articles/en/solo-mode';
 
 /**
  * ROB RUN の記事の一覧（2026-12-03 に型だけ、2026-12-09 に記事の仕組み・R2）。
@@ -46,6 +48,35 @@ const showDrafts = process.env.NODE_ENV === 'development';
 export const ROB_RUN_ARTICLE_MODULES: RobRunArticleModule[] = ALL.filter((a) => showDrafts || a.meta.status === 'published');
 
 export const ROB_RUN_ARTICLES: RobRunArticle[] = ROB_RUN_ARTICLE_MODULES.map((a) => a.meta);
+
+/**
+ * 英語の記事（2026-12-11）。`articles/en/<slug>.tsx` に、日本語の記事と同じ slug・同じ section で書く。
+ * 日本語の記事の訳ではなく、英語のプレイヤー向けに書き直したもの。出典と画像は日本語の記事と同じものを使う。
+ * 英語版は検索に載せないので、サイトマップには入れない。
+ */
+const ALL_EN: RobRunArticleModule[] = [changeServerEn, soloModeEn];
+
+export const ROB_RUN_ARTICLE_MODULES_EN: RobRunArticleModule[] = ALL_EN.filter(
+  (a) => showDrafts || a.meta.status === 'published',
+);
+
+export const ROB_RUN_ARTICLES_EN: RobRunArticle[] = ROB_RUN_ARTICLE_MODULES_EN.map((a) => a.meta);
+
+export function findArticleEn(section: RobRunArticle['section'], slug: string): RobRunArticleModule | undefined {
+  return ROB_RUN_ARTICLE_MODULES_EN.find((a) => a.meta.section === section && a.meta.slug === slug);
+}
+
+/** 英語の記事を新しい順に */
+export function articlesNewestFirstEn(section?: RobRunArticle['section']): RobRunArticle[] {
+  return ROB_RUN_ARTICLES_EN.filter((a) => !section || a.section === section).sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt),
+  );
+}
+
+/** 言語に合わせた記事の一覧 */
+export function articlesFor(lang: 'ja' | 'en', section?: RobRunArticle['section']): RobRunArticle[] {
+  return lang === 'en' ? articlesNewestFirstEn(section) : articlesNewestFirst(section);
+}
 
 export function findArticle(section: RobRunArticle['section'], slug: string): RobRunArticleModule | undefined {
   return ROB_RUN_ARTICLE_MODULES.find((a) => a.meta.section === section && a.meta.slug === slug);

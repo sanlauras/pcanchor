@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { NavLink } from '@/lib/nav';
 import { isCurrentSection } from '@/lib/nav';
+import { useLang } from '@/lib/use-lang';
 import { SiteSearch, type SearchEntry } from './SiteSearch';
 
 /**
@@ -13,8 +14,9 @@ import { SiteSearch, type SearchEntry } from './SiteSearch';
 
 export function DesktopNav({ items }: { items: NavLink[] }) {
   const pathname = usePathname();
+  const en = useLang() === 'en';
   return (
-    <nav aria-label="メイン" className="hidden border-t border-line lg:block">
+    <nav aria-label={en ? 'Main' : 'メイン'} className="hidden border-t border-line lg:block">
       <ul className="mx-auto flex h-10 max-w-[1240px] items-stretch gap-1 px-5 text-sm">
         {items.map((item) => {
           const active = isCurrentSection(pathname, item.href);
@@ -44,11 +46,12 @@ export function DesktopNav({ items }: { items: NavLink[] }) {
  */
 export function MobileNav({ items, search }: { items: NavLink[]; search: SearchEntry[] }) {
   const pathname = usePathname();
+  const en = useLang() === 'en';
   const close = (el: Element) => el.closest('details')?.removeAttribute('open');
 
   return (
     <details
-      className="group ml-auto lg:hidden"
+      className="group lg:hidden"
       onKeyDown={(e) => {
         if (e.key === 'Escape' && e.currentTarget.open) {
           e.currentTarget.removeAttribute('open');
@@ -60,8 +63,8 @@ export function MobileNav({ items, search }: { items: NavLink[]; search: SearchE
         className="cursor-pointer list-none rounded border border-line-strong px-3 py-1.5 text-xs text-fog select-none
                    group-open:border-lamp group-open:text-lamp [&::-webkit-details-marker]:hidden"
       >
-        <span className="group-open:hidden">メニュー</span>
-        <span className="hidden group-open:inline">閉じる</span>
+        <span className="group-open:hidden">{en ? 'Menu' : 'メニュー'}</span>
+        <span className="hidden group-open:inline">{en ? 'Close' : '閉じる'}</span>
       </summary>
       <div
         aria-hidden
@@ -70,7 +73,7 @@ export function MobileNav({ items, search }: { items: NavLink[]; search: SearchE
       />
       <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-h))] overflow-y-auto border-b border-line bg-night-deep px-4 pt-4 pb-6">
         <SiteSearch entries={search} />
-        <nav aria-label="メイン" className="mt-3">
+        <nav aria-label={en ? 'Main' : 'メイン'} className="mt-3">
           <ul>
             {items.map((item) => {
               const active = isCurrentSection(pathname, item.href);

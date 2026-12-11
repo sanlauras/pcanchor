@@ -67,6 +67,7 @@ export function drillTotal(stops: Stop[]): { lo: number; hi: number; costLo: num
 }
 
 /** 「2」または「1〜2」 */
-export const range = ([lo, hi]: [number, number]) => (lo === hi ? `${lo}` : `${lo}〜${hi}`);
+export const range = ([lo, hi]: [number, number], lang: 'ja' | 'en' = 'ja') =>
+  lo === hi ? `${lo}` : `${lo}${lang === 'en' ? '–' : '〜'}${hi}`;
 
 export const money = (n: number) => `$${n.toLocaleString('en-US')}`;

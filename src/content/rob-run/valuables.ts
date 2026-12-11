@@ -30,6 +30,7 @@ export const VALUABLES_SOURCE = {
   url: 'https://robrun-wiki.com/en/wiki/valuables/',
   checkedAt: '2026-12-03',
   note: 'robrun-wiki.com も robrun.info の値としていて、ゲーム内では未確認',
+  noteEn: 'robrun-wiki.com credits robrun.info for these values; not yet checked in-game',
 };
 
 /** 売値の高い順 */

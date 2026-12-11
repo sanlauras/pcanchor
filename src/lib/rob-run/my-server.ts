@@ -22,10 +22,11 @@ export type MyServer = {
 };
 
 /** 「EU-0 2111 San Springs・ヨーロッパ（EU）・First-Timers」。ID と名前は入れたものだけ */
-export function serverLabel(v: MyServer): string {
+export function serverLabel(v: MyServer, lang: 'ja' | 'en' = 'ja'): string {
   const own = [v.serverId, v.name].filter(Boolean).join(' ');
   const type = SERVER_TYPES.find((t) => t.id === v.type)?.name;
-  return [own, findRegion(v.region).name, type].filter(Boolean).join('・');
+  const region = lang === 'en' ? findRegion(v.region).nameEn : findRegion(v.region).name;
+  return [own, region, type].filter(Boolean).join(lang === 'en' ? ' · ' : '・');
 }
 
 const KEY = 'gameanchor:robrun:my-server';

@@ -7,10 +7,77 @@ import {
   findItem,
   findTier,
   itemImage,
+  type Tier,
   TIERS,
   type TierId,
 } from '@/content/rob-run/collections';
 import { type Progress, progressKey, useCollectionProgress } from '@/lib/rob-run/collection-progress';
+import { useLang } from '@/lib/use-lang';
+
+/**
+ * 画面の文言（2026-12-11 英語版）。英語版では品の名前はゲームの英語名だけを出す（このサイトで付けた日本語名は出さない）
+ */
+const T = {
+  ja: {
+    tier: (t: Tier) => t.name,
+    crate: (t: Tier) => t.crate,
+    unlock: (t: Tier) => t.unlock,
+    progress: '進み具合',
+    done: '完成',
+    ofSets: (n: number) => `/ ${n} セット`,
+    collected: '集めた品',
+    reward: '受け取れる報酬',
+    nextTitle: '次に探すもの',
+    nextHelp: 'あと1つで完成するセットが多い品から並べています。セットの名前を押すと、そのカードへ移ります。',
+    filters: '絞り込み',
+    tierGroup: '段',
+    all: 'すべて',
+    hideDone: '完成したセットを隠す',
+    searchPh: '品の名前（日本語・英語）',
+    searchLabel: '品の名前で探す',
+    tierSets: (t: Tier) => `${t.name}のセット`,
+    tierDone: (d: string, n: number) => `${d} / ${n} 完成`,
+    tierReward: (t: Tier, price: string) => `報酬 ${t.crate}（${price}）${t.unlock ? `・${t.unlock}` : ''}`,
+    noMatch: '条件に合うセットがありません。',
+    resetConfirm: 'チェックをすべて消します。元に戻せません。よろしいですか？',
+    reset: 'チェックをすべて消す',
+    setDone: '完成',
+    verified: (d: string) => `ゲーム内で確認 ${d}`,
+    unverified: 'コミュニティ情報・未確認',
+    less: (n: string) => `${n}を1つ減らす`,
+    more: (n: string) => `${n}を1つ増やす`,
+  },
+  en: {
+    tier: (t: Tier) => t.en,
+    crate: (t: Tier) => t.crateEn,
+    unlock: (t: Tier) => t.unlockEn,
+    progress: 'Progress',
+    done: 'Done',
+    ofSets: (n: number) => `/ ${n} sets`,
+    collected: 'Items collected',
+    reward: 'Rewards earned',
+    nextTitle: 'What to look for next',
+    nextHelp: 'Items that would finish the most sets come first. Tap a set name to jump to its card.',
+    filters: 'Filters',
+    tierGroup: 'Tier',
+    all: 'All',
+    hideDone: 'Hide finished sets',
+    searchPh: 'Item name',
+    searchLabel: 'Search by item name',
+    tierSets: (t: Tier) => `${t.en} sets`,
+    tierDone: (d: string, n: number) => `${d} / ${n} done`,
+    tierReward: (t: Tier, price: string) => `Reward: ${t.crateEn} (${price})${t.unlockEn ? ` · ${t.unlockEn}` : ''}`,
+    noMatch: 'No sets match.',
+    resetConfirm: "This clears every checkmark and can't be undone. Continue?",
+    reset: 'Clear all checkmarks',
+    setDone: 'Done',
+    verified: (d: string) => `Verified in-game ${d}`,
+    unverified: 'Community info (unverified)',
+    less: (n: string) => `One fewer ${n}`,
+    more: (n: string) => `One more ${n}`,
+  },
+};
+type Tr = (typeof T)['ja'];
 
 /**
  * コレクションテーブル チェックリスト（2026-12-03）。品を押すと「持っている」になり、セットの完成と報酬の合計が出る。
@@ -29,7 +96,7 @@ function isDone(p: Progress, s: CollectionSet) {
   return s.needs.every((n) => have(p, s.id, n.item, n.count) >= n.count);
 }
 
-const setLabel = (s: CollectionSet) => `${findTier(s.tier).name} ${s.no}`;
+const setLabel = (s: CollectionSet, tr: Tr) => `${tr.tier(findTier(s.tier))} ${s.no}`;
 
 /** 足りない品を「完成させるセットの数 → 使うセットの数」の順に並べる */
 function nextToFind(p: Progress) {
@@ -55,6 +122,9 @@ export function CollectionTool() {
   const [tier, setTier] = useState<TierId | 'all'>('all');
   const [hideDone, setHideDone] = useState(false);
   const [query, setQuery] = useState('');
+  const lang = useLang();
+  const en = lang === 'en';
+  const tr = T[lang];
 
   const totals = useMemo(() => {
     let items = 0;
@@ -80,7 +150,7 @@ export function CollectionTool() {
   const matches = (itemId: string) => {
     if (!q) return false;
     const i = findItem(itemId);
-    return i.en.toLowerCase().includes(q) || i.ja.toLowerCase().includes(q);
+    return i.en.toLowerCase().includes(q) || (!en && i.ja.toLowerCase().includes(q));
   };
   const visible = COLLECTION_SETS.filter(
     (s) =>
@@ -94,19 +164,19 @@ export function CollectionTool() {
   return (
     <div className="space-y-8 text-sm">
       {/* 進み具合 */}
-      <section aria-label="進み具合" className="grid gap-4 border-y border-line py-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center">
+      <section aria-label={tr.progress} className="grid gap-4 border-y border-line py-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center">
         <p className="flex items-baseline gap-2">
-          <span className="text-fog-dim">完成</span>
+          <span className="text-fog-dim">{tr.done}</span>
           <span className="font-mono text-4xl text-fog tabular-nums">{loaded ? totals.done : '–'}</span>
-          <span className="font-mono text-fog-dim">/ {COLLECTION_SETS.length} セット</span>
+          <span className="font-mono text-fog-dim">{tr.ofSets(COLLECTION_SETS.length)}</span>
         </p>
         <div className="sm:pl-8">
           <div className="flex flex-wrap justify-between gap-x-4 text-xs text-fog-dim">
             <span>
-              集めた品 <span className="font-mono text-fog tabular-nums">{loaded ? totals.got : '–'}</span> / {totals.items}
+              {tr.collected} <span className="font-mono text-fog tabular-nums">{loaded ? totals.got : '–'}</span> / {totals.items}
             </span>
             <span>
-              受け取れる報酬 <span className="font-mono text-lamp tabular-nums">{money(totals.reward)}</span>
+              {tr.reward} <span className="font-mono text-lamp tabular-nums">{money(totals.reward)}</span>
             </span>
           </div>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden>
@@ -119,9 +189,9 @@ export function CollectionTool() {
       {loaded && next.length > 0 && (
         <section aria-labelledby="next-find">
           <h2 id="next-find" className="mb-1 font-bold text-fog">
-            次に探すもの
+            {tr.nextTitle}
           </h2>
-          <p className="mb-3 text-xs text-fog-mute">あと1つで完成するセットが多い品から並べています。セットの名前を押すと、そのカードへ移ります。</p>
+          <p className="mb-3 text-xs text-fog-mute">{tr.nextHelp}</p>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {next.map(([id, e]) => {
               const item = findItem(id);
@@ -132,12 +202,12 @@ export function CollectionTool() {
                     <img src={itemImage(id)} alt="" className="max-h-10 max-w-12" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-fog">{item.ja}</span>
-                    <span className="block truncate text-xs text-fog-mute">{item.en}</span>
+                    <span className="block text-fog">{en ? item.en : item.ja}</span>
+                    {!en && <span className="block truncate text-xs text-fog-mute">{item.en}</span>}
                     <span className="mt-1 flex flex-wrap gap-1">
                       {e.sets.map((s) => (
                         <a key={s.id} href={`#col-${s.id}`} className="rounded border border-line-strong px-1.5 text-xs text-fog-dim hover:border-lamp hover:text-fog">
-                          {setLabel(s)}
+                          {setLabel(s, tr)}
                         </a>
                       ))}
                     </span>
@@ -150,9 +220,9 @@ export function CollectionTool() {
       )}
 
       {/* 絞り込み */}
-      <section aria-label="絞り込み" className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <div role="group" aria-label="段" className="flex overflow-hidden rounded border border-line-strong">
-          {([['all', 'すべて'] as const, ...TIERS.map((t) => [t.id, t.name] as const)]).map(([id, name]) => (
+      <section aria-label={tr.filters} className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div role="group" aria-label={tr.tierGroup} className="flex overflow-hidden rounded border border-line-strong">
+          {([['all', tr.all] as const, ...TIERS.map((t) => [t.id, tr.tier(t)] as const)]).map(([id, name]) => (
             <button
               key={id}
               type="button"
@@ -166,14 +236,14 @@ export function CollectionTool() {
         </div>
         <label className="flex items-center gap-2 text-fog-dim">
           <input type="checkbox" checked={hideDone} onChange={(e) => setHideDone(e.target.checked)} className="size-4 accent-[var(--lamp)]" />
-          完成したセットを隠す
+          {tr.hideDone}
         </label>
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="品の名前（日本語・英語）"
-          aria-label="品の名前で探す"
+          placeholder={tr.searchPh}
+          aria-label={tr.searchLabel}
           className="h-9 min-w-0 flex-1 rounded border border-line-strong bg-night-soft px-2 text-fog sm:max-w-64"
         />
       </section>
@@ -186,37 +256,45 @@ export function CollectionTool() {
           <section key={t.id} aria-labelledby={`tier-${t.id}`}>
             <div className="mb-3 flex flex-wrap items-baseline gap-x-3 border-b border-line pb-2">
               <h2 id={`tier-${t.id}`} className="text-lg font-bold text-fog">
-                {t.name}のセット
+                {tr.tierSets(t)}
               </h2>
-              <span className="text-xs text-fog-mute">{t.en}</span>
+              {!en && <span className="text-xs text-fog-mute">{t.en}</span>}
               <span className="font-mono text-xs text-fog-dim tabular-nums">
-                {loaded ? doneInTier : '–'} / {inTier.length} 完成
+                {tr.tierDone(loaded ? String(doneInTier) : '–', inTier.length)}
               </span>
-              <span className="ml-auto text-xs text-fog-dim">
-                報酬 {t.crate}（{money(t.price)}）{t.unlock ? `・${t.unlock}` : ''}
-              </span>
+              <span className="ml-auto text-xs text-fog-dim">{tr.tierReward(t, money(t.price))}</span>
             </div>
             <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {visible
                 .filter((s) => s.tier === t.id)
                 .map((s) => (
-                  <SetCard key={s.id} set={s} progress={p} loaded={loaded} setCount={setCount} bump={bump} highlight={matches} />
+                  <SetCard
+                    key={s.id}
+                    set={s}
+                    progress={p}
+                    loaded={loaded}
+                    setCount={setCount}
+                    bump={bump}
+                    highlight={matches}
+                    tr={tr}
+                    en={en}
+                  />
                 ))}
             </ul>
           </section>
         );
       })}
-      {visible.length === 0 && <p className="text-fog-mute">条件に合うセットがありません。</p>}
+      {visible.length === 0 && <p className="text-fog-mute">{tr.noMatch}</p>}
 
       <div className="flex justify-end">
         <button
           type="button"
           onClick={() => {
-            if (window.confirm('チェックをすべて消します。元に戻せません。よろしいですか？')) reset();
+            if (window.confirm(tr.resetConfirm)) reset();
           }}
           className="rounded border border-line-strong px-3 py-1.5 text-xs text-fog-dim hover:border-lamp hover:text-fog"
         >
-          チェックをすべて消す
+          {tr.reset}
         </button>
       </div>
     </div>
@@ -230,6 +308,8 @@ function SetCard({
   setCount,
   bump,
   highlight,
+  tr,
+  en,
 }: {
   set: CollectionSet;
   progress: Progress;
@@ -237,6 +317,8 @@ function SetCard({
   setCount: (key: string, n: number) => void;
   bump: (key: string, delta: number, max: number) => void;
   highlight: (itemId: string) => boolean;
+  tr: Tr;
+  en: boolean;
 }) {
   const t = findTier(s.tier);
   const done = loaded && isDone(p, s);
@@ -249,10 +331,10 @@ function SetCard({
     >
       <div className="flex items-baseline justify-between gap-2 px-3 pt-2.5 pb-2">
         <h3 className="font-bold text-fog">
-          {t.name} {s.no}
+          {tr.tier(t)} {s.no}
         </h3>
         <span className={`font-mono text-xs tabular-nums ${done ? 'text-lamp' : 'text-fog-dim'}`}>
-          {done ? '完成' : `${loaded ? got : '–'} / ${s.needs.length}`}
+          {done ? tr.setDone : `${loaded ? got : '–'} / ${s.needs.length}`}
         </span>
       </div>
 
@@ -268,7 +350,7 @@ function SetCard({
               <button
                 type="button"
                 aria-pressed={full}
-                aria-label={`${item.ja}（${item.en}）${many ? ` ${h}/${n.count}` : ''}`}
+                aria-label={`${en ? item.en : `${item.ja}（${item.en}）`}${many ? ` ${h}/${n.count}` : ''}`}
                 onClick={() => setCount(key, full ? 0 : n.count)}
                 data-rarity={item.rarity}
                 className={`loot-mat relative flex h-16 items-center justify-center rounded border-2 ${
@@ -291,13 +373,13 @@ function SetCard({
                   </span>
                 )}
               </button>
-              <span className="mt-1 text-[11px] leading-tight text-fog [overflow-wrap:anywhere]">{item.ja}</span>
-              <span className="text-[10px] leading-tight text-fog-mute [overflow-wrap:anywhere]">{item.en}</span>
+              <span className="mt-1 text-[11px] leading-tight text-fog [overflow-wrap:anywhere]">{en ? item.en : item.ja}</span>
+              {!en && <span className="text-[10px] leading-tight text-fog-mute [overflow-wrap:anywhere]">{item.en}</span>}
               {many && (
                 <span className="mt-1 flex items-center gap-1">
                   <button
                     type="button"
-                    aria-label={`${item.ja}を1つ減らす`}
+                    aria-label={tr.less(en ? item.en : item.ja)}
                     onClick={() => bump(key, -1, n.count)}
                     className="flex size-6 items-center justify-center rounded border border-line-strong text-fog-dim hover:border-lamp"
                   >
@@ -305,7 +387,7 @@ function SetCard({
                   </button>
                   <button
                     type="button"
-                    aria-label={`${item.ja}を1つ増やす`}
+                    aria-label={tr.more(en ? item.en : item.ja)}
                     onClick={() => bump(key, 1, n.count)}
                     className="flex size-6 items-center justify-center rounded border border-line-strong text-fog-dim hover:border-lamp"
                   >
@@ -319,10 +401,10 @@ function SetCard({
       </ul>
 
       <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-2 border-t border-line-soft px-3 py-2 text-xs">
-        <span className="text-fog-dim">{t.crate}</span>
+        <span className="text-fog-dim">{tr.crate(t)}</span>
         <span className="font-mono text-fog tabular-nums">{money(t.price)}</span>
       </p>
-      <p className="px-3 pb-2 text-[10px] text-fog-mute">{s.verified ? `ゲーム内で確認 ${s.verified.checkedAt}` : 'コミュニティ情報・未確認'}</p>
+      <p className="px-3 pb-2 text-[10px] text-fog-mute">{s.verified ? tr.verified(s.verified.checkedAt) : tr.unverified}</p>
     </li>
   );
 }

@@ -3,7 +3,10 @@
 import Link from 'next/link';
 import { markDrops } from '@/components/rob-run/PlayersChart';
 import { formatCount, formatJst, type Sample, smoothPath } from '@/lib/rob-run/players';
+import { localePath } from '@/lib/i18n';
+import { formatLocal, formatLocalTime } from '@/lib/rob-run/local-time';
 import { usePlayers } from '@/lib/rob-run/use-players';
+import { useLang } from '@/lib/use-lang';
 
 /**
  * ホームの「いまの同時接続」（2026-12-09 ユーザーの要望）。詳しいグラフは /rob-run/tools/players。
@@ -18,6 +21,8 @@ const H = 48;
 
 export function PlayersNow({ variant = 'box' }: { variant?: 'box' | 'band' }) {
   const state = usePlayers(1);
+  const lang = useLang();
+  const en = lang === 'en';
   const data = state.status === 'ok' ? state.data : undefined;
   const samples = data?.samples ?? [];
   const latest = samples[samples.length - 1];
@@ -33,38 +38,46 @@ export function PlayersNow({ variant = 'box' }: { variant?: 'box' | 'band' }) {
     return (
       <section aria-labelledby="players-now">
         <h2 id="players-now" className="text-xs font-bold tracking-wide text-lamp">
-          いまの同時接続（Steam 全体）
+          {en ? 'Players right now (all of Steam)' : 'いまの同時接続（Steam 全体）'}
         </h2>
-        {state.status === 'error' && <p className="mt-3 text-sm text-fog-mute">いまは読み込めません。</p>}
-        {state.status === 'loading' && <p className="mt-3 text-sm text-fog-mute">読み込み中</p>}
-        {state.status === 'ok' && !latest && <p className="mt-3 text-sm text-fog-mute">記録はまだありません。</p>}
+        {state.status === 'error' && (
+          <p className="mt-3 text-sm text-fog-mute">{en ? "Couldn't load the numbers right now." : 'いまは読み込めません。'}</p>
+        )}
+        {state.status === 'loading' && <p className="mt-3 text-sm text-fog-mute">{en ? 'Loading' : '読み込み中'}</p>}
+        {state.status === 'ok' && !latest && (
+          <p className="mt-3 text-sm text-fog-mute">{en ? 'Nothing logged yet.' : '記録はまだありません。'}</p>
+        )}
         {latest && (
           <>
             <p className="mt-3 flex flex-wrap items-baseline gap-x-3">
               <span className="font-cond text-[2.6rem] leading-none font-semibold text-fog tabular-nums">
-                {formatCount(latest[1])}
+                {en ? latest[1].toLocaleString('en-US') : formatCount(latest[1])}
               </span>
-              <span className="text-sm text-fog-dim">人</span>
+              <span className="text-sm text-fog-dim">{en ? 'players' : '人'}</span>
               {diff !== undefined && (
                 <span className="text-xs text-fog-dim tabular-nums">
-                  24時間前より {diff > 0 ? '+' : diff < 0 ? '−' : '±'}
-                  {Math.abs(diff)}%
+                  {en ? '' : '24時間前より '}
+                  {diff > 0 ? '+' : diff < 0 ? '−' : '±'}
+                  {Math.abs(diff)}%{en ? ' vs. 24h ago' : ''}
                 </span>
               )}
             </p>
             {live && (
               <p className="mt-1.5 text-xs font-bold text-rarity-exotic">
-                {formatJst(live.drop.from, false)} から急に減っています
+                {en
+                  ? `Dropping sharply since ${formatLocalTime(live.drop.from * 1000)}`
+                  : `${formatJst(live.drop.from, false)} から急に減っています`}
               </p>
             )}
+            {en && <p className="sr-only">Logged {formatLocal(latest[0] * 1000)}</p>}
             <Spark samples={samples} drops={marked.map((m) => [m.drop.from, m.drop.to] as [number, number])} />
           </>
         )}
         <Link
-          href="/rob-run/tools/players"
+          href={localePath(lang, '/rob-run/tools/players')}
           className="mt-2 inline-block text-xs text-fog-dim underline underline-offset-2 hover:text-lamp"
         >
-          推移のグラフを見る
+          {en ? 'See the history' : '推移のグラフを見る'}
         </Link>
       </section>
     );

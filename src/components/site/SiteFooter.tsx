@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { AMAZON_DISCLOSURE, hasAmazonTag } from '@/lib/affiliate';
+import type { Lang } from '@/lib/i18n';
 import { SITE } from '@/lib/site';
-import { Logo } from './Logo';
+import { Logo, LogoEn } from './Logo';
 
 /**
  * フッター（2026-12-03・R1）。
@@ -29,7 +30,8 @@ const LEGACY_LINKS = [
   { href: '/methodology', label: '算出方法' },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ lang = 'ja' }: { lang?: Lang }) {
+  if (lang === 'en') return <SiteFooterEn />;
   return (
     <footer className="mt-16 border-t border-line bg-night-deep text-xs text-fog-dim">
       <div className="mx-auto max-w-[1240px] px-5 py-8">
@@ -69,6 +71,49 @@ export function SiteFooter() {
         </div>
 
         <p className="mt-6">© {SITE.name}</p>
+      </div>
+    </footer>
+  );
+}
+
+/**
+ * 英語版のフッター（2026-12-11）。非公式であることを必ず出す（ルール7）。
+ * プライバシーポリシーと利用規約は日本語のページしか無いので、そう添えてリンクする。旧 PC・fps のページへの入口は置かない
+ */
+const SITE_LINKS_EN = [
+  { href: '/en/about', label: 'About this site', note: '' },
+  { href: '/privacy', label: 'Privacy policy', note: ' (Japanese)' },
+  { href: '/terms', label: 'Terms of use', note: ' (Japanese)' },
+  { href: '/contact', label: 'Contact', note: ' (Japanese)' },
+];
+
+function SiteFooterEn() {
+  return (
+    <footer className="mt-16 border-t border-line bg-night-deep text-xs text-fog-dim">
+      <div className="mx-auto max-w-[1240px] px-5 py-8">
+        <p className="mb-3 text-fog">
+          <LogoEn className="h-5" />
+          <span className="sr-only">{SITE.nameEn}</span>
+        </p>
+        <p className="mb-5 max-w-[70ch] leading-relaxed">
+          An unofficial ROB RUN fan site, not affiliated with or endorsed by Kefir. ROB RUN and all in-game names and
+          icons belong to their respective owners. The site started in Japanese; this English version is kept alongside it.
+        </p>
+        <nav aria-label="Site information" className="flex flex-wrap gap-x-5 gap-y-2">
+          {SITE_LINKS_EN.map((l) =>
+            l.note ? (
+              <a key={l.href} href={l.href} hrefLang="ja" className="hover:text-fog">
+                {l.label}
+                <span className="text-fog-mute">{l.note}</span>
+              </a>
+            ) : (
+              <Link key={l.href} href={l.href} className="hover:text-fog">
+                {l.label}
+              </Link>
+            ),
+          )}
+        </nav>
+        <p className="mt-6">© {SITE.nameEn}</p>
       </div>
     </footer>
   );

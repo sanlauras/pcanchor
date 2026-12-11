@@ -1,4 +1,6 @@
-import type { Metadata, Viewport } from 'next';
+/*
+ * サイトの書体（2026-12-11 に日本語版の layout から移した。英語版の layout も同じものを使う）。
+ */
 import {
   BIZ_UDPGothic,
   Dela_Gothic_One,
@@ -6,12 +8,6 @@ import {
   IBM_Plex_Mono,
   IBM_Plex_Sans_Condensed,
 } from 'next/font/google';
-import { Analytics } from '@/components/Analytics';
-import { GrowDock } from '@/components/rob-run/GrowDock';
-import { SiteFooter } from '@/components/site/SiteFooter';
-import { SiteHeader, StatusStrip } from '@/components/site/SiteHeader';
-import { OPERATOR, SITE } from '@/lib/site';
-import './globals.css';
 
 // 日本語本文は端末のシステムフォントを使う（日本語ウェブフォントは重いため）。
 // 数値と欧文の見出しはプロトタイプと同じ IBM Plex。
@@ -79,7 +75,7 @@ const headline = Dela_Gothic_One({
   preload: false,
 });
 
-const fontVars = [
+export const fontVars = [
   plexMono.variable,
   plexCond.variable,
   jpHeading.variable,
@@ -87,87 +83,3 @@ const fontVars = [
   headline.variable,
 ].join(' ');
 
-/** ブラウザのアドレスバーなどの色。地の色（--night）に合わせる */
-export const viewport: Viewport = {
-  themeColor: '#151311',
-  colorScheme: 'dark',
-};
-
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE.url),
-  title: {
-    default: `${SITE.name}｜ROB RUN の攻略とツール（非公式）`,
-    template: `%s｜${SITE.name}`,
-  },
-  description: SITE.description,
-  openGraph: {
-    type: 'website',
-    locale: 'ja_JP',
-    siteName: SITE.name,
-    title: `${SITE.name}｜ROB RUN の攻略とツール（非公式）`,
-    description: SITE.description,
-  },
-  twitter: {
-    card: 'summary_large_image',
-  },
-  // Google Search Console の所有権確認。全ページの head に入る。
-  // Cloudflare Pages は .html 拡張子を自動で落とすため、
-  // ファイル方式ではなくメタタグ方式を使っている。
-  verification: {
-    google: 'N05x0Q_9dPRmn4rp6M4lhw9EX6ykCmzRdXGfgWgmbxs',
-  },
-};
-
-export default function RootLayout({ children }: LayoutProps<'/'>) {
-  // 構造化データ。実在する情報だけを書く（存在しない情報は載せない）
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE.url}/#website`,
-        url: SITE.url,
-        name: SITE.name,
-        description: SITE.description,
-        inLanguage: 'ja',
-      },
-      {
-        '@type': 'Organization',
-        '@id': `${SITE.url}/#organization`,
-        name: SITE.name,
-        alternateName: SITE.nameEn,
-        url: SITE.url,
-        // 正方形の PNG（Google の要件。SVG は不可）。scripts/make-logo.mjs で icon.svg から作る
-        logo: `${SITE.url}/logo.png`,
-        founder: { '@id': `${SITE.url}/about#operator` },
-      },
-      {
-        // 運営者。/about に表示している紹介と同じ内容だけを書く
-        '@type': 'Person',
-        '@id': `${SITE.url}/about#operator`,
-        name: OPERATOR.name,
-        url: `${SITE.url}/about`,
-      },
-    ],
-  };
-
-  return (
-    <html lang="ja" className={`${fontVars} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
-        <Analytics />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-
-        <SiteHeader />
-        <StatusStrip />
-
-        <div className="flex-1">{children}</div>
-
-        <SiteFooter />
-        <GrowDock />
-      </body>
-    </html>
-  );
-}

@@ -69,11 +69,80 @@ export const DISTRICTS: District[] = [
 
 export type KeyKind = 'safe' | 'room' | 'keycard' | 'idcard';
 
-export const KEY_KINDS: { id: KeyKind; ja: string; what: string }[] = [
-  { id: 'room', ja: '部屋の鍵', what: '鍵のかかった扉を開ける（Room Key）' },
-  { id: 'keycard', ja: 'カードキー・IDカード', what: '大きな建物の奥の扉を開ける（Keycard / ID Card）' },
-  { id: 'safe', ja: '金庫の鍵', what: '小さな金庫を1つ開ける。ドリルは要らない（Safe Key）' },
+export const KEY_KINDS: { id: KeyKind; ja: string; what: string; en: string; whatEn: string }[] = [
+  { id: 'room', ja: '部屋の鍵', what: '鍵のかかった扉を開ける（Room Key）', en: 'Room Keys', whatEn: 'Open a locked door' },
+  {
+    id: 'keycard',
+    ja: 'カードキー・IDカード',
+    what: '大きな建物の奥の扉を開ける（Keycard / ID Card）',
+    en: 'Keycards and ID Cards',
+    whatEn: 'Open the back rooms of the big buildings',
+  },
+  {
+    id: 'safe',
+    ja: '金庫の鍵',
+    what: '小さな金庫を1つ開ける。ドリルは要らない（Safe Key）',
+    en: 'Safe Keys',
+    whatEn: 'Open one small safe, no drill needed',
+  },
 ];
+
+/** 英語版（2026-12-11）: 鍵で開ける物（RobKey.opens の日本語）の英語。このサイトで書いたもの */
+export const OPENS_EN: Record<string, string> = {
+  鍵のかかった部屋: 'locked room',
+  'VIP ルーム': 'VIP room',
+  左の隠し部屋: 'left hidden room',
+  右の隠し部屋: 'right hidden room',
+  地下の大麻部屋: 'basement weed room',
+  隠し倉庫: 'hidden storeroom',
+  証拠品室: 'evidence room',
+  金庫室: 'vault room',
+  武器庫: 'armory',
+  金塊の部屋: 'gold vault',
+  小さな金庫: 'small safe',
+};
+
+/** 英語版（2026-12-11）: 鍵の先の補足（RobKey.drillNote）の英語。鍵の id ごと。このサイトで書いたもの */
+export const DRILL_NOTE_EN: Record<string, string> = {
+  'room-key-vip-strip-club': 'Two large safes inside the VIP room.',
+  'room-key-left-room-gas-station-downtown': 'One large safe in the room.',
+  'room-key-right-room-gas-station-downtown': 'Two large safes in the room.',
+  'room-key-weed-room':
+    'Two large safes in the basement weed room (I checked this in-game on Dec 8, 2026). It looks like a gold key with a leaf on it.',
+  'keycard-grand-hotel':
+    "Reports of what's in the storeroom mention no safes, so the hotel's two safes are probably outside it.",
+  'keycard-police': 'Three safes inside the evidence room.',
+  'keycard-gallery':
+    "The vault room holds statues and money bags. The gallery's two safes are said to be elsewhere in the building.",
+  'id-card-police': 'Weapon racks inside, no safes.',
+  'id-card-bank': "Gold bars inside. The bank's three safes are in the vault in front of it, whose door takes a Drill.",
+};
+
+/** 英語版（2026-12-11）: 建物の補足（Building.note）の英語。建物の id ごと。このサイトで書いたもの */
+export const BUILDING_NOTE_EN: Record<string, string> = {
+  'grand-hotel':
+    'The Keycard gets you into a hidden storeroom. Stealing the Buletti on display needs a Jammer, and it alerts the whole city.',
+  'jewelry-west': 'No keys and no safes, just display cases and shelves.',
+  'strip-club': 'Two large safes inside the VIP room.',
+  'electronics-dt': 'No keys and no safes.',
+  'gas-station':
+    'Two hidden rooms, left and right. The left one (purple key) has one large safe, the right one (gold key) has two (I checked this in-game on Dec 7, 2026).',
+  'jewelry-east': 'No keys and no safes, just display cases and shelves.',
+  bank: 'The vault door takes a Drill (barter only). Each bank safe inside takes one Mini Drill and 120 seconds. The gold vault needs an ID Card.',
+  'weed-house':
+    'The basement weed room opens with the gold Room Key and has two large safes inside (I checked this in-game on Dec 8, 2026).',
+  'luxury-cottage': 'No keys and no safes.',
+  gallery: 'The Keycard opens the vault room. The BIG EGG #53 case takes a Glass Cutter, which is a separate job.',
+  police:
+    'Three safes inside the Keycard evidence room. The armory needs an ID Card (traded for 20 pieces of evidence).',
+};
+
+/** 英語版で、鍵で開ける物・補足を出す */
+export const opensText = (k: RobKey, lang: 'ja' | 'en') => (lang === 'en' ? (OPENS_EN[k.opens] ?? k.opens) : k.opens);
+export const drillNoteText = (k: RobKey, lang: 'ja' | 'en') =>
+  lang === 'en' ? DRILL_NOTE_EN[k.id] : k.drillNote;
+export const buildingNoteText = (b: Building, lang: 'ja' | 'en') =>
+  lang === 'en' ? BUILDING_NOTE_EN[b.id] : b.note;
 
 export type RobKey = {
   id: string;
@@ -569,15 +638,33 @@ export const KEYS_SOURCE = {
   status: 'コミュニティ情報・未確認' as const,
   checkedAt: '2026-12-07',
   sources: [
-    { title: 'robrun-wiki.com「Rob Run heist locations」（建物ごとの鍵と金庫）', url: 'https://robrun-wiki.com/en/wiki/places/' },
+    {
+      title: 'robrun-wiki.com「Rob Run heist locations」（建物ごとの鍵と金庫）',
+      titleEn: 'robrun-wiki.com "Rob Run heist locations" (keys and vaults per building)',
+      url: 'https://robrun-wiki.com/en/wiki/places/',
+    },
     {
       title: 'robrun-wiki.com「Rob Run keys: where to find them」（鍵の一覧）',
+      titleEn: 'robrun-wiki.com "Rob Run keys: where to find them" (key list)',
       url: 'https://robrun-wiki.com/en/guides/keys-locations/',
     },
-    { title: 'robrun-wiki.com「Heist targets」（鍵部屋の中の金庫）', url: 'https://robrun-wiki.com/en/guides/heist-targets/' },
-    { title: 'robrun.info「Keycard」（vip_key_3。北東の家の鍵の名前と値段）', url: 'https://robrun.info/en/items/vip_key_3/' },
-    { title: 'robrunstatus.com「ROB RUN Keys Guide」（北東の家の地下の部屋）', url: 'https://robrunstatus.com/guides/keys' },
+    {
+      title: 'robrun-wiki.com「Heist targets」（鍵部屋の中の金庫）',
+      titleEn: 'robrun-wiki.com "Heist targets" (vaults inside key rooms)',
+      url: 'https://robrun-wiki.com/en/guides/heist-targets/',
+    },
+    {
+      title: 'robrun.info「Keycard」（vip_key_3。北東の家の鍵の名前と値段）',
+      titleEn: 'robrun.info "Keycard" (vip_key_3: name and price of the northeast house key)',
+      url: 'https://robrun.info/en/items/vip_key_3/',
+    },
+    {
+      title: 'robrunstatus.com「ROB RUN Keys Guide」（北東の家の地下の部屋）',
+      titleEn: 'robrunstatus.com "ROB RUN Keys Guide" (basement room of the northeast house)',
+      url: 'https://robrunstatus.com/guides/keys',
+    },
   ],
   /** 上の wiki が手がかりにしている元のデータ */
   origin: 'robrun.info（ゲームのデータを読んだ非公式サイト）',
+  originEn: 'robrun.info (an unofficial site that reads the game data)',
 };

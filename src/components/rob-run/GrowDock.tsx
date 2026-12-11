@@ -3,8 +3,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { doneAt, formatDuration, type GrowTable, leftMs, useGrowTables } from '@/lib/rob-run/grow';
+import { doneAt, formatDuration, type GrowTable, leftMs, tableName, useGrowTables } from '@/lib/rob-run/grow';
+import { basePath, localePath, type Lang } from '@/lib/i18n';
 import { useNow } from '@/lib/rob-run/my-server';
+import { useLang } from '@/lib/use-lang';
 
 /**
  * 栽培タイマーの札（2026-12-10・ユーザー「ほかのページを見ていても、常にどこかにタイマーが出ていると便利」）。
@@ -16,7 +18,18 @@ export const GROW_PATH = '/rob-run/tools/grow';
 const FOLD_KEY = 'gameanchor:robrun:grow-dock-folded';
 
 /** 札の中身。タイマーのページの案内でも見本として使う */
-export function DockFace({ next, count, ready }: { next: number; count: number; ready: number }) {
+export function DockFace({ next, count, ready, lang = 'ja' }: { next: number; count: number; ready: number; lang?: Lang }) {
+  if (lang === 'en') {
+    return ready ? (
+      <span className="font-bold text-lamp">Ready to harvest ({ready})</span>
+    ) : (
+      <>
+        <span className="text-xs text-fog-dim">Weed</span>
+        <span className="font-mono text-lg leading-none font-bold text-lamp tabular-nums">{formatDuration(next / 1000)} left</span>
+        {count > 1 && <span className="text-xs text-fog-dim">{count} tables</span>}
+      </>
+    );
+  }
   return ready ? (
     <span className="font-bold text-lamp">収穫できます（{ready}台）</span>
   ) : (
@@ -39,8 +52,10 @@ export function GrowDock() {
   const tables = useGrowTables();
   const now = useNow();
   const path = usePathname();
+  const lang = useLang();
+  const en = lang === 'en';
   const [folded, setFolded] = useState(false);
-  useHarvestNotice(tables, now);
+  useHarvestNotice(tables, now, lang);
 
   useEffect(() => {
     // たたんだかどうかはブラウザにしか無いので、開いた後に読む
@@ -61,11 +76,15 @@ export function GrowDock() {
     }
   };
 
-  if (!tables || now === undefined || path.replace(/\/$/, '') === GROW_PATH) return null;
+  if (!tables || now === undefined || basePath(path.replace(/\/$/, '')) === GROW_PATH) return null;
   const s = summarize(tables, now);
   if (!s.count) return null;
 
-  const label = s.ready
+  const label = en
+    ? s.ready
+      ? `Weed grow timer: ready to harvest (${s.ready})`
+      : `Weed grow timer: ${formatDuration(s.next / 1000)} left${s.count > 1 ? `, ${s.count} tables` : ''}`
+    : s.ready
     ? `大麻の栽培タイマー: 収穫できます（${s.ready}台）`
     : `大麻の栽培タイマー: あと ${formatDuration(s.next / 1000)}${s.count > 1 ? `、${s.count}台` : ''}`;
   const pos = 'fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 motion-safe:animate-[dock-in_.3s_ease-out]';
@@ -77,33 +96,33 @@ export function GrowDock() {
       <div aria-hidden className="h-20" />
       {/* 収穫できた時だけ短く読み上げる（秒ごとには読まない） */}
       <span className="sr-only" aria-live="polite">
-        {s.ready ? '大麻が収穫できます' : ''}
+        {s.ready ? (en ? 'Your weed is ready to harvest' : '大麻が収穫できます') : ''}
       </span>
       {folded ? (
         <button
           type="button"
           onClick={() => fold(false)}
-          aria-label={`${label}（押すと広げる）`}
+          aria-label={en ? `${label} (tap to expand)` : `${label}（押すと広げる）`}
           className={`${pos} ${frame} flex size-14 items-center justify-center rounded-full font-mono text-sm font-bold text-lamp tabular-nums`}
         >
-          {s.ready ? '収穫' : `${Math.ceil(s.next / 60000)}分`}
+          {en ? (s.ready ? 'Ready' : `${Math.ceil(s.next / 60000)}m`) : s.ready ? '収穫' : `${Math.ceil(s.next / 60000)}分`}
         </button>
       ) : (
         <div className={`${pos} ${frame} flex items-stretch rounded-md text-fog`}>
           <button
             type="button"
             onClick={() => fold(true)}
-            aria-label="栽培タイマーの札を小さくする"
+            aria-label={en ? 'Minimize the grow timer' : '栽培タイマーの札を小さくする'}
             className="border-r border-line px-2.5 text-fog-mute hover:text-fog"
           >
             ×
           </button>
           <Link
-            href={GROW_PATH}
-            aria-label={`${label}。栽培タイマーを開く`}
+            href={localePath(lang, GROW_PATH)}
+            aria-label={en ? `${label}. Open the grow timer` : `${label}。栽培タイマーを開く`}
             className="flex items-baseline gap-2.5 py-2.5 pr-3 pl-3 hover:bg-night"
           >
-            <DockFace {...s} />
+            <DockFace {...s} lang={lang} />
             <span aria-hidden className="text-fog-mute">
               ›
             </span>
@@ -115,7 +134,7 @@ export function GrowDock() {
 }
 
 /** 通知を許可した人にだけ、収穫できた瞬間に1回知らせる（このサイトのどこかを開いている間） */
-function useHarvestNotice(tables: GrowTable[] | undefined, now: number | undefined) {
+function useHarvestNotice(tables: GrowTable[] | undefined, now: number | undefined, lang: Lang) {
   const notified = useRef(new Set<string>());
   useEffect(() => {
     if (!tables || now === undefined) return;
@@ -127,8 +146,10 @@ function useHarvestNotice(tables: GrowTable[] | undefined, now: number | undefin
       // 開いた時点で既に終わっていた台は知らせない（今まさに終わったものだけ）
       if (now - end > 5000) continue;
       if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-        new Notification('収穫できます', { body: `${t.name} の大麻が育ちました（ゲームアンカー）` });
+        const name = tableName(t.name, lang);
+        if (lang === 'en') new Notification('Ready to harvest', { body: `${name}: your weed is fully grown (Game Anchor)` });
+        else new Notification('収穫できます', { body: `${name} の大麻が育ちました（ゲームアンカー）` });
       }
     }
-  }, [tables, now]);
+  }, [tables, now, lang]);
 }

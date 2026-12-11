@@ -27,9 +27,13 @@ export function installSeconds(count: number): number {
 }
 
 /** 12秒 × 個数 を「1分12秒」の形に */
-export function formatDuration(sec: number): string {
+export function formatDuration(sec: number, lang: 'ja' | 'en' = 'ja'): string {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
+  if (lang === 'en') {
+    if (m === 0) return `${s}s`;
+    return s === 0 ? `${m}m` : `${m}m ${String(s).padStart(2, '0')}s`;
+  }
   if (m === 0) return `${s}秒`;
   return s === 0 ? `${m}分` : `${m}分${String(s).padStart(2, '0')}秒`;
 }

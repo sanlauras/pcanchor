@@ -14,6 +14,8 @@ export type PlayerEvent = {
   from: string;
   to?: string;
   reason: string;
+  /** 英語版に出す理由（2026-12-11）。無ければ英語版は「Cause logged in Japanese」と出す */
+  reasonEn?: string;
   status: '確認済み' | '公式';
   source?: { title: string; url: string };
   checkedAt: string;

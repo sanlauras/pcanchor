@@ -20,10 +20,94 @@ import {
   type Sample,
   segments,
   shortCount,
+  shortCountEn,
   smoothPath,
   xTicks,
   yTicks,
 } from '@/lib/rob-run/players';
+import { formatLocal, formatLocalDay, formatLocalTime, localMidnight } from '@/lib/rob-run/local-time';
+import { useLang } from '@/lib/use-lang';
+import type { Lang } from '@/lib/i18n';
+
+/**
+ * 画面の文言と時刻の出し方（2026-12-11 英語版）。英語版は見る人の時間帯で日を区切り、夜の網かけもその 0〜6時。
+ * 記録の時刻は UNIX 秒
+ */
+const T = {
+  ja: {
+    count: formatCount,
+    short: shortCount,
+    time: (ts: number) => formatJst(ts, false),
+    dateTime: (ts: number) => formatJst(ts),
+    day: (ts: number, short = false) => formatDay(ts, short),
+    midnight: undefined as ((ts: number) => number) | undefined,
+    people: '人',
+    nowLabel: 'いまの同時接続（Steam 全体）',
+    fetched: (ts: number) => `${formatJst(ts)} に取得（日本時間）`,
+    loading: '読み込み中',
+    none: '記録なし',
+    peak: 'この期間の最大',
+    range: '期間',
+    rangeLabel: (days: number) => ({ 1: '24時間', 7: '7日', 30: '30日' })[days] ?? `${days}日`,
+    loadingChart: '記録を読み込んでいます',
+    error: 'いまは記録を読み込めません。少し待ってから開き直してください。',
+    empty: 'この期間の記録はまだありません。',
+    legend:
+      '網かけは日本時間の 0〜6時。赤い帯と番号は、人数が急に減った所（下の一覧に理由）。斜線は、Steam から人数を取れなかった時間です。',
+    chartLabel: '同時接続数の推移のグラフ',
+    mark: (n: number, pct: number) => `印${n}: 急な減り −${pct}%`,
+    dropsTitle: 'グラフの印（人数が急に減った所）',
+    noDrops: 'この期間に急な減りはありません。',
+    markSr: (n: number) => `印${n}: `,
+    span: (from: number, to: number, ongoing: boolean) =>
+      `${formatJst(from)}〜${ongoing ? 'いまも続いています' : formatJst(to, false)}`,
+    openNews: 'お知らせを開く',
+    source: '出典',
+    dropsNote:
+      '直前1時間の最大から3割以上減った所を、記録から自動で見つけています。理由は人数からは分からないので、運営者が確かめたもの、同じ時間帯に出た公式のお知らせ、の順に添えます。どちらも無ければ「原因は未確認」です。',
+    tableCaption:
+      '日ごとの最大と最小（日本時間で区切る）。記録は1日144回（10分ごと）で、少ない日はその日の途中からか、取れなかった回がある日です。',
+    cols: ['日', '最大', '最小', '記録'],
+    times: (n: number) => `${n}回`,
+  },
+  en: {
+    count: (n: number) => n.toLocaleString('en-US'),
+    short: shortCountEn,
+    time: (ts: number) => formatLocalTime(ts * 1000, false),
+    dateTime: (ts: number) => formatLocal(ts * 1000),
+    day: (ts: number, short = false) => formatLocalDay(ts * 1000, !short),
+    midnight: localMidnight as ((ts: number) => number) | undefined,
+    people: 'players',
+    nowLabel: 'Players right now (all of Steam)',
+    fetched: (ts: number) => `Logged ${formatLocal(ts * 1000)}`,
+    loading: 'Loading',
+    none: 'No data',
+    peak: 'Peak in this range',
+    range: 'Range',
+    rangeLabel: (days: number) => ({ 1: '24h', 7: '7 days', 30: '30 days' })[days] ?? `${days} days`,
+    loadingChart: 'Loading the log',
+    error: "Couldn't load the log right now. Try again in a bit.",
+    empty: 'Nothing logged for this range yet.',
+    legend:
+      'Shading is midnight to 6 AM in your time zone. Red bands with numbers mark sudden drops (causes listed below). Hatching means Steam returned no count.',
+    chartLabel: 'Chart of concurrent players over time',
+    mark: (n: number, pct: number) => `#${n}: sudden drop −${pct}%`,
+    dropsTitle: 'Marked drops',
+    noDrops: 'No sudden drops in this range.',
+    markSr: (n: number) => `Drop ${n}: `,
+    span: (from: number, to: number, ongoing: boolean) =>
+      `${formatLocal(from * 1000)} – ${ongoing ? 'still going' : formatLocalTime(to * 1000)}`,
+    openNews: 'Open the post',
+    source: 'Source',
+    dropsNote:
+      "Drops are flagged automatically when the count falls more than 30% below the previous hour's peak. The numbers alone don't say why, so I add a cause I've confirmed if there is one, otherwise any official post from around the same time. With neither, it says cause unknown.",
+    tableCaption:
+      "Daily peak and low, split by days in your time zone. The log has 144 entries a day (every 10 minutes); fewer means logging started partway through that day or some checks failed.",
+    cols: ['Day', 'Peak', 'Low', 'Entries'],
+    times: (n: number) => `${n}`,
+  },
+};
+type Tr = (typeof T)['ja'];
 
 /**
  * Steam 全体の同時接続数の推移（2026-12-09・R4）。記録は workers/players の Worker から読む。
@@ -43,14 +127,20 @@ const ALERT = '#e0564e';
 export type Marked = { n: number; drop: Drop; reason: Reason };
 
 /** 期間の中の急な減りに番号と理由を付ける（ホームの箱でも使う） */
-export function markDrops(data: PlayersData): Marked[] {
-  return detectDrops(data.samples).map((drop, i) => ({ n: i + 1, drop, reason: reasonFor(drop, PLAYER_EVENTS, data.news) }));
+export function markDrops(data: PlayersData, lang: Lang = 'ja'): Marked[] {
+  return detectDrops(data.samples).map((drop, i) => ({
+    n: i + 1,
+    drop,
+    reason: reasonFor(drop, PLAYER_EVENTS, data.news, lang),
+  }));
 }
 
 export function PlayersChart() {
   const [days, setDays] = useState<number>(7);
   const state = usePlayers(days);
-  const marked = useMemo(() => (state.status === 'ok' ? markDrops(state.data) : []), [state]);
+  const lang = useLang();
+  const tr = T[lang];
+  const marked = useMemo(() => (state.status === 'ok' ? markDrops(state.data, lang) : []), [state, lang]);
 
   const samples = state.status === 'ok' ? state.data.samples : [];
   const latest = samples[samples.length - 1];
@@ -61,26 +151,26 @@ export function PlayersChart() {
       {/* いまの人数と、期間の中の最大 */}
       <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
         <div>
-          <div className="text-xs text-fog-mute">いまの同時接続（Steam 全体）</div>
+          <div className="text-xs text-fog-mute">{tr.nowLabel}</div>
           <div className="font-mono text-4xl leading-tight font-bold text-lamp tabular-nums">
-            {latest ? formatCount(latest[1]) : '—'}
-            {latest && <span className="ml-1 text-base text-fog-dim">人</span>}
+            {latest ? tr.count(latest[1]) : '—'}
+            {latest && <span className="ml-1 text-base text-fog-dim">{tr.people}</span>}
           </div>
           <div className="text-xs text-fog-mute">
-            {latest ? `${formatJst(latest[0])} に取得（日本時間）` : state.status === 'loading' ? '読み込み中' : '記録なし'}
+            {latest ? tr.fetched(latest[0]) : state.status === 'loading' ? tr.loading : tr.none}
           </div>
         </div>
         {peak && (
           <div>
-            <div className="text-xs text-fog-mute">この期間の最大</div>
+            <div className="text-xs text-fog-mute">{tr.peak}</div>
             <div className="font-mono text-xl font-bold text-fog tabular-nums">
-              {formatCount(peak[1])}
-              <span className="ml-1 text-sm text-fog-dim">人</span>
+              {tr.count(peak[1])}
+              <span className="ml-1 text-sm text-fog-dim">{tr.people}</span>
             </div>
-            <div className="text-xs text-fog-mute">{formatJst(peak[0])}</div>
+            <div className="text-xs text-fog-mute">{tr.dateTime(peak[0])}</div>
           </div>
         )}
-        <div role="group" aria-label="期間" className="ml-auto flex overflow-hidden rounded-md border border-line-strong text-xs">
+        <div role="group" aria-label={tr.range} className="ml-auto flex overflow-hidden rounded-md border border-line-strong text-xs">
           {RANGES.map((r) => (
             <button
               key={r.days}
@@ -89,26 +179,23 @@ export function PlayersChart() {
               onClick={() => setDays(r.days)}
               className={`px-3 py-1.5 ${days === r.days ? 'bg-lamp font-bold text-night-deep' : 'text-fog-dim hover:bg-night-soft hover:text-fog'}`}
             >
-              {r.label}
+              {tr.rangeLabel(r.days)}
             </button>
           ))}
         </div>
       </div>
 
       <div className="mt-4 rounded-md border border-line bg-night-deep p-2">
-        {state.status === 'loading' && <Placeholder text="記録を読み込んでいます" />}
-        {state.status === 'error' && <Placeholder text="いまは記録を読み込めません。少し待ってから開き直してください。" />}
-        {state.status === 'ok' && samples.length === 0 && <Placeholder text="この期間の記録はまだありません。" />}
-        {state.status === 'ok' && samples.length > 0 && <Chart data={state.data} days={days} marked={marked} />}
+        {state.status === 'loading' && <Placeholder text={tr.loadingChart} />}
+        {state.status === 'error' && <Placeholder text={tr.error} />}
+        {state.status === 'ok' && samples.length === 0 && <Placeholder text={tr.empty} />}
+        {state.status === 'ok' && samples.length > 0 && <Chart data={state.data} days={days} marked={marked} tr={tr} />}
       </div>
-      <p className="mt-2 text-[11px] leading-relaxed text-fog-mute">
-        網かけは日本時間の 0〜6時。赤い帯と番号は、人数が急に減った所（下の一覧に理由）。斜線は、Steam
-        から人数を取れなかった時間です。
-      </p>
+      <p className="mt-2 text-[11px] leading-relaxed text-fog-mute">{tr.legend}</p>
 
-      {state.status === 'ok' && samples.length > 0 && <DropList marked={marked} />}
+      {state.status === 'ok' && samples.length > 0 && <DropList marked={marked} tr={tr} />}
 
-      {state.status === 'ok' && samples.length > 0 && <DailyTable samples={samples} />}
+      {state.status === 'ok' && samples.length > 0 && <DailyTable samples={samples} tr={tr} />}
     </div>
   );
 }
@@ -119,7 +206,7 @@ function Placeholder({ text }: { text: string }) {
   );
 }
 
-function Chart({ data, days, marked }: { data: PlayersData; days: number; marked: Marked[] }) {
+function Chart({ data, days, marked, tr }: { data: PlayersData; days: number; marked: Marked[]; tr: Tr }) {
   const { samples, intervalSec } = data;
   const svgRef = useRef<SVGSVGElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -182,9 +269,9 @@ function Chart({ data, days, marked }: { data: PlayersData; days: number; marked
         viewBox={`0 0 ${W} ${H}`}
         className="block h-auto w-full"
         role="img"
-        aria-label="同時接続数の推移のグラフ"
+        aria-label={tr.chartLabel}
       >
-        {nightBands(g.from, g.to).map(([a, b]) => (
+        {nightBands(g.from, g.to, tr.midnight).map(([a, b]) => (
           <rect key={a} x={g.x(a)} y={PAD.t} width={g.x(b) - g.x(a)} height={H - PAD.t - PAD.b} fill="#1d1a17" />
         ))}
         <defs>
@@ -210,11 +297,11 @@ function Chart({ data, days, marked }: { data: PlayersData; days: number; marked
           <g key={v}>
             <line x1={PAD.l} x2={W - PAD.r} y1={g.y(v)} y2={g.y(v)} stroke={v === 0 ? '#3a4553' : '#222a34'} strokeWidth={1} />
             <text x={PAD.l - 8} y={g.y(v) + 4} textAnchor="end" fontSize={11} fill="#a09385">
-              {shortCount(v)}
+              {tr.short(v)}
             </text>
           </g>
         ))}
-        {xTicks(g.from, g.to, narrow).map((t) => (
+        {xTicks(g.from, g.to, narrow, tr.midnight).map((t) => (
           // 端の目盛りは、文字が枠からはみ出さないよう内側に寄せる
           <text
             key={t}
@@ -224,7 +311,7 @@ function Chart({ data, days, marked }: { data: PlayersData; days: number; marked
             fontSize={11}
             fill="#a09385"
           >
-            {days === 1 ? formatJst(t, false) : formatDay(t, narrow)}
+            {days === 1 ? tr.time(t) : tr.day(t, narrow)}
           </text>
         ))}
         {lines.map((d, i) => (
@@ -275,12 +362,14 @@ function Chart({ data, days, marked }: { data: PlayersData; days: number; marked
             transform: hx > W * 0.7 ? 'translateX(calc(-100% - 10px))' : 'translateX(10px)',
           }}
         >
-          <div className="text-fog-mute">{formatJst(hover[0])}</div>
-          <div className="font-mono font-bold text-fog tabular-nums">{formatCount(hover[1])} 人</div>
+          <div className="text-fog-mute">{tr.dateTime(hover[0])}</div>
+          <div className="font-mono font-bold text-fog tabular-nums">
+            {tr.count(hover[1])} {tr.people}
+          </div>
           {hoverDrop && (
             <div className="mt-1 max-w-[16rem] border-t border-line pt-1 whitespace-normal">
               <span className="font-bold text-rarity-exotic">
-                印{hoverDrop.n}: 急な減り −{dropPct(hoverDrop.drop)}%
+                {tr.mark(hoverDrop.n, dropPct(hoverDrop.drop))}
               </span>
               <span className="block text-fog-dim">{hoverDrop.reason.badge}</span>
             </div>
@@ -299,14 +388,14 @@ const BADGE: Record<Reason['kind'], string> = {
 };
 
 /** グラフの印の一覧。理由は札の文字で分ける（色だけに頼らない） */
-function DropList({ marked }: { marked: Marked[] }) {
+function DropList({ marked, tr }: { marked: Marked[]; tr: Tr }) {
   return (
     <section className="mt-6" aria-labelledby="drops-title">
       <h3 id="drops-title" className="text-sm font-bold text-fog">
-        グラフの印（人数が急に減った所）
+        {tr.dropsTitle}
       </h3>
       {marked.length === 0 ? (
-        <p className="mt-2 text-sm text-fog-mute">この期間に急な減りはありません。</p>
+        <p className="mt-2 text-sm text-fog-mute">{tr.noDrops}</p>
       ) : (
         <ol className="mt-2 divide-y divide-line-soft border-y border-line-soft">
           {marked.map(({ n, drop, reason }) => (
@@ -319,11 +408,11 @@ function DropList({ marked }: { marked: Marked[] }) {
               </span>
               <div className="min-w-0 text-sm">
                 <div className="text-fog">
-                  <span className="sr-only">印{n}: </span>
-                  {formatJst(drop.from)}〜{drop.ongoing ? 'いまも続いています' : formatJst(drop.to, false)}
+                  <span className="sr-only">{tr.markSr(n)}</span>
+                  {tr.span(drop.from, drop.to, drop.ongoing)}
                 </div>
                 <div className="font-mono text-fog-dim tabular-nums">
-                  {formatCount(drop.before)} 人 → {formatCount(drop.low[1])} 人
+                  {tr.count(drop.before)} {tr.people} → {tr.count(drop.low[1])} {tr.people}
                   <span className="ml-2 font-bold text-rarity-exotic">−{dropPct(drop)}%</span>
                 </div>
                 <p className="mt-1 leading-relaxed text-fog-dim">
@@ -333,7 +422,7 @@ function DropList({ marked }: { marked: Marked[] }) {
                   {reason.text}
                   {reason.source && (
                     <a href={reason.source.url} target="_blank" rel="noopener noreferrer" className="ml-1 text-lamp underline">
-                      {reason.kind === 'news' ? 'お知らせを開く' : '出典'}
+                      {reason.kind === 'news' ? tr.openNews : tr.source}
                     </a>
                   )}
                 </p>
@@ -342,42 +431,40 @@ function DropList({ marked }: { marked: Marked[] }) {
           ))}
         </ol>
       )}
-      <p className="mt-2 text-[11px] leading-relaxed text-fog-mute">
-        直前1時間の最大から3割以上減った所を、記録から自動で見つけています。理由は人数からは分からないので、運営者が確かめたもの、同じ時間帯に出た公式のお知らせ、の順に添えます。どちらも無ければ「原因は未確認」です。
-      </p>
+      <p className="mt-2 text-[11px] leading-relaxed text-fog-mute">{tr.dropsNote}</p>
     </section>
   );
 }
 
-function DailyTable({ samples }: { samples: Sample[] }) {
-  const rows = dailyStats(samples);
+function DailyTable({ samples, tr }: { samples: Sample[]; tr: Tr }) {
+  const rows = dailyStats(samples, tr.midnight);
   return (
     <div className="mt-6">
       <table className="w-full text-sm">
         <caption className="mb-2 text-left text-xs leading-relaxed text-fog-mute">
-          日ごとの最大と最小（日本時間で区切る）。記録は1日144回（10分ごと）で、少ない日はその日の途中からか、取れなかった回がある日です。
+          {tr.tableCaption}
         </caption>
         <thead>
           <tr className="border-b border-line text-left text-xs text-fog-mute">
-            <th className="py-1.5 pr-3 font-normal">日</th>
-            <th className="py-1.5 pr-3 text-right font-normal">最大</th>
-            <th className="py-1.5 pr-3 text-right font-normal">最小</th>
-            <th className="py-1.5 text-right font-normal">記録</th>
+            <th className="py-1.5 pr-3 font-normal">{tr.cols[0]}</th>
+            <th className="py-1.5 pr-3 text-right font-normal">{tr.cols[1]}</th>
+            <th className="py-1.5 pr-3 text-right font-normal">{tr.cols[2]}</th>
+            <th className="py-1.5 text-right font-normal">{tr.cols[3]}</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.day} className="border-b border-line-soft">
-              <td className="py-1.5 pr-3 align-top text-fog-dim">{formatDay(r.day)}</td>
+              <td className="py-1.5 pr-3 align-top text-fog-dim">{tr.day(r.day)}</td>
               <td className="py-1.5 pr-3 text-right font-mono text-fog tabular-nums">
-                {formatCount(r.max[1])}
-                <span className="block text-xs text-fog-mute sm:ml-2 sm:inline">{formatJst(r.max[0], false)}</span>
+                {tr.count(r.max[1])}
+                <span className="block text-xs text-fog-mute sm:ml-2 sm:inline">{tr.time(r.max[0])}</span>
               </td>
               <td className="py-1.5 pr-3 text-right font-mono text-fog-dim tabular-nums">
-                {formatCount(r.min[1])}
-                <span className="block text-xs text-fog-mute sm:ml-2 sm:inline">{formatJst(r.min[0], false)}</span>
+                {tr.count(r.min[1])}
+                <span className="block text-xs text-fog-mute sm:ml-2 sm:inline">{tr.time(r.min[0])}</span>
               </td>
-              <td className="py-1.5 text-right text-xs text-fog-mute tabular-nums">{r.n}回</td>
+              <td className="py-1.5 text-right text-xs text-fog-mute tabular-nums">{tr.times(r.n)}</td>
             </tr>
           ))}
         </tbody>
