@@ -7,10 +7,11 @@ import { BASE_GROW_SECONDS, GROW_CONFIRMED, GROW_MODS, GROW_SOURCE } from '@/con
 import { SHIPMENTS_SOURCE } from '@/content/rob-run/shipments';
 import { toolJsonLd } from '@/content/rob-run/tools';
 import { pageMetadata } from '@/lib/seo';
+import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN 大麻の育つ時間とタイマー｜Fan・Water Pump・UV Lamp の短縮',
-  description: `ROB RUN の Grow Room の栽培台で、大麻が育つ時間を modification ごとに出します。何も付けないと${BASE_GROW_SECONDS / 60}分。台ごとに自分のタイマーを置けて、収穫の時刻が日本時間で分かります。`,
+  title: 'ROB RUN 大麻の栽培時間とタイマー｜Fan・Water Pump・UV Lamp の短縮',
+  description: `ROB RUN（ロブラン）の Grow Room の栽培台で、大麻が育つ時間を modification ごとに出します。何も付けないと${BASE_GROW_SECONDS / 60}分。台ごとに自分のタイマーを置けて、収穫の時刻が日本時間で分かります。`,
   path: '/rob-run/tools/grow',
   image: { url: '/og/rob-run/grow.jpg', alt: 'ROB RUN 大麻の栽培タイマー' },
 });
@@ -112,6 +113,8 @@ export default function GrowPage() {
             </li>
           </ul>
         </section>
+
+        <RelatedLinks from="/rob-run/tools/grow" />
 
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">出典</h2>

@@ -3,13 +3,27 @@ import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { ValuablesList } from '@/components/rob-run/ValuablesList';
 import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
 import { VALUABLES, VALUABLES_SOURCE } from '@/content/rob-run/valuables';
-import { pageMetadata } from '@/lib/seo';
+import { lastUpdated } from '@/lib/changelog';
+import { datasetJsonLd, pageMetadata } from '@/lib/seo';
+import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
+
+const PATH = '/rob-run/items/valuables';
+const DESCRIPTION = `ROB RUN（ロブラン）で故買屋に売れるアイテム${VALUABLES.length}件を、売値の高い順に並べました。1マスあたりの値段・バッグでの大きさ・レア度・使うコレクションも載せ、並べ替えと検索ができます。`;
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN アイテムの売値一覧（アイテム一覧）｜高い順・レア度・1マスあたりの値段',
-  description: `ROB RUN で故買屋に売れるアイテム${VALUABLES.length}件を、売値の高い順に並べました。1マスあたりの値段・バッグでの大きさ・レア度・使うコレクションも載せ、並べ替えと検索ができます。`,
-  path: '/rob-run/items/valuables',
+  description: DESCRIPTION,
+  path: PATH,
   image: { url: '/og/rob-run/valuables.jpg', alt: 'ROB RUN アイテムの売値一覧' },
+});
+
+/** 構造化データ（Dataset。2026-12-14）。variableMeasured は表に実際にある列だけ */
+const DATASET = datasetJsonLd({
+  name: 'ROB RUN アイテムの売値一覧',
+  description: DESCRIPTION,
+  path: PATH,
+  dateModified: lastUpdated(PATH),
+  variables: ['売値', '1マスあたりの値段', '大きさ', 'レア度', '使うコレクション'],
 });
 
 /*
@@ -27,6 +41,7 @@ export default function ValuablesPage() {
           { href: '/rob-run/items', label: 'アイテム' },
           { href: '/rob-run/items/valuables', label: 'アイテムの売値一覧' },
         ]}
+        extra={[DATASET]}
       />
 
       <header className="pt-4 pb-6">
@@ -57,6 +72,8 @@ export default function ValuablesPage() {
             売値が安くても、コレクションに使う品は手元に残す価値があります。「コレクション」の欄のセット名を押すと、コレクションテーブルチェックリストのそのセットへ移ります。
           </p>
         </section>
+
+        <RelatedLinks from="/rob-run/items/valuables" />
 
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>

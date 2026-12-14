@@ -7,10 +7,11 @@ import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
 import { BRANCHES, SHIPMENTS, SHIPMENTS_SOURCE } from '@/content/rob-run/shipments';
 import { money } from '@/lib/rob-run/shipments';
 import { pageMetadata } from '@/lib/seo';
+import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN Shipments の費用｜研究の木と、欲しい物までの研究費・購入費',
-  description: `ROB RUN の Shipments（Lenny のパソコンでの研究）${SHIPMENTS.length}件を、分野ごとの木で並べました。欲しい物を押すと、前提の研究を含めた研究費と購入費の合計、研究の順番、必要な店のティアと刑期が分かります。`,
+  title: 'ROB RUN Shipments（研究ツリー）の費用計算｜研究費・購入費の合計と研究の順番',
+  description: `ROB RUN（ロブラン）の Shipments（Lenny のパソコンでの研究）${SHIPMENTS.length}件を、分野ごとの木で並べました。欲しい物を押すと、前提の研究を含めた研究費と購入費の合計、研究の順番、必要な店のティアと刑期が分かります。`,
   path: '/rob-run/tools/shipments',
   image: { url: '/og/rob-run/shipments.jpg', alt: 'ROB RUN Shipments の費用' },
 });
@@ -93,6 +94,8 @@ export default function ShipmentsPage() {
             で確かめられます。
           </p>
         </section>
+
+        <RelatedLinks from="/rob-run/tools/shipments" />
 
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>

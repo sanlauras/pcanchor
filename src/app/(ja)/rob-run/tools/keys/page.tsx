@@ -7,10 +7,11 @@ import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
 import { BUILDINGS, KEYS, KEYS_SOURCE } from '@/content/rob-run/keys';
 import { MINI_DRILL, money } from '@/lib/rob-run/keys';
 import { pageMetadata } from '@/lib/seo';
+import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN 鍵の場所と開く建物｜金庫と要る Mini Drill の数',
-  description: `ROB RUN の鍵${KEYS.length}本が、どの建物のどの扉を開けるかを地区ごとに並べました。持っている鍵を押すと、行く建物の大きな金庫の数と、持っていく Mini Drill の本数・額が分かります。`,
+  title: 'ROB RUN 鍵一覧と開く建物｜金庫の数と要る Mini Drill の本数',
+  description: `ROB RUN（ロブラン）の鍵${KEYS.length}本が、どの建物のどの扉を開けるかを地区ごとに並べました。持っている鍵を押すと、行く建物の大きな金庫の数と、持っていく Mini Drill の本数・額が分かります。`,
   path: '/rob-run/tools/keys',
   image: { url: '/og/rob-run/keys.jpg', alt: 'ROB RUN 鍵と金庫の地図' },
 });
@@ -93,6 +94,8 @@ export default function KeysPage() {
             ほどです。開けた先の金庫や品物のほうがずっと高いので、拾った週のうちに使うのがおすすめです。鍵も持ち物なので、ワイプで消え、マスクを着けたまま倒されると鞄ごと失います。
           </p>
         </section>
+
+        <RelatedLinks from="/rob-run/tools/keys" />
 
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>

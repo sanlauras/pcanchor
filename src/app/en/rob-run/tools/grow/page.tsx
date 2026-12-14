@@ -9,6 +9,7 @@ import { SHIPMENTS_SOURCE } from '@/content/rob-run/shipments';
 import { toolJsonLd } from '@/content/rob-run/tools';
 import { enDate, statusLabel } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
+import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN weed grow timer: Fan, Water Pump and UV Lamp grow times',
@@ -120,6 +121,8 @@ export default function GrowPageEn() {
             </li>
           </ul>
         </section>
+
+        <RelatedLinks from="/rob-run/tools/grow" lang="en" />
 
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">Sources</h2>

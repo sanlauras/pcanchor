@@ -15,11 +15,12 @@ import {
   WIPE_CYCLE_DAYS,
 } from '@/content/rob-run/facts';
 import { pageMetadata } from '@/lib/seo';
+import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN のワイプはいつ？新サーバーとワイプの残り時間（日本時間）',
   description:
-    'ROB RUN の新サーバーが開く時刻と、ワイプまでの残り時間を日本時間で出します。ゲームに出る自分のサーバーの経過時間（LIFETIME）を入れると、次のワイプまでの残り時間がトップにも出ます。公式の開設時刻と7日の周期から計算しています。',
+    'ROB RUN（ロブラン）の新サーバーが開く時刻と、ワイプまでの残り時間を日本時間で出します。ゲームに出る自分のサーバーの経過時間（LIFETIME）を入れると、次のワイプまでの残り時間がトップにも出ます。公式の開設時刻と7日の周期から計算しています。',
   path: '/rob-run/tools/wipe',
   image: { url: '/og/rob-run/wipe.jpg', alt: 'ROB RUN ワイプの残り時間' },
 });
@@ -124,6 +125,8 @@ export default function WipePage() {
             </li>
           </ul>
         </section>
+
+        <RelatedLinks from="/rob-run/tools/wipe" />
 
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>

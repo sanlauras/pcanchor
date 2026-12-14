@@ -3,11 +3,12 @@ import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { toolJsonLd } from '@/content/rob-run/tools';
 import { PlayersChart } from '@/components/rob-run/PlayersChart';
 import { pageMetadata } from '@/lib/seo';
+import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN の同接（同時接続数）の推移｜Steam 全体・日本時間',
   description:
-    'ROB RUN の Steam 全体の同時接続数を10分ごとに記録し、24時間・7日・30日の推移を日本時間のグラフで出します。急に減った所には印と理由を付け、日ごとの最大と最小の表も載せています。',
+    'ROB RUN（ロブラン）の Steam 全体の同時接続数を10分ごとに記録し、24時間・7日・30日の推移を日本時間のグラフで出します。急に減った所には印と理由を付け、日ごとの最大と最小の表も載せています。',
   path: '/rob-run/tools/players',
   image: { url: '/og/rob-run/players.jpg', alt: 'ROB RUN 同接の推移' },
 });
@@ -79,6 +80,8 @@ export default function PlayersPage() {
             </li>
           </ul>
         </section>
+
+        <RelatedLinks from="/rob-run/tools/players" />
 
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">データの取得元</h2>

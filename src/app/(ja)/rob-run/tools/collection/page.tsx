@@ -4,11 +4,12 @@ import { toolJsonLd } from '@/content/rob-run/tools';
 import { CollectionTool } from '@/components/rob-run/CollectionTool';
 import { COLLECTION_SETS, COLLECTION_SOURCE, ITEM_IMAGE_CREDIT, TIERS } from '@/content/rob-run/collections';
 import { pageMetadata } from '@/lib/seo';
+import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN コレクションテーブル チェックリスト｜全34セットの必要な品と報酬をチェック',
+  title: 'ROB RUN コレクションテーブル一覧とチェックリスト｜全34セットの必要な品と報酬',
   description:
-    'ROB RUN のコレクションテーブルの全34セット（基本・追加・特別・ユニーク）を、品の画像つきで並べました。持っている品を押すとセットの完成数と受け取れる報酬が分かり、次に探すべき品も出ます。',
+    'ROB RUN（ロブラン）のコレクションテーブルの全34セット（基本・追加・特別・ユニーク）を、品の画像つきで並べました。持っている品を押すとセットの完成数と受け取れる報酬が分かり、次に探すべき品も出ます。',
   path: '/rob-run/tools/collection',
   image: { url: '/og/rob-run/collection.jpg', alt: 'ROB RUN コレクションテーブル チェックリスト' },
 });
@@ -80,6 +81,8 @@ export default function CollectionPage() {
             </li>
           </ul>
         </section>
+
+        <RelatedLinks from="/rob-run/tools/collection" />
 
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>

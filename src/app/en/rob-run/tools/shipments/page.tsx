@@ -8,6 +8,7 @@ import { toolJsonLd } from '@/content/rob-run/tools';
 import { enDate, statusLabel } from '@/lib/i18n';
 import { money } from '@/lib/rob-run/shipments';
 import { pageMetadata } from '@/lib/seo';
+import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN Shipments planner: research tree and total cost to any item',
@@ -97,6 +98,8 @@ export default function ShipmentsPageEn() {
             shows what each tier asks for.
           </p>
         </section>
+
+        <RelatedLinks from="/rob-run/tools/shipments" lang="en" />
 
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">Sources</h2>

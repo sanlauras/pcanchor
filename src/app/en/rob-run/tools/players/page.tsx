@@ -3,6 +3,7 @@ import { PlayersChart } from '@/components/rob-run/PlayersChart';
 import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { toolJsonLd } from '@/content/rob-run/tools';
 import { pageMetadata } from '@/lib/seo';
+import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN player count history (Steam concurrent players)',
@@ -81,6 +82,8 @@ export default function PlayersPageEn() {
             </li>
           </ul>
         </section>
+
+        <RelatedLinks from="/rob-run/tools/players" lang="en" />
 
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">Data source</h2>

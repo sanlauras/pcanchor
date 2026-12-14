@@ -24,7 +24,8 @@ export const ROB_RUN_SECTIONS: RobRunSection[] = [
     href: '/rob-run/news',
     label: 'ニュース',
     sub: 'アップデートと公式の発表',
-    description: 'ROB RUN のアップデートと公式の発表を、日本語でまとめています。元の発表へのリンクを添えています。',
+    description:
+      'ROB RUN（ロブラン）のアップデートと公式の発表を、日本語でまとめています。新しいモードの入り方や変わった所はゲームの画面で確かめ、元の発表へのリンクを添えています。',
     en: {
       label: 'News',
       sub: 'Patch notes and dev announcements',
@@ -38,7 +39,7 @@ export const ROB_RUN_SECTIONS: RobRunSection[] = [
     label: 'ツール',
     sub: 'コレクションテーブル チェックリスト・デコーダー計算など',
     description:
-      'ROB RUN の攻略ツールの一覧です。コレクションテーブル チェックリスト、デコーダー計算、Shipments の費用、鍵と金庫の地図、同接の推移、ワイプの残り時間があり、計算はすべてブラウザの中で行います。',
+      'ROB RUN（ロブラン）の攻略ツールの一覧です。コレクションテーブル チェックリスト、デコーダー計算、Shipments の費用、鍵と金庫の地図、大麻の栽培タイマー、同接の推移、ワイプの残り時間があり、計算はすべてブラウザの中で行います。',
     en: {
       label: 'Tools',
       sub: 'Collection checklist, decoder calculator and more',
@@ -52,7 +53,7 @@ export const ROB_RUN_SECTIONS: RobRunSection[] = [
     label: 'アイテム',
     sub: 'アイテムの解説と比較',
     description:
-      'ROB RUN のアイテムの売値・レア度の一覧と解説です。値ごとに、ゲーム内で確かめたものか、コミュニティ情報かを出典と確認日つきで示しています。',
+      'ROB RUN（ロブラン）のアイテムの売値・レア度の一覧と解説です。値ごとに、ゲーム内で確かめたものか、コミュニティ情報かを出典と確認日つきで示しています。',
     en: {
       label: 'Items',
       sub: 'Item values and rarity',
@@ -65,12 +66,13 @@ export const ROB_RUN_SECTIONS: RobRunSection[] = [
     href: '/rob-run/guides',
     label: 'ガイド',
     sub: '初心者向け・強盗・拠点',
-    description: 'ROB RUN の始め方、強盗、拠点づくりなどの攻略ガイドです。',
+    description:
+      'ROB RUN（ロブラン）の攻略ガイドです。サーバーの変え方のように、ゲームの中で迷いやすい手順を実際の画面で説明しています。',
     en: {
       label: 'Guides',
       sub: 'Getting started, robberies, your base',
       description:
-        'Guides for ROB RUN: getting started, pulling off robberies and building up your base.',
+        "Guides for ROB RUN that walk through the stuff the game doesn't explain, like how to change servers, with in-game screenshots.",
     },
   },
   {

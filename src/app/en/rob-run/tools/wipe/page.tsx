@@ -8,6 +8,7 @@ import { REGION_SCHEDULES, SOURCES, sourceTitle, WIPE_CYCLE_DAYS } from '@/conte
 import { toolJsonLd } from '@/content/rob-run/tools';
 import { enDate } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
+import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 
 export const metadata: Metadata = pageMetadata({
   title: 'When is the next ROB RUN wipe? New server and wipe countdown',
@@ -127,6 +128,8 @@ export default function WipePageEn() {
             </li>
           </ul>
         </section>
+
+        <RelatedLinks from="/rob-run/tools/wipe" lang="en" />
 
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">Sources</h2>

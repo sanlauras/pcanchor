@@ -22,6 +22,13 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-14',
+    title: 'ツールとアイテムのページに「あわせて見るページ」を追加',
+    body: '鍵の地図からデコーダー計算へ、ワイプの残り時間からサーバーの変え方の記事へ、のように、続けて使うことの多いページへのリンクを各ページの下に置きました。ページの題名と説明も、探すときの言葉（一覧・研究ツリーなど）に合わせて見直しました。',
+    // '/rob-run/tools' と '/rob-run/items' は、その下の全ページも指す
+    areas: ['/rob-run/news', '/rob-run/guides', '/rob-run/items', '/rob-run/tools'],
+  },
+  {
     date: '2026-12-11',
     title: '英語版を追加',
     body: '海外のプレイヤーからの声を受けて、ROB RUN のページの英語版（/en）を作りました。ヘッダー右上の「English」で切り替えられます。英語版は検索には載せていません。',
