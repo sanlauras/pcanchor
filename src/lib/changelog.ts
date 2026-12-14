@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-15',
+    title: '記事「武器の選び方」を追加',
+    body: 'ワイプ直後にルーティーベイで KL-545（AK）を買う動きから、Mk3 への研究、AP Scalar（Vector）と SR Reaper（ASVAL）の選び分けまでを、性能比較表の数字と実際に遊んだ感想で書きました。',
+    areas: ['/', '/rob-run/guides', '/rob-run/guides/weapon-picks', '/rob-run/items/weapons', '/rob-run/tools/shipments'],
+  },
+  {
+    date: '2026-12-15',
     title: '記事「銀行口座の作り方」を追加',
     body: '$5,000 の現金とシビリアンの状態で、Downtown の北の銀行の窓口から口座を開く手順を、実際の画面で説明しました。クラン戦の記事からもリンクしています。',
     areas: ['/', '/rob-run/guides', '/rob-run/guides/bank-account', '/rob-run/guides/clan-war'],

@@ -31,7 +31,7 @@ import { withNick } from '../weapon-nicknames';
  * 同日、運営者（そうし）の感想6つを受け取り、それを軸に節を組み直した（ワイプ直後の AK・KL-545 の Mk3・Vector と ASVAL の選び分け・
  *   サブウェポン・ショットガンは研究しなくていい・DRM-14 は嫌がらせ用と入手場所・Mk3 まで上げる）。感想の箱は消した。
  *   ルーティーベイの $16,000 は運営者がゲーム内で見た値（ROOTY_BAY_AK）。武器名には通称をかっこで添える（weapon-nicknames.ts）。
- * 下書きのあいだは開発中（npm run dev）だけ出る。published にするのは「公開して」のあと。英語の記事はそのあとで書く。
+ * 2026-12-15 に運営者が記事を読んで確かめ、published にした。英語の記事はまだ無い。
  */
 
 const meta: RobRunArticle = {
@@ -41,9 +41,9 @@ const meta: RobRunArticle = {
   summary: 'ワイプ直後の動き、研究の順番、遊び方ごとのおすすめを、数字と実際に遊んだ感想から',
   description:
     'ROB RUN（ロブラン）の武器の選び方。ワイプ直後にルーティーベイで KL-545（AK）を買う動き、ティア2での Mk3、AP Scalar（Vector）と SR Reaper（ASVAL）の選び分け、サブウェポン、ショットガンと DRM-14 の扱いを、DPS やリロード込み DPS の数字と運営者の感想でまとめました。',
-  publishedAt: '2026-12-14',
-  updatedAt: '2026-12-14',
-  status: 'draft',
+  publishedAt: '2026-12-15',
+  updatedAt: '2026-12-15',
+  status: 'published',
   sources: [],
   // 表紙: 運営者のスクショ（Black Market の武器の棚・ゲーム 0.7.3.4079・2026-12-14）
   image: '/rob-run/guides/weapon-picks/black-market.webp',
