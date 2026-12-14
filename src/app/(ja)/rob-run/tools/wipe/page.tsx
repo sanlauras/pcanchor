@@ -16,6 +16,8 @@ import {
 } from '@/content/rob-run/facts';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
+import { ToolFaq } from '@/components/rob-run/ToolFaq';
+import { faqJsonLd } from '@/content/rob-run/faq';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN（ロブラン）のワイプはいつ？何時？新サーバーと残り時間の確認（日本時間）',
@@ -40,7 +42,7 @@ export default function WipePage() {
           { href: '/rob-run/tools', label: 'ツール' },
           { href: '/rob-run/tools/wipe', label: 'ワイプの残り時間' },
         ]}
-        extra={[toolJsonLd('wipe')]}
+        extra={[toolJsonLd('wipe'), faqJsonLd('/rob-run/tools/wipe')]}
       />
 
       <header className="border-b border-line pt-4 pb-6">
@@ -125,6 +127,9 @@ export default function WipePage() {
             </li>
           </ul>
         </section>
+
+        <ToolFaq from="/rob-run/tools/wipe" />
+
 
         <RelatedLinks from="/rob-run/tools/wipe" />
 

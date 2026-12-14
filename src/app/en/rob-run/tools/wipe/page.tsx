@@ -9,6 +9,7 @@ import { toolJsonLd } from '@/content/rob-run/tools';
 import { enDate } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
+import { ToolFaq } from '@/components/rob-run/ToolFaq';
 
 export const metadata: Metadata = pageMetadata({
   title: 'When is the next ROB RUN wipe? New server and wipe countdown',
@@ -128,6 +129,9 @@ export default function WipePageEn() {
             </li>
           </ul>
         </section>
+
+        <ToolFaq from="/rob-run/tools/wipe" lang="en" />
+
 
         <RelatedLinks from="/rob-run/tools/wipe" lang="en" />
 

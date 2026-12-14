@@ -7,6 +7,7 @@ import { toolJsonLd } from '@/content/rob-run/tools';
 import { enDate, statusLabel } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
+import { ToolFaq } from '@/components/rob-run/ToolFaq';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN decoder calculator: how many Breach Decoders to raid a base',
@@ -97,6 +98,9 @@ export default function DecoderPageEn() {
             vaults can&apos;t be opened with decoders at all; they reportedly need a Master Key.
           </p>
         </section>
+
+        <ToolFaq from="/rob-run/tools/decoder" lang="en" />
+
 
         <RelatedLinks from="/rob-run/tools/decoder" lang="en" />
 

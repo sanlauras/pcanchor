@@ -8,6 +8,8 @@ import { SHIPMENTS_SOURCE } from '@/content/rob-run/shipments';
 import { toolJsonLd } from '@/content/rob-run/tools';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
+import { ToolFaq } from '@/components/rob-run/ToolFaq';
+import { faqJsonLd } from '@/content/rob-run/faq';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN 大麻の栽培時間とタイマー｜Fan・Water Pump・UV Lamp の短縮',
@@ -32,7 +34,7 @@ export default function GrowPage() {
           { href: '/rob-run/tools', label: 'ツール' },
           { href: '/rob-run/tools/grow', label: '大麻の栽培タイマー' },
         ]}
-        extra={[toolJsonLd('grow')]}
+        extra={[toolJsonLd('grow'), faqJsonLd('/rob-run/tools/grow')]}
       />
 
       <header className="border-b border-line pt-4 pb-6">
@@ -113,6 +115,9 @@ export default function GrowPage() {
             </li>
           </ul>
         </section>
+
+        <ToolFaq from="/rob-run/tools/grow" />
+
 
         <RelatedLinks from="/rob-run/tools/grow" />
 

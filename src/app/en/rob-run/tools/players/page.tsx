@@ -4,6 +4,7 @@ import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { toolJsonLd } from '@/content/rob-run/tools';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
+import { ToolFaq } from '@/components/rob-run/ToolFaq';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN player count history (Steam concurrent players)',
@@ -82,6 +83,9 @@ export default function PlayersPageEn() {
             </li>
           </ul>
         </section>
+
+        <ToolFaq from="/rob-run/tools/players" lang="en" />
+
 
         <RelatedLinks from="/rob-run/tools/players" lang="en" />
 

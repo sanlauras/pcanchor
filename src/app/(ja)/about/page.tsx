@@ -59,15 +59,41 @@ export default function AboutPage() {
           <h2 className={h2}>データの確かめ方</h2>
           <dl className="space-y-3">
             <div className="border-l-2 border-lamp pl-4">
-              <dt className="font-bold text-fog">使っているもの</dt>
+              <dt className="font-bold text-fog">3つの札</dt>
               <dd className="mt-1">
-                ゲーム内で自分で確かめた値と、公式（Steam のニュースや開発元の発表）の情報だけです。値には、確かめた日とゲームのバージョンを添えます。アーリーアクセスのゲームなので、アップデートで変わった値は確かめ直して書き換えます。
+                ゲームの値には1件ずつ札を付けています。「確認済み」はゲーム内で自分で確かめたもので、確かめた日・ゲームのバージョン・方法を残しています。「公式」は
+                Steam のお知らせや Kefir の発表にあるもので、出典と確認日を添えます。「コミュニティ情報・未確認」は、ほかの攻略サイトや動画を手がかりにした値で、出典を添え、画面にも未確認と出します。
               </dd>
             </div>
             <div className="border-l-2 border-line-strong pl-4">
-              <dt className="font-bold text-fog">使っていないもの</dt>
+              <dt className="font-bold text-fog">写さないもの</dt>
               <dd className="mt-1">
-                ほかの wiki や攻略サイト、動画で公開されている数値の転載。地域別・サーバー別の同時接続数のように公開されていない数値を、推測で作ることもしません。確かめられていない値は「不明」と書きます。
+                ほかのサイトの文章・画像・日本語訳は使いません。手がかりにするのは「何がいくらか」のような事実だけで、並べ方と文はこのサイトで作っています。画像は自分で撮ったゲームの画面と、自分で作った図です（アイテムの切り抜き画像だけは、robrun-wiki.com の許可を得て使っています）。
+              </dd>
+            </div>
+            <div className="border-l-2 border-line-strong pl-4">
+              <dt className="font-bold text-fog">載せないもの</dt>
+              <dd className="mt-1">
+                地域別・サーバー別の同時接続数のように公開されていない数値は、推測やゲームの通信から作りません。分からない値は「不明」と書きます。
+              </dd>
+            </div>
+            <div className="border-l-2 border-line-strong pl-4">
+              <dt className="font-bold text-fog">値が変わったとき</dt>
+              <dd className="mt-1">
+                アーリーアクセスのゲームなので、アップデートで値がよく変わります。各ページに確認日を出しているので、古いと思ったら確認日を見てください。未確認の値はゲーム内で確かめたら「確認済み」に変え、変えた内容は
+                <Link href="/changelog" className="text-lamp underline">
+                  更新履歴
+                </Link>
+                に残します。
+              </dd>
+            </div>
+            <div className="border-l-2 border-line-strong pl-4">
+              <dt className="font-bold text-fog">間違いを見つけたら</dt>
+              <dd className="mt-1">
+                <Link href="/contact" className="text-lamp underline">
+                  お問い合わせ
+                </Link>
+                から、ページと、ゲーム内でどう見えたか（できればバージョンも）を教えてください。確かめて直します。このサイトは公式のサポートではないので、ゲームの不具合やアカウントのことは Kefir へお問い合わせください。
               </dd>
             </div>
           </dl>

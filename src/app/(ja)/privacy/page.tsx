@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'プライバシーポリシー',
   description:
-    `${SITE.name}におけるアクセス解析、Cookie、広告・アフィリエイトリンクの扱いと、個人情報の取り扱いについて記載しています。`,
+    `${SITE.name}におけるアクセス解析、Cookie、Google AdSense などの広告の扱いと、個人情報の取り扱いについて記載しています。`,
   path: '/privacy',
 });
 
@@ -36,12 +36,36 @@ export default function PrivacyPage() {
             リンクを戻すとき（src/lib/affiliate.ts の AFFILIATE_LINKS_ENABLED）は、この節を
             Amazonアソシエイト・プログラムの参加者である旨の定型文に書き戻すこと（git の履歴に元の文がある）。
           */}
-          <h2 className="mb-2 font-cond text-lg font-bold text-ink">広告・アフィリエイトリンクについて</h2>
+          <h2 className="mb-2 font-cond text-lg font-bold text-ink">広告について</h2>
+          {/* 2026-12-14 AdSense の申請に向けて書き換え（ROADMAP R6）。広告を出し始めたら「申請中」の文を外す */}
           <p>
-            現在、当サイトのページには、広告や、紹介料が発生するリンク（アフィリエイトリンク）を掲載していません。外部サイトへのリンクは、メーカーやゲーム会社の公式ページなど、出典や参考として示す通常のリンクです。
+            当サイトは、第三者配信の広告サービス「Google AdSense」を利用する予定で、現在申請中です。広告を掲載するときは、ツールや地図の操作の邪魔にならないよう、本文の下や横の空いた場所に置きます。ツールの上に重ねたり、画面を追いかけてくる広告やポップアップを出したりはしません。
           </p>
           <p className="mt-2">
-            今後、広告やアフィリエイトリンクを掲載する場合は、このページでお知らせし、リンクのある場所に広告であることを表示します。その場合も、広告の有無によって掲載する情報や数値を変えることはありません。
+            Google などの広告配信事業者は、Cookie を使って、当サイトやほかのサイトへの過去のアクセス情報にもとづいた広告を表示することがあります。Google が広告 Cookie を使うことで、Google やそのパートナーは、当サイトやほかのサイトへのアクセス情報にもとづいて広告を出せるようになります。
+          </p>
+          <p className="mt-2">
+            興味にもとづく広告（パーソナライズ広告）は、
+            <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-accent underline">
+              Google の広告設定
+            </a>
+            で無効にできます。Google 以外の事業者の Cookie は、
+            <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-accent underline">
+              www.aboutads.info
+            </a>
+            で無効にできます。Google による広告での Cookie の使い方は、
+            <a
+              href="https://policies.google.com/technologies/ads?hl=ja"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent underline"
+            >
+              Google のポリシーと規約（広告）
+            </a>
+            に書かれています。
+          </p>
+          <p className="mt-2">
+            広告の有無や内容によって、掲載する情報や数値を変えることはありません。紹介料が発生するリンク（アフィリエイトリンク）は、今は掲載していません。外部サイトへのリンクは、公式のページなど、出典や参考として示す通常のリンクです。
           </p>
         </section>
         <section>

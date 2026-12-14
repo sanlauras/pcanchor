@@ -6,6 +6,8 @@ import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
 import { DECODER_SOURCE, DECODERS, FUSES, INSTALL_SECONDS } from '@/content/rob-run/decoder';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
+import { ToolFaq } from '@/components/rob-run/ToolFaq';
+import { faqJsonLd } from '@/content/rob-run/faq';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN デコーダー計算｜拠点のハッキングに要るデコーダーの数と時間',
@@ -30,7 +32,7 @@ export default function DecoderPage() {
           { href: '/rob-run/tools', label: 'ツール' },
           { href: '/rob-run/tools/decoder', label: 'デコーダー計算' },
         ]}
-        extra={[toolJsonLd('decoder')]}
+        extra={[toolJsonLd('decoder'), faqJsonLd('/rob-run/tools/decoder')]}
       />
 
       <header className="border-b border-line pt-4 pb-6">
@@ -89,6 +91,9 @@ export default function DecoderPage() {
             ヒューズは、いちばん大事な建物から埋めるのが基本です。栽培室や化学ラボ、倉庫のように物を置いている建物を先に固め、フェンスを足せばパネルが1枚増えます。警報装置は点を足しませんが、ハッキングが始まると知らせてくれるとされているので、12秒ずつ差している間に戻れます。金庫と保管庫はデコーダーでは開かず、マスターキーが要るとされています。
           </p>
         </section>
+
+        <ToolFaq from="/rob-run/tools/decoder" />
+
 
         <RelatedLinks from="/rob-run/tools/decoder" />
 

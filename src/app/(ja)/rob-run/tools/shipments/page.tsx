@@ -8,6 +8,8 @@ import { BRANCHES, SHIPMENTS, SHIPMENTS_SOURCE } from '@/content/rob-run/shipmen
 import { money } from '@/lib/rob-run/shipments';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
+import { ToolFaq } from '@/components/rob-run/ToolFaq';
+import { faqJsonLd } from '@/content/rob-run/faq';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN Shipments（研究ツリー）の費用計算｜研究費・購入費の合計と研究の順番',
@@ -32,7 +34,7 @@ export default function ShipmentsPage() {
           { href: '/rob-run/tools', label: 'ツール' },
           { href: '/rob-run/tools/shipments', label: 'Shipments の費用' },
         ]}
-        extra={[toolJsonLd('shipments')]}
+        extra={[toolJsonLd('shipments'), faqJsonLd('/rob-run/tools/shipments')]}
       />
 
       <header className="border-b border-line pt-4 pb-6">
@@ -94,6 +96,9 @@ export default function ShipmentsPage() {
             で確かめられます。
           </p>
         </section>
+
+        <ToolFaq from="/rob-run/tools/shipments" />
+
 
         <RelatedLinks from="/rob-run/tools/shipments" />
 

@@ -4,6 +4,8 @@ import { toolJsonLd } from '@/content/rob-run/tools';
 import { PlayersChart } from '@/components/rob-run/PlayersChart';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
+import { ToolFaq } from '@/components/rob-run/ToolFaq';
+import { faqJsonLd } from '@/content/rob-run/faq';
 
 export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN の同接（同時接続数）の推移｜Steam 全体・日本時間',
@@ -28,7 +30,7 @@ export default function PlayersPage() {
           { href: '/rob-run/tools', label: 'ツール' },
           { href: '/rob-run/tools/players', label: '同時接続の推移' },
         ]}
-        extra={[toolJsonLd('players')]}
+        extra={[toolJsonLd('players'), faqJsonLd('/rob-run/tools/players')]}
       />
 
       <header className="border-b border-line pt-4 pb-6">
@@ -80,6 +82,9 @@ export default function PlayersPage() {
             </li>
           </ul>
         </section>
+
+        <ToolFaq from="/rob-run/tools/players" />
+
 
         <RelatedLinks from="/rob-run/tools/players" />
 

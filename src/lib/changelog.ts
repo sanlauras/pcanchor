@@ -23,6 +23,20 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-15',
+    title: 'ツールに「よくある質問」を追加し、データの確かめ方と広告の扱いを書き直す',
+    body: '栽培タイマー・同接・ワイプ・デコーダー・Shipments の各ページに、よく聞かれることを3つずつ足しました。このサイトについてのページに3つの札の意味と間違いの知らせ方を、プライバシーポリシーに Google AdSense と Cookie の扱いを書きました。',
+    areas: [
+      '/rob-run/tools/grow',
+      '/rob-run/tools/players',
+      '/rob-run/tools/wipe',
+      '/rob-run/tools/decoder',
+      '/rob-run/tools/shipments',
+      '/about',
+      '/privacy',
+    ],
+  },
+  {
+    date: '2026-12-15',
     title: '記事「武器の選び方」を追加',
     body: 'ワイプ直後にルーティーベイで KL-545（AK）を買う動きから、Mk3 への研究、AP Scalar（Vector）と SR Reaper（ASVAL）の選び分けまでを、性能比較表の数字と実際に遊んだ感想で書きました。',
     areas: ['/', '/rob-run/guides', '/rob-run/guides/weapon-picks', '/rob-run/items/weapons', '/rob-run/tools/shipments'],
