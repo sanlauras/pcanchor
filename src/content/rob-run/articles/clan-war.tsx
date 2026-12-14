@@ -49,7 +49,7 @@ const meta: RobRunArticle = {
   status: 'published',
   sources: [SOURCES.faq, NEWS.globalMap, NEWS.pyramid, NEWS.video],
   image: '/rob-run/guides/clan-war/business.webp',
-  ogImage: '/og/rob-run/clan-war.jpg',
+  ogImage: '/og/rob-run/clan-war-cover.jpg',
 };
 
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';

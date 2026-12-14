@@ -24,7 +24,7 @@ const meta: RobRunArticle = {
   sources: [],
   gameVersion: VERSION,
   image: '/rob-run/guides/bank-account/counter.webp',
-  ogImage: '/og/rob-run/bank-account.jpg',
+  ogImage: '/og/rob-run/bank-account-cover.jpg',
 };
 
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';

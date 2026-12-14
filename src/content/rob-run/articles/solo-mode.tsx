@@ -29,7 +29,7 @@ const meta: RobRunArticle = {
   sources: [UPDATE_1210],
   gameVersion: '0.7.2.4074',
   image: '/rob-run/news/solo-mode/map-solo.webp',
-  ogImage: '/og/rob-run/solo-mode.jpg',
+  ogImage: '/og/rob-run/solo-mode-cover.jpg',
 };
 
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';

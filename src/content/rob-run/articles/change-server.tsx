@@ -44,7 +44,7 @@ const meta: RobRunArticle = {
   sources: [NEWS.faq1113, NEWS.patch1120, NEWS.update1204, SOURCES.schedule, SOURCES.update1201],
   gameVersion: '0.7.2.4073',
   image: '/rob-run/guides/change-server/prison.webp',
-  ogImage: '/og/rob-run/change-server.jpg',
+  ogImage: '/og/rob-run/change-server-cover.jpg',
 };
 
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';
