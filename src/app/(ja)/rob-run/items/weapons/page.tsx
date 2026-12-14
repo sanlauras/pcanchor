@@ -27,6 +27,7 @@ export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN 武器一覧と性能比較表｜DPS・ダメージ・連射・装弾数・リロード・値段',
   description: DESCRIPTION,
   path: PATH,
+  image: { url: '/og/rob-run/weapons.jpg', alt: 'ROB RUN 武器一覧と性能比較表' },
 });
 
 /** 構造化データ（Dataset。2026-12-14）。variableMeasured は表に実際にある列だけ */

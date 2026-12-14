@@ -82,6 +82,15 @@ const SHOTS = [
     clip: ['アイテムの売値一覧', '売値'],
     extraHeight: 520,
   },
+  {
+    // 武器の性能比較表（2026-12-14）。最初の並び（Mk1・DPS の高い順）のまま撮る
+    id: 'weapons',
+    path: '/rob-run/items/weapons',
+    width: 1280,
+    click: [],
+    clip: ['店で買える物だけ', '店で買える物だけ'],
+    extraHeight: 620,
+  },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -103,6 +103,8 @@ const PHOTO = {
   solo: 'public/rob-run/news/solo-mode/map-solo.webp',
   // トップの写真（2026-12-10）。トップの共有画像の背景
   heli: 'public/rob-run/home/hero.webp',
+  // 記事「武器の選び方」（運営者のスクショ・Black Market の武器の棚。2026-12-14）
+  blackmarket: 'public/rob-run/guides/weapon-picks/black-market.webp',
 };
 
 const CARDS = [
@@ -173,6 +175,14 @@ const CARDS = [
     ui: [[80, 530, 1980, 1160], 660],
   },
   {
+    id: 'weapons',
+    kind: 'アイテム',
+    name: '武器一覧と\n性能比較表',
+    note: 'DPS・リロード込み DPS・\n装弾数・値段を Mk ごとに',
+    bg: 'blackmarket',
+    ui: [[80, 140, 1560, 1110], 640],
+  },
+  {
     id: 'change-server',
     kind: '記事',
     name: 'サーバーの\n変え方',
@@ -186,6 +196,13 @@ const CARDS = [
     name: 'ソロ専用の街\nSOLO が追加',
     note: '12/10 のアップデート。\n警察は3人、ボーナスは無し',
     bg: 'solo',
+  },
+  {
+    id: 'weapon-picks',
+    kind: '記事',
+    name: '武器の\n選び方',
+    note: 'ワイプ直後の AK から、\nVector と ASVAL の選び方まで',
+    bg: 'blackmarket',
   },
 ];
 

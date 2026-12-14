@@ -45,6 +45,9 @@ const meta: RobRunArticle = {
   updatedAt: '2026-12-14',
   status: 'draft',
   sources: [],
+  // 表紙: 運営者のスクショ（Black Market の武器の棚・ゲーム 0.7.3.4079・2026-12-14）
+  image: '/rob-run/guides/weapon-picks/black-market.webp',
+  ogImage: '/og/rob-run/weapon-picks.jpg',
 };
 
 const h2 = 'mt-14 mb-3 text-lg font-bold text-fog';
