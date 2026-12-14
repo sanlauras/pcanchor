@@ -105,6 +105,8 @@ const PHOTO = {
   heli: 'public/rob-run/home/hero.webp',
   // 記事「武器の選び方」（運営者のスクショ・Black Market の武器の棚。2026-12-14）
   blackmarket: 'public/rob-run/guides/weapon-picks/black-market.webp',
+  // 記事「銀行口座の作り方」（運営者のスクショ・名前と Windows の表示はぼかし済み。2026-12-15）
+  bank: 'public/rob-run/guides/bank-account/counter.webp',
 };
 
 const CARDS = [
@@ -203,6 +205,22 @@ const CARDS = [
     name: '武器の\n選び方',
     note: 'ワイプ直後の AK から、\nVector と ASVAL の選び方まで',
     bg: 'blackmarket',
+  },
+  {
+    id: 'clan-war',
+    kind: '記事',
+    name: 'クラン戦の\nやり方',
+    note: 'お店の縄張りを申請して\n3対3で取る',
+    bg: 'heli',
+    steps: ['洗ったお金をクランの資金へ', 'お店の看板から申請', '待ち時間のあと3対3', '3時間ごとにクランへ収入'],
+  },
+  {
+    id: 'bank-account',
+    kind: '記事',
+    name: '銀行口座の\n作り方',
+    note: 'ロンダリングとクラン戦の前に。\n窓口で開く手順を実際の画面で',
+    bg: 'bank',
+    steps: ['$5,000 を現金で持つ', 'シビリアンの状態で行く', 'Downtown の北の銀行へ', '窓口で Open Account'],
   },
 ];
 

@@ -1,6 +1,8 @@
 import type { Source } from './facts';
 import type { RobRunSectionId } from './sections';
 import { article as changeServer } from './articles/change-server';
+import { article as bankAccount } from './articles/bank-account';
+import { article as clanWar } from './articles/clan-war';
 import { article as soloMode } from './articles/solo-mode';
 import { article as weaponPicks } from './articles/weapon-picks';
 import { article as changeServerEn } from './articles/en/change-server';
@@ -41,7 +43,7 @@ export type RobRunArticle = {
 
 export type RobRunArticleModule = { meta: RobRunArticle; Body: () => React.ReactNode };
 
-const ALL: RobRunArticleModule[] = [changeServer, soloMode, weaponPicks];
+const ALL: RobRunArticleModule[] = [changeServer, soloMode, weaponPicks, clanWar, bankAccount];
 
 const showDrafts = process.env.NODE_ENV === 'development';
 
@@ -67,11 +69,9 @@ export function findArticleEn(section: RobRunArticle['section'], slug: string): 
   return ROB_RUN_ARTICLE_MODULES_EN.find((a) => a.meta.section === section && a.meta.slug === slug);
 }
 
-/** 英語の記事を新しい順に */
+/** 英語の記事を新しい順に（並べ方は articlesNewestFirst と同じ） */
 export function articlesNewestFirstEn(section?: RobRunArticle['section']): RobRunArticle[] {
-  return ROB_RUN_ARTICLES_EN.filter((a) => !section || a.section === section).sort((a, b) =>
-    b.publishedAt.localeCompare(a.publishedAt),
-  );
+  return ROB_RUN_ARTICLES_EN.filter((a) => !section || a.section === section).sort(byNewest);
 }
 
 /** 言語に合わせた記事の一覧 */
@@ -87,9 +87,20 @@ export function articleHref(a: RobRunArticle): string {
   return `/rob-run/${a.section}/${a.slug}`;
 }
 
-/** 新しい順（更新日ではなく公開日で並べる） */
+/** 公開日と更新日のうち、新しい方の日付 */
+function latestDate(a: RobRunArticle): string {
+  return a.updatedAt > a.publishedAt ? a.updatedAt : a.publishedAt;
+}
+
+/**
+ * 新しい順。公開日と更新日のうち新しい方で並べる（2026-12-15 ユーザー決定。それまでは公開日だけで並べていた）。
+ * 同じ日なら、公開日が新しい方を上にする
+ */
+function byNewest(a: RobRunArticle, b: RobRunArticle): number {
+  return latestDate(b).localeCompare(latestDate(a)) || b.publishedAt.localeCompare(a.publishedAt);
+}
+
+/** 新しい順（公開日と更新日のうち新しい方で並べる） */
 export function articlesNewestFirst(section?: RobRunArticle['section']): RobRunArticle[] {
-  return ROB_RUN_ARTICLES.filter((a) => !section || a.section === section).sort((a, b) =>
-    b.publishedAt.localeCompare(a.publishedAt),
-  );
+  return ROB_RUN_ARTICLES.filter((a) => !section || a.section === section).sort(byNewest);
 }

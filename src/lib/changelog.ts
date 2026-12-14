@@ -22,6 +22,18 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-15',
+    title: '記事「銀行口座の作り方」を追加',
+    body: '$5,000 の現金とシビリアンの状態で、Downtown の北の銀行の窓口から口座を開く手順を、実際の画面で説明しました。クラン戦の記事からもリンクしています。',
+    areas: ['/', '/rob-run/guides', '/rob-run/guides/bank-account', '/rob-run/guides/clan-war'],
+  },
+  {
+    date: '2026-12-15',
+    title: '記事「クラン戦のやり方」を追加',
+    body: 'Looty Bay のお店の縄張りをクランで取り合う流れ（資金の入れ方・申請・3対3・3時間ごとの収入）を、確かめた度合いを分けて書きました。',
+    areas: ['/', '/rob-run/guides', '/rob-run/guides/clan-war'],
+  },
+  {
     date: '2026-12-14',
     title: 'サーバーの変え方とワイプのページの題名を、検索で使われる言い方に合わせる',
     areas: ['/rob-run/guides/change-server', '/rob-run/tools/wipe'],
