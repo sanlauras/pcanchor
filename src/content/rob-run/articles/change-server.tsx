@@ -34,10 +34,10 @@ const NEWS = {
 const meta: RobRunArticle = {
   slug: 'change-server',
   section: 'guides',
-  title: 'ROB RUN のサーバーの変え方｜刑務所から選び直す手順と、消えるもの・残るもの',
+  title: 'ROB RUN（ロブラン）のサーバーの変え方｜刑務所で選び直す手順と没収されるもの',
   summary: '自首して刑務所に入り、脱出するときにサーバーを選び直す。車・家・土地・銀行のお金は没収',
   description:
-    'ROB RUN（ロブラン）でサーバーを変える手順を、実際の画面で説明します。メニューからは選べず、自首して刑務所（Prison）に入り、脱出するときに選び直します。持ち物・車・家・土地・銀行のお金は没収され、Shipments の解放もやり直しになり、刑期は残ります。',
+    'ROB RUN（ロブラン）でサーバーを変える（サーバー変更する）手順を、実際の画面で説明します。メニューからは選べず、自首して刑務所（Prison）に入り、脱出するときに選び直します。持ち物・車・家・土地・銀行のお金は没収され、Shipments の解放もやり直しになり、刑期は残ります。',
   publishedAt: CHECKED,
   updatedAt: CHECKED,
   status: 'published',

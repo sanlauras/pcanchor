@@ -23,10 +23,27 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: 'サーバーの変え方とワイプのページの題名を、検索で使われる言い方に合わせる',
+    areas: ['/rob-run/guides/change-server', '/rob-run/tools/wipe'],
+  },
+  {
+    date: '2026-12-14',
     title: 'ツールとアイテムのページに「あわせて見るページ」を追加',
     body: '鍵の地図からデコーダー計算へ、ワイプの残り時間からサーバーの変え方の記事へ、のように、続けて使うことの多いページへのリンクを各ページの下に置きました。ページの題名と説明も、探すときの言葉（一覧・研究ツリーなど）に合わせて見直しました。',
     // '/rob-run/tools' と '/rob-run/items' は、その下の全ページも指す
     areas: ['/rob-run/news', '/rob-run/guides', '/rob-run/items', '/rob-run/tools'],
+  },
+  {
+    date: '2026-12-14',
+    title: '武器名に通称を添える（Vector・ASVAL・AK）',
+    body: 'AP Scalar（Vector）・SR Reaper（ASVAL）・KL-545（AK）のように、プレイヤーのあいだでの呼び名を武器名のあとに書くようにしました。',
+    areas: ['/rob-run/items/weapons', '/rob-run/tools/shipments'],
+  },
+  {
+    date: '2026-12-14',
+    title: '武器の性能比較表を追加',
+    body: '武器46丁（Mk2・Mk3 を含む）を、DPS・ダメージ・連射・装弾数・リロード・全ダメージ距離・値段で並べ替えて比べられる表を作りました。値ごとに出典と確認日を出しています。',
+    areas: ['/rob-run/items', '/rob-run/items/weapons'],
   },
   {
     date: '2026-12-11',

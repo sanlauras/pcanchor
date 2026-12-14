@@ -27,4 +27,17 @@ export const ITEM_PAGES: ItemPage[] = [
         "Everything you can sell to the fence, sorted by sell price, with value per slot, size, rarity and which Collection Table sets use it.",
     },
   },
+  {
+    href: '/rob-run/items/weapons',
+    title: '武器の性能比較表',
+    sub: 'DPS・ダメージ・連射・装弾数・リロード・値段',
+    description: '武器を Mk2・Mk3 まで1行ずつ並べ、DPS やダメージ、連射、装弾数、リロード、値段で並べ替えて比べられます。値ごとに出典と確認日を載せています。',
+    image: '/rob-run/tiles/weapons.png',
+    en: {
+      title: 'Weapon Stats',
+      sub: 'DPS, damage, fire rate, mag, reload, price',
+      description:
+        'Every gun with its Mk2 and Mk3 on separate rows. Sort by DPS, damage, fire rate, mag size, reload or price, with a source and check date for every value.',
+    },
+  },
 ];

@@ -53,12 +53,12 @@ export const ROB_RUN_SECTIONS: RobRunSection[] = [
     label: 'アイテム',
     sub: 'アイテムの解説と比較',
     description:
-      'ROB RUN（ロブラン）のアイテムの売値・レア度の一覧と解説です。値ごとに、ゲーム内で確かめたものか、コミュニティ情報かを出典と確認日つきで示しています。',
+      'ROB RUN（ロブラン）のアイテムの売値・レア度の一覧と、武器の性能比較表です。値ごとに、ゲーム内で確かめたものか、コミュニティ情報かを出典と確認日つきで示しています。',
     en: {
       label: 'Items',
-      sub: 'Item values and rarity',
+      sub: 'Item values and weapon stats',
       description:
-        'Sell prices and rarity for ROB RUN items. Every value says whether it was checked in-game or comes from the community, with the source and the date it was checked.',
+        'Sell prices and rarity for ROB RUN items, plus weapon stats. Every value says whether it was checked in-game or comes from the community, with the source and the date it was checked.',
     },
   },
   {

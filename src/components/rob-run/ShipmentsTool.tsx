@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { rarityName } from '@/content/rob-run/rarity';
 import { type Lang, localePath } from '@/lib/i18n';
 import { useLang } from '@/lib/use-lang';
+import { withNick } from '@/content/rob-run/weapon-nicknames';
 import { BRANCHES, type BranchId, SHIPMENT_BY_ID, type Shipment, shipmentImage, SHIPMENTS } from '@/content/rob-run/shipments';
 import {
   branchTree,
@@ -354,7 +355,7 @@ function Branch({ node, ...rest }: BranchProps) {
 }
 
 function ItemTile({ s, path, goals, done, loaded, onGoal, onDone, tr, lang }: Omit<BranchProps, 'node'> & { s: Shipment }) {
-  const name = lang === 'en' ? s.en : s.ja;
+  const name = withNick(lang === 'en' ? s.en : s.ja, s.id, lang);
   const isGoal = loaded && goals.has(s.id);
   const onPath = loaded && path.has(s.id);
   const isDone = loaded && done.has(s.id);
@@ -416,7 +417,7 @@ function Summary({
   tr: Tr;
   lang: Lang;
 }) {
-  const nameOf = (s: Shipment) => (lang === 'en' ? s.en : s.ja);
+  const nameOf = (s: Shipment) => withNick(lang === 'en' ? s.en : s.ja, s.id, lang);
   const order = useMemo(() => researchOrder(saved.goals, done), [saved.goals, done]);
   const t = useMemo(() => totals(saved.goals, done), [saved.goals, done]);
   const { cumulative, reach } = useMemo(() => stepsWithin(order, saved.cash), [order, saved.cash]);

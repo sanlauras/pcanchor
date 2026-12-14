@@ -2,6 +2,7 @@ import type { Source } from './facts';
 import type { RobRunSectionId } from './sections';
 import { article as changeServer } from './articles/change-server';
 import { article as soloMode } from './articles/solo-mode';
+import { article as weaponPicks } from './articles/weapon-picks';
 import { article as changeServerEn } from './articles/en/change-server';
 import { article as soloModeEn } from './articles/en/solo-mode';
 
@@ -40,7 +41,7 @@ export type RobRunArticle = {
 
 export type RobRunArticleModule = { meta: RobRunArticle; Body: () => React.ReactNode };
 
-const ALL: RobRunArticleModule[] = [changeServer, soloMode];
+const ALL: RobRunArticleModule[] = [changeServer, soloMode, weaponPicks];
 
 const showDrafts = process.env.NODE_ENV === 'development';
 
