@@ -47,7 +47,8 @@ const SHOTS = [
     width: 1280,
     click: ['Keycard (Police Station)', 'Room Key · Gun Shop,', 'Room Key · VIP, Strip Club'],
     clip: ['1. 持っている鍵を押す', '持っていく Mini Drill'],
-    extraHeight: 160,
+    // 共有画像に警察署のカードキーの枠まで入れるため、少し長めに撮る（2026-12-16）
+    extraHeight: 200,
   },
   {
     id: 'decoder',

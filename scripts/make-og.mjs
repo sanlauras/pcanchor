@@ -136,8 +136,19 @@ const CARDS = [
     id: 'keys',
     kind: '攻略ツール',
     name: '鍵と金庫\nの地図',
-    note: '持っている鍵を押すと、開く建物と\n要る Mini Drill の数が出ます',
-    ui: [[1420, 40, 2540, 1445], 370],
+    note: '鍵を押すと、開く建物が\n地図で光り、持っていく\nMini Drill の数が出ます',
+    // 2026-12-16 ユーザー指摘「ツール全体がもっと分かるように」を受けて、地図だけの切り抜きから
+    // 「1 鍵を押す → 2 地図で光る → 3 ドリルの本数」の3つの本物の画面を並べる形にした。下の flow を見る
+    split: 440,
+    flow: {
+      keys: [
+        [950, 208, 1392, 397], // Room Key · Gun Shop, Sunny Beach
+        [950, 408, 1392, 598], // Room Key · VIP, Strip Club
+        [494, 1284, 940, 1446], // Keycard (Police Station)
+      ],
+      map: [1442, 50, 2518, 902],
+      drills: [1442, 1014, 2518, 1172],
+    },
   },
   {
     id: 'wipe',
@@ -225,7 +236,7 @@ const CARDS = [
 ];
 
 /** 左の文字の地と、右の画面の境目（px） */
-const SPLIT = 470;
+const DEFAULT_SPLIT = 470;
 
 const anchor = (size) =>
   h(
@@ -254,6 +265,7 @@ async function dataUri(input, { crop, width, height } = {}) {
 /** 1枚のカード。home はサイトのトップ用（題名の代わりにロゴを大きく） */
 async function card(c, fonts) {
   const box = (key, style, children) => h('div', { key, style: { display: 'flex', ...style } }, children);
+  const SPLIT = c.split ?? DEFAULT_SPLIT;
   const R = OUT_W - SPLIT;
   const layers = [];
 
@@ -340,6 +352,77 @@ async function card(c, fonts) {
       ),
     );
   }
+  if (c.flow) {
+    // 左に押した鍵のカード、右に地図、その下に持っていく Mini Drill。番号の札で順番を示す
+    const shot = join(ROOT, `public/og/rob-run/ui/${c.id}.png`);
+    const label = (key, n, text, left, top) =>
+      box(key, { position: 'absolute', left, top, alignItems: 'center' }, [
+        box('n', { backgroundColor: LAMP, color: NIGHT_DEEP, fontSize: 22, fontFamily: 'Dela', padding: '1px 10px', marginRight: 10 }, String(n)),
+        box('t', { color: FOG, fontSize: 22 }, text),
+      ]);
+    const framed = (key, src, left, top, w, hgt, hot) =>
+      box(
+        key,
+        {
+          position: 'absolute',
+          left,
+          top,
+          width: w,
+          height: hgt,
+          borderRadius: 8,
+          overflow: 'hidden',
+          border: `2px solid ${hot ? LAMP : LINE}`,
+          boxShadow: '0 18px 44px rgba(0,0,0,0.6)',
+          backgroundColor: NIGHT,
+        },
+        h('img', { key: 'i', src, width: w - 4, height: hgt - 4 }),
+      );
+    const kw = 250;
+    const kx = SPLIT + 28;
+    const mw = 422;
+    const mx = OUT_W - 28 - mw;
+    const [ml, mt, mr, mb] = c.flow.map;
+    const mh = Math.round((mw * (mb - mt)) / (mr - ml));
+    const [dl, dt, dr, db] = c.flow.drills;
+    const dh = Math.round((mw * (db - dt)) / (dr - dl));
+    const top = 36;
+    // 2 地図
+    layers.push(label('l2', 2, '開く建物が地図で光る', mx, top));
+    layers.push(framed('map', await dataUri(shot, { crop: c.flow.map, width: mw * 2 }), mx, top + 40, mw, mh));
+    // 3 Mini Drill
+    const dy = top + 40 + mh + 18;
+    layers.push(label('l3', 3, '要る本数と額が出る', mx, dy));
+    layers.push(framed('drill', await dataUri(shot, { crop: c.flow.drills, width: mw * 2 }), mx, dy + 40, mw, dh));
+    // 1 鍵（地図の高さの真ん中にそろえる）
+    const ks = c.flow.keys.map(([l, t, r, b]) => Math.round((kw * (b - t)) / (r - l)));
+    const kgap = 14;
+    const kTotal = 40 + ks.reduce((a, b) => a + b, 0) + kgap * (ks.length - 1);
+    let ky = Math.max(top, Math.round((top + dy + 40 + dh) / 2 - kTotal / 2));
+    layers.push(label('l1', 1, '持っている鍵を押す', kx, ky));
+    ky += 40;
+    for (let i = 0; i < ks.length; i++) {
+      layers.push(framed(`k${i}`, await dataUri(shot, { crop: c.flow.keys[i], width: kw * 2 }), kx, ky, kw, ks[i]));
+      ky += ks[i] + kgap;
+    }
+    // 鍵から地図への矢印
+    const ay = top + 40 + Math.round(mh / 2);
+    const ax0 = kx + kw + 6;
+    const ax1 = mx - 6;
+    layers.push(
+      h(
+        'svg',
+        { key: 'arrow', width: ax1 - ax0, height: 24, viewBox: `0 0 ${ax1 - ax0} 24`, style: { position: 'absolute', left: ax0, top: ay - 12 } },
+        h('path', {
+          d: `M2 12 H${ax1 - ax0 - 4} M${ax1 - ax0 - 12} 4 L${ax1 - ax0 - 3} 12 L${ax1 - ax0 - 12} 20`,
+          stroke: LAMP,
+          strokeWidth: 4,
+          fill: 'none',
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+        }),
+      ),
+    );
+  }
   if (c.steps) {
     const rows = c.steps.map((t, i) =>
       box(`s${i}`, { alignItems: 'center', height: 66, padding: '0 22px', borderTop: i ? `1px solid ${LINE}` : 'none' }, [
@@ -369,7 +452,7 @@ async function card(c, fonts) {
         height: OUT_H,
         flexDirection: 'column',
         justifyContent: 'space-between',
-        padding: '46px 40px 38px 52px',
+        padding: SPLIT < DEFAULT_SPLIT ? '46px 24px 38px 44px' : '46px 40px 38px 52px',
         backgroundColor: NIGHT,
       },
       [
@@ -406,7 +489,7 @@ async function card(c, fonts) {
         ]),
         box('foot', { flexDirection: 'column' }, [
           box('dom', { color: FOG, fontSize: 22 }, 'pcanchor.jp'),
-          box('un', { marginTop: 4, color: FOG_DIM, fontSize: 17 }, '非公式ファンサイト・Kefir とは関係ありません'),
+          box('un', { marginTop: 4, color: FOG_DIM, fontSize: SPLIT < DEFAULT_SPLIT ? 16 : 17 }, '非公式ファンサイト・Kefir とは関係ありません'),
         ]),
       ],
     ),
