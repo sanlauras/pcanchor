@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 /*
  * 2026-12-03（R1）に ROB RUN のサイト向けに書き直した。
  * 運営者の紹介は、ユーザー本人から聞いた事実だけ（2026-09-27 の文のまま）。ROB RUN の遊び方などは聞いてから足す。
- * 旧コンテンツ（PC・fps）の実測環境は、旧ページの推定値の根拠なので下に残している。
+ * 旧コンテンツ（PC・fps）の節と実測環境は、2026-12-16 に旧ページを消したので外した。
  */
 
 const h2 = 'mb-3 text-lg font-bold text-fog';
@@ -121,28 +121,6 @@ export default function AboutPage() {
               </dd>
             </div>
           </dl>
-        </section>
-
-        <section className="border-t border-line pt-8">
-          <h2 className={h2}>旧コンテンツ（PC・fps のツール）について</h2>
-          <p className="mb-3">
-            このサイトは以前、ゲーミングPCの推定fpsを出すツールのサイトでした。そのツールと記事は今も残しています。推定fps と性能指数は
-            <strong className="text-fog">誤差 ±15〜20% の推定値</strong>
-            で、計算式と係数の出どころは
-            <Link href="/methodology" className="text-lamp underline">
-              算出方法
-            </Link>
-            にまとめています。推定の基準にした実測は、次の1台で行いました。
-          </p>
-          <pre className="overflow-x-auto rounded-md border border-line bg-night-deep p-4 font-mono text-[11px] text-fog-dim">
-{`GPU      Radeon RX 9070 XT 16GB (ASUS)
-CPU      Ryzen 7 9800X3D
-RAM      32GB (16GB x2) DDR5
-Board    MSI B650 GAMING PLUS WIFI
-計測     CapFrameX 1.8.6 / 120秒キャプチャ / Remove outliers ON
-環境     Resizable BAR: ON / HAGS: ON / Windows ゲームモード: ON
-測定日   2026-08-29`}
-          </pre>
         </section>
       </div>
     </main>

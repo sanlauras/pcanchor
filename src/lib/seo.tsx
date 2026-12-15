@@ -34,7 +34,7 @@ export function pageMetadata({
   /** 検索結果に出る題名。absoluteTitle でなければ末尾に「｜ゲームアンカー」が付く */
   title: string;
   description: string;
-  /** このページの正規のパス（例: /gpu/geforce-rtx-5070）。canonical と og:url に使う */
+  /** このページの正規のパス（例: /rob-run/tools/keys）。canonical と og:url に使う */
   path: string;
   /** サイト名を付け足さない（ホームのように、題名にサイト名が既に入っているページ用） */
   absoluteTitle?: boolean;
@@ -129,7 +129,7 @@ export function webApplicationJsonLd({
 }
 
 /**
- * GPU・CPU 一覧の構造化データ（Dataset。2026-09-27 追加）。
+ * 一覧表の構造化データ（Dataset。2026-09-27 追加。今は ROB RUN のアイテムの表で使う）。
  *
  * 表に実際に載せている項目だけを variableMeasured に書く。ライセンスは定めていないので書かない
  * （無い情報を構造化データだけに書かない）。更新日は更新履歴から決めた日付（ページの表示と同じ）。

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { DocumentTitle } from '@/components/DocumentTitle';
-import { tally } from '@/lib/data/summary';
-import { supportedGameNames } from '@/lib/fps/games';
+import { sectionHasContent } from '@/components/rob-run/SectionPage';
+import { ROB_RUN_SECTIONS } from '@/content/rob-run/sections';
 
 /**
  * 404ページ。
@@ -18,21 +18,13 @@ import { supportedGameNames } from '@/lib/fps/games';
  * global-not-found の方）。<title> は layout の既定になるが、
  * Cloudflare が HTTP 404 を返すのでインデックスはされない。
  */
+/**
+ * 行き先の候補: ホームと、中身のある ROB RUN の節（2026-12-16 に旧 PC・fps のツールへのリンクから差し替え）。
+ * 消した旧ページ（/gpu など）は Cloudflare Pages Functions が 410 を返すので、ここには来ない（functions/）
+ */
 const links = [
-  { href: '/', label: 'ホーム', note: 'サイトの入口' },
-  {
-    href: '/tools/fps',
-    label: 'FPS予想',
-    note: 'GPUとCPUを選ぶと推定fpsとカクつきの底が出ます',
-  },
-  {
-    href: '/tools/build',
-    label: '必要スペック診断',
-    note: '出したいfpsから必要なGPUとCPUを逆引きします',
-  },
-  { href: '/games', label: 'ゲーム別の推奨GPU', note: supportedGameNames(' / ') },
-  { href: '/gpu', label: 'GPUスペック一覧', note: `${tally.gpuCount}モデル` },
-  { href: '/cpu', label: 'CPUスペック一覧', note: `${tally.cpuCount}モデル` },
+  { href: '/', label: 'ホーム', note: 'ROB RUN の攻略とツール' },
+  ...ROB_RUN_SECTIONS.filter((s) => sectionHasContent(s.id)).map((s) => ({ href: s.href, label: s.label, note: s.sub })),
 ];
 
 export default function NotFound() {

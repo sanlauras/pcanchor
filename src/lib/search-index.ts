@@ -8,7 +8,6 @@ import { localePath, type Lang } from './i18n';
 /**
  * サイト内検索の候補（2026-12-03・R1）。layout がビルド時に作り、検索窓に渡す。
  * 候補にするのは ROB RUN のページだけ。準備中のツール（ページが無い）は入れない。
- * 旧コンテンツ（PC・fps）はフッターから入る扱いなので入れない。
  */
 export function searchEntries(lang: Lang = 'ja'): SearchEntry[] {
   if (lang === 'en') {

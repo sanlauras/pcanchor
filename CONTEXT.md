@@ -8,6 +8,7 @@
 
 > **2026-12-03 に方向転換した。** 今の狙いは「ROB RUN の日本語の攻略・ツールサイト（非公式）を AdSense で収益化する」こと。
 > 詳細は下の「ROB RUN への方向転換（2026-12-03）」。この節の以下の文は、旧コンテンツ（PC・fps）の狙いとして残している。
+> **旧コンテンツのページは 2026-12-16 に消した**（下の「旧コンテンツの削除（2026-12-16）」）。PC・fps の節は作り直すときの資料。
 
 ゲーミングPC構成（GPU・CPU）と、ゲーム・解像度・画質設定を入力すると、
 予想fps（平均・1% Low・高負荷時）を返すツール。
@@ -1746,7 +1747,8 @@ Search Console のデータ（ユーザーが書き出したもの）を見て�
 - **ドメインは `pcanchor.jp` のまま、サイト名を「ゲームアンカー」にする**（案A）
   - 新しいドメインにしても AdSense や検索順位の面でほぼ得がなく、今の検索の評価と Search Console を引き継げる方を選んだ
   - サイト名・ドメインに「ROB RUN」を入れない。公式と間違われる・商標の問題を避けるため。ほかのゲームを足すときも名前を変えずに済む
-- **旧コンテンツは消さない**。URL も変えない。メニュー・トップから外し、フッターのリンク1つにする
+- ~~**旧コンテンツは消さない**。URL も変えない。メニュー・トップから外し、フッターのリンク1つにする~~
+  → **2026-12-16 に取り消し、全部消した**（下の「旧コンテンツの削除（2026-12-16）」）
   - 消すと既存の検索の評価とリンクを失う。見た目は旧のままでよい
   - AdSense の審査で「テーマがまとまっていない」と言われたら、GPU/CPU 個別ページを noindex にするか検討する（最初からは隠さない）
 - **日本語のみ**。英語は競合が多すぎる
@@ -1829,6 +1831,41 @@ AI が作ったと一目で分かる雰囲気・文言にしない。具体的�
   - 理由は人数からは分からないので推測しない（ルール2）。順番: ①運営者の記録 `src/content/rob-run/player-events.ts`（確認済み／公式・出典つき。最初は空）②減りの3時間前〜終わりの1時間後に出た Kefir の公式のお知らせ（札は「お知らせあり・未確認」）③「原因は未確認」
   - お知らせ: Worker が毎時0分の回（と表が空のとき）に `ISteamNews/GetNewsForApp/v2` を読み、`feedname = steam_community_announcements` だけを D1 の表 `news(gid, ts, title)` に残す。本文は保存しない。ニュースサイト・SteamDB の記事は除く。2026-12-09 に全件を見た限り、メンテナンスの告知は無く、パッチの配信（Patch Notes・Update）はある
   - 運営者が「◯日◯時の減りは◯◯」と言ったら player-events.ts に足す（自分の言葉で書き、公式の文を写さない）
+
+## 旧コンテンツの削除（2026-12-16）
+
+ユーザーの決定。12-03 の「旧コンテンツは消さない・URL も変えない」を取り消し、PC・fps のページを全部消した。
+理由: サイトは「ゲームアンカー｜ROB RUN 攻略＆ツール」になったのに、GPU/CPU の個別ページなど 140 URL が残っていて、
+Google がサイトのテーマを判断するときに混ざる（AdSense の審査でも「テーマがまとまっていない」と見られうる）。ROB RUN への転用もしない。
+
+### 消したもの
+- ページ（140 URL）: `/tools` `/tools/fps` `/tools/build` `/tools/sensitivity`、`/gpu` と個別78、`/cpu` と個別42、
+  `/games` と apex・fortnite・valorant、`/blog` と記事5本・カテゴリ3、`/methodology`
+- それだけが使っていたコード: `src/lib/{fps,data,sens}`・`compare`・`generation`・`model-summary`・`affiliate`・`analytics`、
+  `src/components/{blog,build,fps,model,sens,spec-table,ui}` ほか、`src/content/{blog,products.ts}`、`lib/nav.ts` の TOOLS
+- データと道具: `data/`（csv・make_index.py）、`scripts/build-data.mts`（と predev・prebuild）、`prototype/benchmark-list.html`、
+  旧ヒーロー（`public/hero/`・`assets/hero-source.png`・`make-hero.mjs`・`hero-look.mjs`）
+- 文言: フッターの旧コンテンツ欄と推定fpsの注意、About の旧コンテンツの節、プライバシーポリシーの推定fpsの段落、
+  利用規約とお問い合わせ（ROB RUN の値の扱いに書き直した）、404 のリンク、更新履歴の旧ページだけの記録
+- 中身は git の履歴に残る。消す直前のコミットは 2da3fac。下の「絶対に守るルール」「実測データ」「予想fpsの式」などの節は、
+  PC 系を作り直すときの資料として残している
+
+### 旧 URL の返し方: 410 Gone（Pages Functions）
+- Cloudflare Pages の `_redirects` は 410 を返せない（使えるのは 301/302/303/307/308/200/404）。
+  そこで `functions/{tools,gpu,cpu,games,blog,methodology}/[[path]].js` を置き、`cloudflare/gone.js` の 410 のページを返す。
+  `[[path]]` はそのパスと下の全部に当たる。部品を `functions/` の外に置くのは、中のファイルがどれもアドレスになるため
+- Functions が動くのは旧パスへのアクセスだけ（Pages が自動で作る `_routes.json` で絞られる）。ROB RUN のページは静的ファイルのまま。
+  無料枠は1日10万回で、旧 URL へのアクセスは多くない
+- トップへの 301 にしない: 中身の違うページへの転送は、Google にソフト 404 として扱われる。404 より 410 のほうが少し早く外れる
+- robots.txt で旧パスを Disallow しない。Google が 410 を見に来られなくなる
+- サイトマップは公開中の ROB RUN のページと、`/` `/about` `/changelog` `/privacy` `/terms` `/contact` だけ
+- Search Console では、旧パスの接頭辞ごとに「削除」の一時的な非表示を出し、今のページのインデックス登録をリクエストする（ユーザーが手で行う）
+
+### 旧データの注意（CLAUDE.md から移した。PC 系を作り直すとき用）
+- クロックは全てリファレンス仕様値で統一。Founders Edition等の工場OC値と混ぜない
+- GPU指数の係数はアーキごとに1つしかないため、近接モデルの順位は信用できない
+- NVIDIAのAmpere以降はCUDAコアがFP32倍カウント表記。AMDのRDNAは全世代
+  「CU x 64」の一貫表記で倍カウントなし。ここを取り違えると順位が壊れる
 
 ## 技術スタック
 

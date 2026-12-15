@@ -87,7 +87,7 @@ export default function PrivacyPage() {
             当サイトは ROB RUN の非公式ファンサイトで、開発元の Kefir とは関係ありません。ゲームの数値は、ゲーム内で確かめた値と公式の発表をもとにしていますが、アップデートで変わることがあります。各ページの確認日とゲームのバージョンをあわせてご確認ください。
           </p>
           <p className="mt-2">
-            旧コンテンツ（PC・fps のツール）が掲載している性能指数と推定fpsは、誤差 ±15〜20% の推定値です。実際の環境での結果を保証するものではありません。詳しくは
+            詳しくは
             <Link href="/terms" className="text-accent underline">利用規約</Link>
             をご確認ください。
           </p>
