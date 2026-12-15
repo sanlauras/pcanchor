@@ -13,7 +13,8 @@ export const metadata: Metadata = pageMetadata({
   title: 'ROB RUN 鍵一覧と開く建物｜金庫の数と要る Mini Drill の本数',
   description: `ROB RUN（ロブラン）の鍵${KEYS.length}本が、どの建物のどの扉を開けるかを地区ごとに並べました。持っている鍵を押すと、行く建物の大きな金庫の数と、持っていく Mini Drill の本数・額が分かります。`,
   path: '/rob-run/tools/keys',
-  image: { url: '/og/rob-run/keys.jpg', alt: 'ROB RUN 鍵と金庫の地図' },
+  // ?v= は SNS が前の画像を覚えているのを避ける印。画像を作り直したら数字を変える（2026-12-16）
+  image: { url: '/og/rob-run/keys.jpg?v=2', alt: 'ROB RUN 鍵と金庫の地図' },
 });
 
 /*
