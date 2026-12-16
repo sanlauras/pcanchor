@@ -50,6 +50,8 @@ const meta: RobRunArticle = {
   publishedAt: CHECKED,
   updatedAt: CHECKED,
   status: 'published',
+  /** 一覧の表紙。リーク画像は使わず、共有画像の値段の表を切り抜いたもの（scripts/make-article-covers.mjs） */
+  image: '/rob-run/news/mansion-crypto-farm-leak/cover.webp',
   /** 共有画像。リーク画像は使わず、自前の値段の表（scripts/make-og.mjs の CARDS） */
   ogImage: '/og/rob-run/mansion-crypto-farm-leak.jpg',
   sources: [

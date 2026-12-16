@@ -10,6 +10,43 @@
  */
 import sharp from 'sharp';
 
+/*
+ * ニュース「豪邸とクリプトファームのリーク」の表紙（2026-12-17）。node scripts/make-article-covers.mjs mansion-crypto-farm-leak で、これだけ作る。
+ * リーク画像は使えない（CLAUDE.md ルール8）ので、共有画像（scripts/make-og.mjs が作る）の右の値段の表だけを切り抜き、
+ * トップの写真（運営者のスクショ）を暗くした 1280×720 の地の真ん中に置く。題名は一覧のカードの横に出るので入れない
+ */
+if (process.argv[2] === 'mansion-crypto-farm-leak') {
+  const CW = 1280;
+  const CH = 720;
+  // 共有画像の中の札と表の位置（px）。間の背景は切り抜かず、新しい地を見せる
+  const SRC = 'public/og/rob-run/mansion-crypto-farm-leak.jpg';
+  const TAPE = { left: 535, top: 109, width: 223, height: 27 };
+  const FRAME = { left: 535, top: 145, width: 600, height: 374 };
+  const k = 620 / (FRAME.top + FRAME.height - TAPE.top);
+  const sz = (r) => ({ width: Math.round(r.width * k), height: Math.round(r.height * k) });
+  const tape = await sharp(SRC).extract(TAPE).resize(sz(TAPE)).toBuffer();
+  const f = sz(FRAME);
+  const round = Buffer.from(`<svg width="${f.width}" height="${f.height}"><rect width="100%" height="100%" rx="${Math.round(8 * k)}" fill="#fff"/></svg>`);
+  const frame = await sharp(SRC).extract(FRAME).resize(f).composite([{ input: round, blend: 'dest-in' }]).png().toBuffer();
+  const x0 = Math.round((CW - f.width) / 2);
+  const y0 = Math.round((CH - 620) / 2);
+  const bg = await sharp('public/rob-run/home/hero.webp')
+    .resize(CW, CH, { fit: 'cover' })
+    .composite([{ input: Buffer.from(`<svg width="${CW}" height="${CH}"><rect width="100%" height="100%" fill="rgb(10,12,16)" fill-opacity="0.45"/></svg>`) }])
+    .toBuffer();
+  const out = 'public/rob-run/news/mansion-crypto-farm-leak';
+  await import('node:fs').then((fs) => fs.mkdirSync(out, { recursive: true }));
+  await sharp(bg)
+    .composite([
+      { input: tape, left: x0, top: y0 },
+      { input: frame, left: x0, top: y0 + Math.round((FRAME.top - TAPE.top) * k) },
+    ])
+    .webp({ quality: 86 })
+    .toFile(`${out}/cover.webp`);
+  console.log(`${out}/cover.webp`);
+  process.exit(0);
+}
+
 const W = 1200;
 const H = 630;
 const OUT = 'public/og/rob-run';
