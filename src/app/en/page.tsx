@@ -116,7 +116,13 @@ export default function HomeEn() {
               <Label>Browse</Label>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {categories.map((s) => (
-                  <ImageTile key={s.id} title={s.en.label} href={localePath('en', s.href)} className="min-h-16" />
+                  <ImageTile
+                    key={s.id}
+                    title={s.en.label}
+                    href={localePath('en', s.href)}
+                    image={articlesNewestFirstEn(s.id as (typeof CATEGORY_IDS)[number]).find((a) => a.image)?.image}
+                    className="min-h-28"
+                  />
                 ))}
               </div>
             </section>

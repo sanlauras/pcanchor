@@ -124,8 +124,15 @@ export default function Home() {
             <section>
               <Label>カテゴリから探す</Label>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {/* 表紙は、その節で新しい順に見て最初にスクショがある記事のもの（運営者が撮った画像。2026-12-17） */}
                 {categories.map((s) => (
-                  <ImageTile key={s.id} title={s.label} href={s.href} className="min-h-16" />
+                  <ImageTile
+                    key={s.id}
+                    title={s.label}
+                    href={s.href}
+                    image={articlesNewestFirst(s.id as (typeof CATEGORY_IDS)[number]).find((a) => a.image)?.image}
+                    className="min-h-28"
+                  />
                 ))}
               </div>
             </section>
