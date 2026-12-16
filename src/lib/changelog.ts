@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-16',
+    title: '鍵と金庫の地図: 美術館とグランドホテルのカードキーで要る Mini Drill を2本に直す',
+    body: '美術館の金庫室とグランドホテルの隠し倉庫の中に、大きな金庫が2つずつあるのをゲーム内で確かめました。これまでは中に金庫が無いとして0本にしていました。',
+    areas: ['/rob-run/tools/keys'],
+  },
+  {
+    date: '2026-12-16',
     title: '以前の PC・fps のページを削除',
     body: 'ゲーミングPCの fps予想などのツール、GPU・CPU の一覧、ゲーム別のページ、ブログを削除し、サイトを ROB RUN だけにしました。利用規約とお問い合わせを ROB RUN の内容に書き直しています。',
     areas: ['/about', '/privacy', '/terms', '/contact', '/changelog'],

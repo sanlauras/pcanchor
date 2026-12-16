@@ -86,10 +86,10 @@ export default function KeysPageEn() {
           <p className="mt-3">
             The number on each key is the large safes behind the door it opens. I counted the Gas Station hidden rooms
             in-game (one in the left room, two in the right), and the two large safes in the basement weed room of the
-            north-east house in Loraine Hills (the gold key with a leaf). For the Strip Club VIP room and the Police
+            north-east house in Loraine Hills (the gold key with a leaf). Same for the Keycard rooms at the Art Gallery
+            vault and the Grand Hotel storeroom: two large safes each. For the Strip Club VIP room and the Police
             evidence room, the safe count is stated in the sources. Every other Room Key assumes the building&apos;s large
-            safes are behind its door and is marked as an estimate. The Art Gallery vault room, Grand Hotel storeroom,
-            armory and gold vault are set to zero because reports of what&apos;s inside list no safes. The numbers under
+            safes are behind its door and is marked as an estimate. The Police armory and the bank&apos;s gold vault are set to zero because reports of what&apos;s inside list no safes. The numbers under
             Buildings by district are for the whole building, and clicking a building adds all of them to the total.
           </p>
         </section>

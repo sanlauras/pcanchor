@@ -109,11 +109,9 @@ export const DRILL_NOTE_EN: Record<string, string> = {
   'room-key-right-room-gas-station-downtown': 'Two large safes in the room.',
   'room-key-weed-room':
     'Two large safes in the basement weed room (I checked this in-game on Dec 8, 2026). It looks like a gold key with a leaf on it.',
-  'keycard-grand-hotel':
-    "Reports of what's in the storeroom mention no safes, so the hotel's two safes are probably outside it.",
+  'keycard-grand-hotel': 'Two large safes inside the hidden storeroom (I checked this in-game on Dec 16, 2026).',
   'keycard-police': 'Three safes inside the evidence room.',
-  'keycard-gallery':
-    "The vault room holds statues and money bags. The gallery's two safes are said to be elsewhere in the building.",
+  'keycard-gallery': 'Two large safes inside the vault room (I checked this in-game on Dec 16, 2026).',
   'id-card-police': 'Weapon racks inside, no safes.',
   'id-card-bank': "Gold bars inside. The bank's three safes are in the vault in front of it, whose door takes a Drill.",
 };
@@ -162,7 +160,7 @@ export type RobKey = {
    */
   drills: [number, number];
   /**
-   * confirmed: 運営者がゲーム内で確かめた（ガソリンスタンドの左右。2026-12-07・部屋の金庫を数えた・ゲームのバージョンは記録なし）／
+   * confirmed: 運営者がゲーム内で確かめた（ガソリンスタンドの左右。2026-12-07・部屋の金庫を数えた・ゲームのバージョンは記録なし。美術館の金庫室とグランドホテルの隠し倉庫は 2026-12-16 にユーザーの知らせで2つずつに直した）／
    * stated: 鍵の先の中身として金庫の数が書かれている（VIP ルーム・証拠品室）／
    * inferred: 「扉の奥の大きな金庫には Mini Drill が要る」と、建物の金庫の数からの推定／
    * none: 鍵の先に金庫は無い（金庫の鍵、中身の報告に金庫が無い部屋）
@@ -502,9 +500,9 @@ export const KEYS: RobKey[] = [
     '隠し倉庫',
     5620,
     'keycard',
-    [0, 0],
-    'inferred',
-    '倉庫の中身の報告に金庫は無い。ホテルの金庫2つは倉庫の外とみられる。',
+    [2, 2],
+    'confirmed',
+    '隠し倉庫の中に大きな金庫が2つ（運営者がゲーム内で確認・2026-12-16）。',
   ),
   K(
     'keycard-police',
@@ -528,9 +526,9 @@ export const KEYS: RobKey[] = [
     '金庫室',
     4320,
     'keycard',
-    [0, 0],
-    'inferred',
-    '金庫室の中身は彫像やお金の袋。美術館の金庫2つは建物のほかの場所とされる。',
+    [2, 2],
+    'confirmed',
+    '金庫室の中に大きな金庫が2つ（運営者がゲーム内で確認・2026-12-16）。',
   ),
   K(
     'id-card-police',
