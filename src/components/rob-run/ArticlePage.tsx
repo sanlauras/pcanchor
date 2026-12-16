@@ -104,7 +104,13 @@ export function ArticlePage({ article, lang = 'ja' }: { article: RobRunArticleMo
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
                   {sourceTitle(s, lang)}
                 </a>
-                {en ? ` (official, checked ${enDate(s.checkedAt)})` : `（公式・確認日 ${s.checkedAt}）`}
+                {s.kind === 'community'
+                  ? en
+                    ? ` (community info, unverified, checked ${enDate(s.checkedAt)})`
+                    : `（コミュニティ情報・未確認・確認日 ${s.checkedAt}）`
+                  : en
+                    ? ` (official, checked ${enDate(s.checkedAt)})`
+                    : `（公式・確認日 ${s.checkedAt}）`}
               </li>
             ))}
           </ul>

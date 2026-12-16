@@ -31,6 +31,13 @@ export default function PrivacyPage() {
           </p>
         </section>
         <section>
+          {/* 2026-12-17 追加。リーク情報の記事の X の埋め込み（src/components/rob-run/XPost.tsx） */}
+          <h2 className="mb-2 font-cond text-lg font-bold text-ink">X（旧 Twitter）の投稿の表示について</h2>
+          <p>
+            一部の記事では、X の投稿を X の公式の埋め込みで表示しています。投稿の場所が画面に入る少し手前になったときに、X（X Corp.）のプログラムが読み込まれ、X の Cookie が使われることがあります（投稿がページの上のほうにある記事では、開いてすぐ読み込まれます）。投稿の場所が画面に入らなければ、X のプログラムも Cookie も読み込みません。X によるデータの扱いは、X のプライバシーポリシーをご確認ください。
+          </p>
+        </section>
+        <section>
           {/*
             2026-11-09 書き換え。ユーザーの決定で、アフィリエイトのリンク（Amazon）を画面から外したため。
             リンクを戻すとき（src/lib/affiliate.ts の AFFILIATE_LINKS_ENABLED）は、この節を

@@ -23,6 +23,18 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-17',
+    title: 'ニュース「豪邸とクリプトファームは未実装」',
+    body: 'ゲームのファイルから見つかった豪邸（Mansion）とクリプトファーム（Crypto Farm）の数字を、出どころと確かさを付けて並べました。どちらもまだゲームに無く、Kefir も発表していません。豪邸はトレーラー・小さな家と表で比べています。',
+    areas: ['/', '/rob-run/news', '/rob-run/news/mansion-crypto-farm-leak'],
+  },
+  {
+    date: '2026-12-17',
+    title: 'プライバシーポリシーに X の投稿の表示を追記',
+    body: '記事の中で X の投稿を公式の埋め込みで表示するときに、X のプログラムと Cookie が読み込まれることを書きました。',
+    areas: ['/privacy'],
+  },
+  {
     date: '2026-12-16',
     title: '鍵と金庫の地図: 美術館とグランドホテルのカードキーで要る Mini Drill を2本に直す',
     body: '美術館の金庫室とグランドホテルの隠し倉庫の中に、大きな金庫が2つずつあるのをゲーム内で確かめました。これまでは中に金庫が無いとして0本にしていました。',

@@ -12,6 +12,11 @@ export type Source = {
   checkedAt: string;
   /** 英語版で出す題名（2026-12-11）。無ければ title */
   titleEn?: string;
+  /**
+   * 出典の種類（2026-12-17）。無ければ公式。リーク情報の記事などで他のサイトを手がかりにしたときは community にし、
+   * 記事の出典の一覧で「コミュニティ情報・未確認」と出す（CLAUDE.md ルール6）
+   */
+  kind?: 'official' | 'community';
 };
 
 /** 言語に合わせた出典の題名 */

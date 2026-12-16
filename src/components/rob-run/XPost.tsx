@@ -1,0 +1,102 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+/*
+ * X（旧 Twitter）の投稿を、公式の埋め込みで見せる部品（2026-12-17）。
+ * ページを開いた時点では読み込まない。読む人がこの場所の近く（画面の下 200px 手前）まで来たら、自動で
+ * platform.twitter.com の widgets.js を読み込んで投稿を出す（12-17 ユーザー決定。最初はボタンで出す形だったが、
+ * 流し読みの人の目に留まらないため変えた）。ページを開いた瞬間を重くしないためと、投稿の所まで読まない人に X の Cookie を入れないため。
+ * 投稿が出るまでは場所を空けておき、出たときに文章が大きく押し出されないようにする。プライバシーポリシーに1節。
+ * 使い道はリーク情報の記事で、元の投稿の画像を見せるときだけ（CLAUDE.md ルール8の例外）。画像を保存して載せ直すことはしない。
+ */
+
+type Twttr = {
+  widgets: {
+    createTweet: (id: string, el: HTMLElement, options?: Record<string, unknown>) => Promise<HTMLElement | undefined>;
+  };
+};
+
+declare global {
+  interface Window {
+    twttr?: Twttr;
+  }
+}
+
+const SCRIPT = 'https://platform.twitter.com/widgets.js';
+
+let loading: Promise<Twttr> | null = null;
+
+function loadWidgets(): Promise<Twttr> {
+  if (window.twttr?.widgets) return Promise.resolve(window.twttr);
+  if (loading) return loading;
+  loading = new Promise<Twttr>((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = SCRIPT;
+    s.async = true;
+    s.onload = () => (window.twttr?.widgets ? resolve(window.twttr) : reject(new Error('no twttr')));
+    s.onerror = () => reject(new Error('load failed'));
+    document.head.appendChild(s);
+  }).catch((e) => {
+    loading = null;
+    throw e;
+  });
+  return loading;
+}
+
+type Props = {
+  /** 投稿の URL（https://x.com/<名前>/status/<番号>） */
+  url: string;
+  /** 投稿した人の @名前 */
+  author: string;
+  /** 投稿の日付（日本時間）。YYYY-MM-DD */
+  date: string;
+  /** 投稿の中身の短い説明（投稿の文は写さない） */
+  note: string;
+};
+
+export function XPost({ url, author, date, note }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<'waiting' | 'loading' | 'shown' | 'failed'>('waiting');
+  const id = url.match(/status\/(\d+)/)?.[1];
+
+  useEffect(() => {
+    const el = box.current;
+    if (!id || !el) return;
+    let done = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (done || !entries.some((e) => e.isIntersecting)) return;
+        done = true;
+        io.disconnect();
+        setState('loading');
+        loadWidgets()
+          .then((twttr) => twttr.widgets.createTweet(id, el, { theme: 'dark', lang: 'ja', dnt: true, align: 'center' }))
+          .then((tweet) => setState(tweet ? 'shown' : 'failed'))
+          .catch(() => setState('failed'));
+      },
+      { rootMargin: '200px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [id]);
+
+  return (
+    <figure className="my-5 rounded border border-line bg-night-soft px-4 py-3 text-sm">
+      <figcaption className="text-fog-dim">
+        <a href={url} target="_blank" rel="noopener noreferrer" className="text-fog underline hover:text-lamp">
+          {author} の X の投稿
+        </a>
+        <span className="text-fog-mute">（{date}）</span>
+        <span className="mt-1 block text-xs text-fog-mute">{note}</span>
+      </figcaption>
+      <div ref={box} className={`relative [&_iframe]:mx-auto ${state === 'shown' ? '' : 'min-h-[420px]'}`}>
+        {state !== 'shown' && (
+          <p className="absolute inset-0 flex items-center justify-center text-center text-xs text-fog-mute">
+            {state === 'failed' ? '投稿を表示できませんでした。上のリンクから X で開いてください。' : 'X の投稿を読み込んでいます…'}
+          </p>
+        )}
+      </div>
+    </figure>
+  );
+}
