@@ -43,13 +43,15 @@ const X_CRYPTO = 'https://x.com/robrunleaks/status/2129055841101996452';
 const meta: RobRunArticle = {
   slug: 'mansion-crypto-farm-leak',
   section: 'news',
-  title: 'ROB RUN の豪邸とクリプトファームは未実装｜ゲームのファイルから見つかった中身と出どころ',
+  title: 'ROB RUN（ロブラン）のリーク情報｜豪邸とクリプトファームについて（未実装）',
   summary: 'どちらもまだゲームに無く、Kefir も発表していない。ファイルから出た値を出どころごとに並べた',
   description:
-    'ROB RUN（ロブラン）の豪邸（Mansion）とクリプトファーム（Crypto Farm）は、2026年12月17日の時点でゲームに無く、Kefir も発表していません。ファンのサイトがゲームのファイルから取り出した値段や枠の数を、出どころと食い違いを付けて並べます。',
+    'ROB RUN（ロブラン）の豪邸（Mansion）とクリプトファーム（Crypto Farm）は、2026年12月17日の時点でゲームに無く、Kefir も発表していません。ファンのサイトがゲームのファイルから見つけたリーク情報（値段や枠の数）を、出どころと食い違いを付けて並べ、豪邸は今の家と比べます。',
   publishedAt: CHECKED,
   updatedAt: CHECKED,
   status: 'published',
+  /** 共有画像。リーク画像は使わず、自前の値段の表（scripts/make-og.mjs の CARDS） */
+  ogImage: '/og/rob-run/mansion-crypto-farm-leak.jpg',
   sources: [
     STEAM_NEWS,
     SRC.segMansion,

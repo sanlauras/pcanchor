@@ -233,6 +233,24 @@ const CARDS = [
     bg: 'bank',
     steps: ['$5,000 を現金で持つ', 'シビリアンの状態で行く', 'Downtown の北の銀行へ', '窓口で Open Account'],
   },
+  {
+    // ニュース「豪邸とクリプトファームは未実装」（2026-12-17）。リーク画像は載せ直さない決まりなので（CLAUDE.md ルール8）、
+    // 右は自前の比べる表だけ。値は記事と同じ（どれもコミュニティ情報・未確認）。家のアイコンは robrun-wiki.com の切り抜き（許可済み）
+    id: 'mansion-crypto-farm-leak',
+    kind: 'ニュース',
+    name: '豪邸と\nクリプトファーム\nは未実装',
+    note: 'ゲームのファイルから出た数字を、\n出どころと確かさ付きで',
+    bg: 'heli',
+    compare: {
+      tape: '値段（どれも未確認の値）',
+      rows: [
+        { name: 'トレーラー', sub: '今ある家', value: '$10,000', icon: 'public/rob-run/shipments/home_1.webp' },
+        { name: '小さな家', sub: '今ある家', value: '$600,000', icon: 'public/rob-run/shipments/home_2.webp' },
+        { name: '豪邸', sub: 'リーク・未実装', value: '$1,500,000', leak: true },
+        { name: 'クリプトファーム', sub: 'リーク・未実装', value: '$24,000', leak: true },
+      ],
+    },
+  },
 ];
 
 /** 左の文字の地と、右の画面の境目（px） */
@@ -422,6 +440,30 @@ async function card(c, fonts) {
         }),
       ),
     );
+  }
+  if (c.compare) {
+    // 値段を並べる表。リークの行は点線の枠と街灯の色で分ける
+    const RH = 92;
+    const rows = await Promise.all(
+      c.compare.rows.map(async (r, i) => {
+        const icon = r.icon
+          ? h('img', { key: 'ic', src: await dataUri(join(ROOT, r.icon), { width: 120, height: 104 }), width: 60, height: 52, style: { borderRadius: 4 } })
+          : box(
+              'ic',
+              { width: 60, height: 52, border: `2px dashed ${LAMP}`, borderRadius: 4, alignItems: 'center', justifyContent: 'center', color: LAMP, fontSize: 26, fontFamily: 'Dela' },
+              '?',
+            );
+        return box(`r${i}`, { alignItems: 'center', height: RH, padding: '0 22px', borderTop: i ? `1px solid ${LINE}` : 'none' }, [
+          icon,
+          box('nm', { flexDirection: 'column', marginLeft: 18, flexGrow: 1 }, [
+            box('n', { color: r.leak ? LAMP : FOG, fontSize: 28 }, r.name),
+            box('s', { color: FOG_DIM, fontSize: 17, marginTop: 2 }, r.sub),
+          ]),
+          box('v', { color: r.leak ? LAMP : FOG, fontSize: 30, fontFamily: 'Dela' }, r.value),
+        ]);
+      }),
+    );
+    layers.push(panel('compare', 600, c.compare.rows.length * RH + 4, box('list', { flexDirection: 'column', width: '100%' }, rows), c.compare.tape));
   }
   if (c.steps) {
     const rows = c.steps.map((t, i) =>
