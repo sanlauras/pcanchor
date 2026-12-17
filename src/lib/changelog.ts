@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-17',
+    title: '豪邸のリーク記事: トレーラーの汚れた金の上限と洗浄を速める枠を埋める',
+    body: '比べる表で「不明」にしていたトレーラーの値を、ファンのサイトの値（$5,000,000・1枠、コミュニティ情報・未確認）で埋めました。',
+    areas: ['/rob-run/news/mansion-crypto-farm-leak'],
+  },
+  {
+    date: '2026-12-17',
     title: 'ニュース「豪邸とクリプトファームは未実装」',
     body: 'ゲームのファイルから見つかった豪邸（Mansion）とクリプトファーム（Crypto Farm）の数字を、出どころと確かさを付けて並べました。どちらもまだゲームに無く、Kefir も発表していません。豪邸はトレーラー・小さな家と表で比べています。',
     areas: ['/', '/rob-run/news', '/rob-run/news/mansion-crypto-farm-leak'],
