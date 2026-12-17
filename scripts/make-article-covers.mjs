@@ -54,6 +54,8 @@ const OUT = 'public/og/rob-run';
 /** 表紙の webp をそのまま 1200×630 に切る記事 */
 const COVERS = {
   'bank-account': 'public/rob-run/guides/bank-account/counter.webp',
+  // 記事「家の買い方」（運営者のスクショ・区画の看板。名前と Windows の表示はぼかし済み。2026-12-18）
+  house: 'public/rob-run/guides/house/plot-sign.webp',
   'change-server': 'public/rob-run/guides/change-server/prison.webp',
   'solo-mode': 'public/rob-run/news/solo-mode/map-solo.webp',
   'weapon-picks': 'public/rob-run/guides/weapon-picks/black-market.webp',

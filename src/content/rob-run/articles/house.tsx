@@ -9,11 +9,16 @@ import { SHIPMENT_BY_ID, shipmentImage } from '../shipments';
  * 検索の候補で「ロブラン 家」「robrun 家の買い方／強化／値段／共有／レイド」が多いので、その答えをまとめる記事。
  * - 公式（Kefir のヘルプと Steam のお知らせ）で言えることと、コミュニティ情報・未確認の値を札で分ける（CLAUDE.md ルール6）
  * - 値段・防御の点・枠は、このサイトの既存のデータ（shipments.ts・decoder.ts。どちらも未確認）から読む
- * - 運営者は小さな家まで持っている。画面が届いたら「撮影待ち」の枠を差し替え、確かめた値を確認済みにする
+ * - 2026-12-18: 運営者がゲーム内で記事の値と説明をすべて確かめた（確認済み・バージョン 0.7.3.4079）。
+ *   パーティの仲間なら家に自由に出入りできることも確かめた。画像は運営者のスクショ（scripts/make-house-shots.mjs でぼかした）
  * - 手がかりの一覧: side-session-notes の house-guide-sources-2026-12-17.md
  */
 
 const CHECKED = '2026-12-17';
+/** 運営者がゲーム内で確かめた日とバージョン */
+const VERIFIED = '2026-12-18';
+const VERSION = '0.7.3.4079';
+const IMG = '/rob-run/guides/house';
 
 const o = (title: string, url: string): Source => ({ title, url, checkedAt: CHECKED });
 const c = (title: string, url: string): Source => ({ title, url, checkedAt: CHECKED, kind: 'community' });
@@ -50,22 +55,27 @@ const meta: RobRunArticle = {
   title: 'ROB RUN（ロブラン）の家の買い方｜値段・強化・共有・レイドの守り方',
   summary: '最初の家はトレーラー。区画を借りて置き、ヒューズで固める。7日のワイプで消える',
   description:
-    'ROB RUN（ロブラン）の家（拠点）の買い方を、区画の借り方から説明します。トレーラーと小さな家の値段・防御の点・ヒューズの枠の比較、ヒューズと警報での強化、仲間との共有、レイドの仕組みと守り方、ワイプで家がどうなるかまで。公式の情報と未確認の情報は分けて書いています。',
+    'ROB RUN（ロブラン）の家（拠点）の買い方を、区画の借り方から説明します。トレーラーとスモールハウスの値段・防御の点・ヒューズの枠の比較、ヒューズと警報での強化、仲間との共有、レイドの仕組みと守り方、ワイプで家がどうなるかまで。公式の情報と未確認の情報は分けて書いています。',
   publishedAt: CHECKED,
-  updatedAt: CHECKED,
-  status: 'draft',
-  sources: Object.values(SRC),
+  updatedAt: VERIFIED,
+  status: 'published',
+  gameVersion: VERSION,
+  image: `${IMG}/plot-sign.webp`,
+  ogImage: '/og/rob-run/house-cover.jpg',
+  /** ゲーム内で確かめた値の手がかりにしたファンのサイトは載せない。まだ確かめていない Exotic のヒューズの出典だけ残す */
+  sources: Object.values(SRC).filter((x) => x.kind !== 'community' || x === SRC.infoExotic),
 };
 
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';
 const h3 = 'mt-8 mb-2 text-base font-bold text-fog';
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-type Basis = 'official' | 'community' | 'unknown';
+type Basis = 'checked' | 'official' | 'community' | 'unknown';
 
 /** 値の札（ルール6）。確かめたら 'checked' を足す */
 function Tag({ b }: { b: Basis }) {
   const cls = 'inline-block shrink-0 whitespace-nowrap rounded-sm px-1.5 py-px text-[11px] leading-snug';
+  if (b === 'checked') return <span className={`${cls} border border-lamp bg-lamp text-night-deep`}>確認済み</span>;
   if (b === 'official') return <span className={`${cls} border border-lamp text-lamp`}>公式</span>;
   if (b === 'unknown') return <span className={`${cls} border border-line text-fog-mute`}>不明</span>;
   return <span className={`${cls} border border-dashed border-line-strong text-fog-mute`}>コミュニティ情報・未確認</span>;
@@ -80,12 +90,14 @@ function S({ s, children }: { s: Source; children: React.ReactNode }) {
   );
 }
 
-/** 運営者の画面が届くまでの枠（下書きの間だけ。公開の前に画像に差し替える） */
-function Pending({ what }: { what: string }) {
+/** 運営者のスクショ */
+function Shot({ src, alt, w = 1280, h = 720, caption }: { src: string; alt: string; w?: number; h?: number; caption?: string }) {
   return (
-    <div className="mt-3 flex aspect-[16/9] max-w-[640px] items-center justify-center rounded border-2 border-dashed border-line-strong p-4 text-center text-sm text-fog-mute">
-      撮影待ち: {what}
-    </div>
+    <figure className="mt-3">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`${IMG}/${src}.webp`} alt={alt} width={w} height={h} loading="lazy" className="w-full rounded border border-line" />
+      {caption && <figcaption className="mt-1.5 text-xs text-fog-mute">{caption}</figcaption>}
+    </figure>
   );
 }
 
@@ -99,30 +111,27 @@ function HouseTable() {
   const s = ST('small-house');
   const top = (x: { base: number; slots: number }) => x.base + x.slots * FUSES.legendary.points;
   const rows: { name: string; hint: string; v: [React.ReactNode, React.ReactNode]; b: Basis }[] = [
-    { name: '買う値段', hint: 'Black Market（Trade Laptop）で買う値段', v: [money(TRAILER.price), money(SMALL.price)], b: 'community' },
+    { name: '買う値段', hint: 'Black Market（Trade Laptop）で買う値段', v: [money(TRAILER.price), money(SMALL.price)], b: 'checked' },
     {
       name: '研究の費用',
       hint: 'Lenny のパソコンの Shipments で研究して、買えるようにする費用',
       v: [
         '無料',
-        <>
-          {money(SMALL.research)}
-          <span className="block font-sans text-xs text-fog-mute">$100,000 と書くサイトもある</span>
-        </>,
+        money(SMALL.research),
       ],
-      b: 'community',
+      b: 'checked',
     },
-    { name: '店のティア', hint: '売っている店の段階。ティア2はレベル2の地区の区画が要る', v: [`ティア${TRAILER.tier}`, `ティア${SMALL.tier}`], b: 'community' },
-    { name: '防御の点', hint: 'ヒューズが無いときの守り。デコーダーで0まで削られると入られる', v: [t.base, s.base], b: 'community' },
-    { name: 'ヒューズの枠', hint: 'ヒューズを差せる数。多いほど固くできる', v: [t.slots, s.slots], b: 'community' },
+    { name: '店のティア', hint: '売っている店の段階。ティア2はレベル2の地区の区画が要る', v: [`ティア${TRAILER.tier}`, `ティア${SMALL.tier}`], b: 'checked' },
+    { name: '防御の点', hint: 'ヒューズが無いときの守り。デコーダーで0まで削られると入られる', v: [t.base, s.base], b: 'checked' },
+    { name: 'ヒューズの枠', hint: 'ヒューズを差せる数。多いほど固くできる', v: [t.slots, s.slots], b: 'checked' },
     {
       name: 'いちばん固くしたとき',
       hint: `全部の枠にレジェンダリー（+${FUSES.legendary.points}）を差したときの守り（計算した値）`,
       v: [top(t), top(s)],
-      b: 'community',
+      b: 'checked',
     },
-    { name: '汚れた金の上限', hint: '洗浄デスクに入れておける洗う前のお金', v: ['$5,000,000', '$50,000,000'], b: 'community' },
-    { name: '紙幣カウンターの枠', hint: '洗うのを速める紙幣カウンターを置ける数', v: [1, 3], b: 'community' },
+    { name: '汚れた金の上限', hint: '洗浄デスクに入れておける洗う前のお金', v: ['$5,000,000', '$50,000,000'], b: 'checked' },
+    { name: '紙幣カウンターの枠', hint: '洗うのを速める紙幣カウンターを置ける数', v: [1, 3], b: 'checked' },
   ];
   return (
     <div className="mt-3 overflow-x-auto">
@@ -207,10 +216,9 @@ function UpgradeTables() {
         </table>
       </div>
       <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-fog-mute">
-        <Tag b="community" />
+        <Tag b="checked" />
         <span>
-          エピックとレジェンダリーは、研究の費用が買う値段より高く書かれています（
-          <S s={SRC.wikiDecoder}>robrun-wiki.com</S>）。ゲームの画面で確かめます。
+          {VERIFIED}・バージョン {VERSION}。エピックとレジェンダリーは、研究の費用のほうが買う値段より高くなっています。
         </span>
       </p>
       <p className="mt-3">
@@ -243,10 +251,10 @@ function UpgradeTables() {
         </table>
       </div>
       <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-fog-mute">
-        <Tag b="community" />
+        <Tag b="checked" />
         <span>
-          セキュリティパネルの警報の枠（3つ）に差します（<S s={SRC.wikiAlarm}>robrun-wiki.com</S>・
-          <S s={SRC.wikily}>wikily.gg</S>）。アンコモンの研究には刑期 {sh('location_alarm_1').jail} 年が要ります。
+          {VERIFIED}・バージョン {VERSION}。セキュリティパネルの警報の枠（3つ）に差します。アンコモンの研究には刑期 {sh('location_alarm_1').jail}{' '}
+          年が要ります。
         </span>
       </p>
 
@@ -276,8 +284,10 @@ function UpgradeTables() {
         </table>
       </div>
       <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-fog-mute">
-        <Tag b="community" />
-        <span>値はこのサイトのデコーダー計算と Shipments の費用のツールと同じものです。</span>
+        <Tag b="checked" />
+        <span>
+          {VERIFIED}・バージョン {VERSION}。値はこのサイトのデコーダー計算と Shipments の費用のツールと同じものです。
+        </span>
       </p>
       <p className="mt-3">
         公式は、フェンスは侵入を難しくするだけで完全には守れない（空を飛ぶ乗り物もある）、車でフェンスを越えても建物の中には入れない、と答えています（
@@ -297,13 +307,13 @@ function Body() {
         <p className="font-bold text-fog">先に答え</p>
         <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-line-strong">
           <li>家を置くには、入植地（Settlement）の区画を借ります。最初の家はトレーラーです。</li>
-          <li>次の家は小さな家（Small House）。豪邸（Mansion）はまだゲームに無く、ファイルから見つかっただけです。</li>
+          <li>次の家はスモールハウス（Small House）。豪邸（Mansion）はまだゲームに無く、ファイルから見つかっただけです。</li>
           <li>家はヒューズで固めます。デコーダーで防御の点を0まで削られると、一時的に中に入られます。</li>
           <li>7日ごとのワイプで、区画・家・現金は消えます。銀行口座のお金はワイプまで盗まれません。</li>
         </ul>
         <p className="mt-3 text-xs text-fog-mute">
-          {CHECKED} に、Kefir の公式のヘルプと Steam のお知らせ、ファンのサイトを読んで書きました。値ごとに「公式」と「コミュニティ情報・未確認」の札を付けています。
-          ゲーム内で確かめた値は、確かめた日付きで「確認済み」に変えていきます。
+          Kefir の公式のヘルプと Steam のお知らせを読み、値段・防御の点・枠の数などは運営者がゲーム内で確かめました（確認済み・{VERIFIED}・バージョン {VERSION}
+          ）。公式の説明から引いたところには「公式」と書いています。画像は自分のスクショで、名前と Windows の表示はぼかしています。
         </p>
       </div>
 
@@ -312,32 +322,43 @@ function Body() {
         家は、オーナーのいる入植地（Settlement）の空いた区画に置きます。区画の横にある看板で家賃を払うと、その区画が自分のものになります（
         <S s={SRC.helpPlot}>公式のヘルプ</S>）。レベル2・3の地区の区画を借りるには、Black Market で買う書類（土地の権利書）が要ります。
       </p>
-      <Pending what="区画の横の看板（家賃・書類の表示）" />
+      <Shot src="plot-sign" alt="砂漠の区画の FOR RENT の看板。LAND PLOT と Rent が出ている画面" caption="空いた区画の看板。近づくと LAND PLOT の Rent が出ます。" />
       <p className="mt-3">
         11月4日のアップデートで、ティア1の入植地と土地の家賃は、現金ではなく書類で払う形に変わりました（
-        <S s={SRC.newsFirst}>公式</S>）。「最初の区画は現金で払う」と書いているファンのサイトもありますが（
-        <S s={SRC.infoFaq}>robrun.info</S>）、古い情報の可能性があります。
+        <S s={SRC.newsFirst}>公式</S>）。Black Market の CONSTRUCTION には、家賃に使う RENT の書類（土地の権利書）が並んでいます。
       </p>
       <p className="mt-3">
-        区画を借りるとトレーラーを置けます。トレーラーは「最初の区画と一緒に無料でもらえる」（<S s={SRC.infoBase}>robrun.info</S>
-        ）という情報と、「Trade Laptop で {money(TRAILER.price)}」（<S s={SRC.infoTrailer}>同じサイトのアイテムのページ</S>・
-        <S s={SRC.wikiTrailer}>robrun-wiki.com</S>）という情報があり、食い違っています。
+        区画を借りるとトレーラーを置けます。トレーラーは Black Market の CONSTRUCTION で {money(TRAILER.price)} で売られていて、研究（UNLOCK）は要りません。
       </p>
       <p className="mt-3">
-        区画は1人1つまでで、新しい区画を借りると中身ごと引っ越しになります（<S s={SRC.infoFaq}>robrun.info</S>）。公式も、拠点はいつでも中身ごと引っ越せると書いています（
+        区画は1人1つまでで、新しい区画を借りると中身ごと引っ越しになります（確認済み・{VERIFIED}）。公式も、拠点はいつでも中身ごと引っ越せると書いています（
         <S s={SRC.newsBase}>公式・10月16日</S>）。区画を借りる前は、Lenny のモーテルで寝泊まりする段階です（<S s={SRC.newsPyramid}>公式・10月28日</S>）。
       </p>
 
-      <h2 className={h2}>家の値段と種類（トレーラーと小さな家の比較）</h2>
+      <h2 className={h2}>家の値段と種類（トレーラーとスモールハウスの比較）</h2>
       <HouseTable />
       <p className="mt-3 text-xs text-fog-mute">
-        出典: <S s={SRC.infoTrailer}>robrun.info「Trailer」</S>・<S s={SRC.infoSmall}>「Small House」</S>・
-        <S s={SRC.wikiDecoder}>robrun-wiki.com のデコーダー計算</S>。汚れた金の上限は 11月4日に上がったあとの値で、公式は「大きく上げた」とだけ書いています（
-        <S s={SRC.newsFirst}>公式</S>）。
+        どの値も運営者がゲーム内で確かめたものです（{VERIFIED}・バージョン {VERSION}）。いちばん固くしたときの守りは、防御の点＋ヒューズの枠×
+        {FUSES.legendary.points} で出した計算の値です。汚れた金の上限は 11月4日のアップデートで上がりました（<S s={SRC.newsFirst}>公式</S>）。
       </p>
-      <Pending what="Trade Laptop のトレーラーと小さな家の値段の画面" />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Shot
+          src="price-trailer"
+          alt="Black Market の CONSTRUCTION。TRAILER の札と $10.000 の値段"
+          w={1180}
+          h={850}
+          caption={`トレーラーは ${money(TRAILER.price)}。`}
+        />
+        <Shot
+          src="price-small-house"
+          alt="Black Market の CONSTRUCTION の LEVEL 2 ITEMS。SMALL HOUSE の札に PRICE $600.000、商品に UNLOCK: $200.000"
+          w={1180}
+          h={850}
+          caption={`スモールハウスは LEVEL 2 ITEMS にあり、研究 ${money(SMALL.research)}・値段 ${money(SMALL.price)}。`}
+        />
+      </div>
       <p className="mt-4">
-        小さな家の次の家として、豪邸（Mansion）がゲームのファイルから見つかっています。値段は $1,500,000 とされていますが、まだゲームに無く、Kefir も発表していません。詳しくは
+        スモールハウスの次の家として、豪邸（Mansion）がゲームのファイルから見つかっています。値段は $1,500,000 とされていますが、まだゲームに無く、Kefir も発表していません。詳しくは
         <Link href="/rob-run/news/mansion-crypto-farm-leak" className="mx-1 text-lamp underline">
           豪邸とクリプトファームのリーク情報
         </Link>
@@ -366,14 +387,27 @@ function Body() {
           で出せます。
         </li>
       </ul>
-      <Pending what="トレーラーと小さな家の中（洗浄デスク・ノートPC・作業台）" />
+      <Shot src="trailer-inside" alt="トレーラーの中。手前にベッドと棚、奥の窓の下に机がある" caption="トレーラーの中。" />
+      <Shot
+        src="small-house-inside"
+        alt="スモールハウスの中。奥に台所、右の机に札束が積まれている"
+        w={1198}
+        h={676}
+        caption="スモールハウスの中。トレーラーより部屋が広く、台所や奥の部屋があります。"
+      />
 
-      <h2 className={h2}>家を強化する（ヒューズ・警報・フェンス）</h2>
+      <h2 className={h2}>家を強化する（セキュリティのヒューズ・警報・フェンス）</h2>
       <p>
         家を守る手段は、セキュリティシステムにヒューズを差すことと、警報で仲間に襲撃を知らせることです（<S s={SRC.helpProtect}>公式のヘルプ</S>
         ）。建物ごとにセキュリティパネルがあり、その建物の防御の点は「もとの防御の点＋差したヒューズの点の合計」です。
       </p>
-      <Pending what="セキュリティパネル（防御の点・ヒューズの枠・警報の枠）" />
+      <Shot src="panel" alt="トレーラーの外壁に付いたセキュリティパネル。上に家と盾の印" caption="トレーラーの外壁のセキュリティパネル。" />
+      <Shot
+        src="security-system"
+        alt="SECURITY SYSTEM の画面。防御の点 8、Defense Improvement の9枠にヒューズが3つ、Special Modules の3枠に警報が1つ"
+        h={783}
+        caption="パネルを開いた画面。トレーラーのもとの防御 5 に、アンコモンのヒューズ3個（+1ずつ）で 8。下の Special Modules が警報の枠です。"
+      />
       <UpgradeTables />
 
       <h2 className={h2}>レイドの仕組みと守り方</h2>
@@ -382,9 +416,9 @@ function Body() {
         <S s={SRC.helpRaid}>公式のヘルプ</S>）。
       </p>
       <p className="mt-3">
-        たとえば小さな家の全部の枠にレジェンダリーのヒューズを差すと、防御の点は {smallTop} になります。これを破るには、レジェンダリーのデコーダー（1個で −{dl.points}）が{' '}
+        たとえばスモールハウスの全部の枠にレジェンダリーのヒューズを差すと、防御の点は {smallTop} になります。これを破るには、レジェンダリーのデコーダー（1個で −{dl.points}）が{' '}
         {Math.ceil(smallTop / dl.points)} 個要り、1個 {INSTALL_SECONDS} 秒で付けるので、1人で約 {Math.round((Math.ceil(smallTop / dl.points) * INSTALL_SECONDS) / 60)}{' '}
-        分かかる計算です（推定。値はコミュニティ情報）。ほかの組み合わせは
+        分かかる計算です（1人で付け続けたときの推定）。ほかの組み合わせは
         <Link href="/rob-run/tools/decoder" className="mx-1 text-lamp underline">
           デコーダー計算
         </Link>
@@ -404,16 +438,15 @@ function Body() {
           家を丸ごと消すには、とても珍しい拾うだけのアイテムが要ります。それを使われると、家具・建物・中の車まで取られます（<S s={SRC.newsFaq}>公式・10月2日</S>）。
         </li>
         <li>
-          突破されたあとのロックは7分、パネルの修理は7秒、という情報があります（<S s={SRC.wikily}>wikily.gg</S>・コミュニティ情報・未確認）。
+          突破されたあとのロックは7分、パネルの修理は7秒です（確認済み・{VERIFIED}）。
         </li>
       </ul>
 
       <h2 className={h2}>家を仲間と共有する</h2>
       <p>
-        パーティ（最大3人）の仲間は家に入れて、人ごとに権限を分けることはできない、とファンのサイトは書いています（<S s={SRC.infoFaq}>robrun.info</S>
-        ・コミュニティ情報・未確認）。公式の説明は見つかりませんでした。クランに家の権限が付くという情報も見つかっていません。クランに関係するのは、持ち主とクランに知らせるレジェンダリーの警報だけです。
+        パーティ（最大3人）を組んでいる仲間なら、家に自由に出入りできます（確認済み・{VERIFIED}）。人ごとに権限を分ける設定はありません。
+        クランの仲間に家の権限が付くかは、まだ確かめていません。クランに関係するのは、持ち主とクランに知らせるレジェンダリーの警報です。
       </p>
-      <Pending what="家の鍵・共有の画面（あれば）" />
 
       <h2 className={h2}>ワイプで家はどうなる</h2>
       <p>
@@ -425,10 +458,10 @@ function Body() {
         で確かめられます。
       </p>
 
-      <h2 className={h2}>運営者が家にお金を使った順番</h2>
-      <div className="rounded border-2 border-dashed border-line-strong p-4 text-sm text-fog-mute">
-        下書き: 運営者（そうし）が実際に小さな家まで進めた順番と、ヒューズ・警報・フェンスに何を買ったかを聞いてから書く。
-      </div>
+      <h2 className={h2}>運営者（そうし）が実際にプレイしてみての見解</h2>
+      <p>
+        トレーラーからスモールハウスにするまでは、特別な理由がない限りヒューズは買わなくていいと思います。スモールハウスにしたら、LV3にいくまでには紫ヒューズで満タンにしたいです（家に置くものや重要なものが少ない場合には、施設にヒューズを使うか、使わなくてよいです）。
+      </p>
     </>
   );
 }

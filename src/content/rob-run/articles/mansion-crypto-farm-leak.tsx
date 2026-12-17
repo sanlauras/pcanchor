@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { RobRunArticle, RobRunArticleModule } from '../articles';
 import type { Source } from '../facts';
 import { XPost } from '@/components/rob-run/XPost';
@@ -10,7 +11,7 @@ import { SHIPMENT_BY_ID, shipmentImage } from '../shipments';
  * - 値はどれも「コミュニティ情報・未確認」（CLAUDE.md ルール6）。各サイトのページで 2026-12-17 に読んだ。他サイトの文は写さない
  * - 画像は載せ直さない。見た目は元の投稿の X の公式の埋め込み（投稿の近くまで読み進めた人だけ読み込む。CLAUDE.md ルール8の例外・CONTEXT.md「リーク情報の記事」）
  * - アイテムの一覧などのデータには入れない。実装されたら、ゲーム内で確かめた中身に書き換える
- * - トレーラーと小さな家の値は、このサイトの既存のデータ（decoder.ts・shipments.ts。どちらも未確認）から読む
+ * - トレーラーとスモールハウスの値は、このサイトの既存のデータ（decoder.ts・shipments.ts。どちらも未確認）から読む
  */
 
 const CHECKED = '2026-12-17';
@@ -520,7 +521,7 @@ const COMPARE: CompareRow[] = [
 
 const HOUSES: { name: string; icon?: string }[] = [
   { name: 'トレーラー', icon: shipmentImage('home_1') },
-  { name: '小さな家', icon: shipmentImage('home_2') },
+  { name: 'スモールハウス', icon: shipmentImage('home_2') },
   { name: '豪邸' },
 ];
 
@@ -529,7 +530,7 @@ function HouseCompare() {
     <figure className="mt-5">
       <div className="overflow-x-auto rounded border border-line bg-night-soft">
         <table className="w-full border-collapse text-left text-xs sm:text-sm">
-          <caption className="sr-only">トレーラー・小さな家・豪邸の比べる表</caption>
+          <caption className="sr-only">トレーラー・スモールハウス・豪邸の比べる表</caption>
           <thead>
             <tr className="border-b border-line">
               <th className="px-3 py-3 align-bottom text-xs font-normal text-fog-mute">項目</th>
@@ -589,10 +590,10 @@ function HouseCompare() {
       </div>
       <figcaption className="mt-2 space-y-1 text-xs leading-relaxed text-fog-mute">
         <span className="block">
-          どの値も「コミュニティ情報・未確認」です。豪邸の列はゲームのファイルから出た値（出どころは下の図と表）。トレーラーと小さな家の列は、このサイトのデコーダー計算と Shipments の木と同じ値で、ゲーム内ではまだ確かめていません。
+          どの値も「コミュニティ情報・未確認」です。豪邸の列はゲームのファイルから出た値（出どころは下の図と表）。トレーラーとスモールハウスの列は、このサイトのデコーダー計算と Shipments の木と同じ値で、ゲーム内ではまだ確かめていません。
         </span>
         <span className="block">
-          トレーラーと小さな家の汚れた金の上限と洗浄を速める枠は robrun.info のアイテムのページ（2026-12-17 に読んだ）による。「不明」は、確かな値が見つからなかったもの。いちばん固くしたときの守りは、防御の点 + ヒューズの枠 × 5 で出した推定です。スマホの幅では項目の説明を省いています（説明は下の「この数字はどれくらい確か？」の図にもあります）。
+          トレーラーとスモールハウスの汚れた金の上限と洗浄を速める枠は robrun.info のアイテムのページ（2026-12-17 に読んだ）による。「不明」は、確かな値が見つからなかったもの。いちばん固くしたときの守りは、防御の点 + ヒューズの枠 × 5 で出した推定です。スマホの幅では項目の説明を省いています（説明は下の「この数字はどれくらい確か？」の図にもあります）。
         </span>
       </figcaption>
     </figure>
@@ -697,15 +698,19 @@ function Body() {
         note="ファイルから出した豪邸の画像の投稿。解析した本人かどうかは分かりません。"
       />
 
-      <h3 className={h3}>トレーラー・小さな家と比べると</h3>
+      <h3 className={h3}>トレーラー・スモールハウスと比べると</h3>
       <p>
-        値段は小さな家の2.5倍、ヒューズの枠は1.5倍ほどで、いちばん固くしたときの守りは小さな家の1.6倍になる計算です。汚れた金をいくらまで置けるかは、豪邸については確かな値がありません。
+        値段はスモールハウスの2.5倍、ヒューズの枠は1.5倍ほどで、いちばん固くしたときの守りはスモールハウスの1.6倍になる計算です。汚れた金をいくらまで置けるかは、豪邸については確かな値がありません。今あるトレーラーとスモールハウスの買い方・強化・守り方は、
+        <Link href="/rob-run/guides/house" className="mx-1 text-lamp underline">
+          家の買い方の記事
+        </Link>
+        にまとめています。
       </p>
       <HouseCompare />
 
       <h3 className={h3}>豪邸の中にある物</h3>
       <p>
-        トレーラー・小さな家の次の、3段目の家です。説明文には「警備が厚い広い豪邸」という意味の文が入っています。強盗先の建物「貴族の屋敷」（Aristocrat&apos;s Mansion）とは別物です。
+        トレーラー・スモールハウスの次の、3段目の家です。説明文には「警備が厚い広い豪邸」という意味の文が入っています。強盗先の建物「貴族の屋敷」（Aristocrat&apos;s Mansion）とは別物です。
       </p>
       <MansionRooms />
 

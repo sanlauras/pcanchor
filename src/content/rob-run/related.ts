@@ -15,7 +15,10 @@ type ArticleRef = { section: RobRunArticle['section']; slug: string };
 const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   '/rob-run/tools/collection': { pages: ['/rob-run/tools/scan', '/rob-run/items/valuables'] },
   '/rob-run/tools/scan': { pages: ['/rob-run/tools/collection', '/rob-run/items/valuables'] },
-  '/rob-run/tools/decoder': { pages: ['/rob-run/tools/keys', '/rob-run/tools/shipments'] },
+  '/rob-run/tools/decoder': {
+    pages: ['/rob-run/tools/keys', '/rob-run/tools/shipments'],
+    articles: [{ section: 'guides', slug: 'house' }],
+  },
   '/rob-run/tools/keys': { pages: ['/rob-run/tools/decoder', '/rob-run/items/valuables'] },
   '/rob-run/tools/shipments': {
     pages: ['/rob-run/items/weapons', '/rob-run/tools/grow'],

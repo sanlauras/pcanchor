@@ -237,7 +237,7 @@ export const SHIPMENTS: Shipment[] = [
   S('wall_3', 'Metal Fence', '鉄板フェンス', 'construction', 2, 'epic', 100000, 50000, 'wall_2'),
   S('defense_module_2', 'Electronic Fuse Epic', 'ヒューズ（エピック）', 'construction', 2, 'epic', 150000, 100000, 'defense_module_1'),
   S('helicopter_garage_1', 'Helipad', 'ヘリポート', 'construction', 2, 'legendary', 200000, 500000, 'car_garage_2'),
-  S('home_2', 'Small House', '小さな家', 'construction', 2, 'epic', 200000, 600000, 'home_1'),
+  S('home_2', 'Small House', 'スモールハウス', 'construction', 2, 'epic', 200000, 600000, 'home_1'),
   S('wall_4', 'Concrete Fence', 'コンクリート塀', 'construction', 3, 'legendary', 200000, 500000, 'wall_3'),
   S('defense_module_3', 'Electronic Fuse Legendary', 'ヒューズ（レジェンダリー）', 'construction', 3, 'legendary', 500000, 250000, 'defense_module_2'),
 ];

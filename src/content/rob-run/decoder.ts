@@ -24,7 +24,7 @@ export type Structure = {
 
 export const STRUCTURES: Structure[] = [
   { id: 'trailer', en: 'Trailer', ja: 'トレーラー', group: 'building', base: 5, slots: 9 },
-  { id: 'small-house', en: 'Small House', ja: '小さな家', group: 'building', base: 15, slots: 27 },
+  { id: 'small-house', en: 'Small House', ja: 'スモールハウス', group: 'building', base: 15, slots: 27 },
   { id: 'grow-room', en: 'Grow Room', ja: '栽培室', group: 'building', base: 5, slots: 9 },
   { id: 'chemical-laboratory', en: 'Chemical Laboratory', ja: '化学ラボ', group: 'building', base: 3, slots: 6 },
   { id: 'workshop', en: 'Workshop', ja: '作業場', group: 'building', base: 5, slots: 9 },

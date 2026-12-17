@@ -245,7 +245,7 @@ const CARDS = [
       tape: '値段（どれも未確認の値）',
       rows: [
         { name: 'トレーラー', sub: '今ある家', value: '$10,000', icon: 'public/rob-run/shipments/home_1.webp' },
-        { name: '小さな家', sub: '今ある家', value: '$600,000', icon: 'public/rob-run/shipments/home_2.webp' },
+        { name: 'スモールハウス', sub: '今ある家', value: '$600,000', icon: 'public/rob-run/shipments/home_2.webp' },
         { name: '豪邸', sub: 'リーク・未実装', value: '$1,500,000', leak: true },
         { name: 'クリプトファーム', sub: 'リーク・未実装', value: '$24,000', leak: true },
       ],

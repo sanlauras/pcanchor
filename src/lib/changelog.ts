@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-18',
+    title: 'ガイド「家の買い方」を追加',
+    body: 'トレーラーとスモールハウスの値段・防御の点・ヒューズの枠、セキュリティパネルの強化、レイドの仕組み、仲間との共有、ワイプで家がどうなるかを、運営者がゲーム内で確かめた画面と値でまとめました。サイト内の「小さな家」の呼び名を「スモールハウス」にそろえています。',
+    areas: ['/', '/rob-run/guides', '/rob-run/guides/house', '/rob-run/tools/decoder', '/rob-run/news/mansion-crypto-farm-leak'],
+  },
+  {
     date: '2026-12-17',
     title: '豪邸のリーク記事: トレーラーの汚れた金の上限と洗浄を速める枠を埋める',
     body: '比べる表で「不明」にしていたトレーラーの値を、ファンのサイトの値（$5,000,000・1枠、コミュニティ情報・未確認）で埋めました。',
@@ -31,7 +37,7 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-17',
     title: 'ニュース「豪邸とクリプトファームは未実装」',
-    body: 'ゲームのファイルから見つかった豪邸（Mansion）とクリプトファーム（Crypto Farm）の数字を、出どころと確かさを付けて並べました。どちらもまだゲームに無く、Kefir も発表していません。豪邸はトレーラー・小さな家と表で比べています。',
+    body: 'ゲームのファイルから見つかった豪邸（Mansion）とクリプトファーム（Crypto Farm）の数字を、出どころと確かさを付けて並べました。どちらもまだゲームに無く、Kefir も発表していません。豪邸はトレーラー・スモールハウスと表で比べています。',
     areas: ['/', '/rob-run/news', '/rob-run/news/mansion-crypto-farm-leak'],
   },
   {
