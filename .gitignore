@@ -49,6 +49,7 @@ assets/rob-run/change-server/
 assets/rob-run/solo-mode/
 assets/rob-run/guides/bank-account/
 assets/rob-run/guides/clan-war/
+assets/rob-run/guides/jammer/
 
 # Worker の手元用の秘密（2026-12-09）
 /workers/*/.dev.vars

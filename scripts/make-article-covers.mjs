@@ -56,6 +56,8 @@ const COVERS = {
   'bank-account': 'public/rob-run/guides/bank-account/counter.webp',
   // 記事「家の買い方」（運営者のスクショ・区画の看板。名前と Windows の表示はぼかし済み。2026-12-18）
   house: 'public/rob-run/guides/house/plot-sign.webp',
+  // 記事「ジャマーの入手方法と使い方」（運営者のスクショ・ロビーの Buletti を横長に切り抜いた表紙。2026-12-18）
+  jammer: 'public/rob-run/guides/jammer/hero.webp',
   'change-server': 'public/rob-run/guides/change-server/prison.webp',
   'solo-mode': 'public/rob-run/news/solo-mode/map-solo.webp',
   'weapon-picks': 'public/rob-run/guides/weapon-picks/black-market.webp',

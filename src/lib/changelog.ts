@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-18',
+    title: 'ガイド「ジャマーの入手場所と使い方」を追加',
+    body: 'グランドホテルのランボ（Buletti Soltempra）を盗むのに要るジャマーについて、公式に書かれていること、見つかった場所の報告、盗む手順、盗むと手に入るカギとスキンを、確かさの札と出典を付けてまとめました。鍵と金庫の地図の下からも、この記事に行けるようにしています。',
+    areas: ['/', '/rob-run/guides', '/rob-run/guides/jammer', '/rob-run/tools/keys'],
+  },
+  {
+    date: '2026-12-18',
     title: 'ガイド「家の買い方」を追加',
     body: 'トレーラーとスモールハウスの値段・防御の点・ヒューズの枠、セキュリティパネルの強化、レイドの仕組み、仲間との共有、ワイプで家がどうなるかを、運営者がゲーム内で確かめた画面と値でまとめました。サイト内の「小さな家」の呼び名を「スモールハウス」にそろえています。',
     areas: ['/', '/rob-run/guides', '/rob-run/guides/house', '/rob-run/tools/decoder', '/rob-run/news/mansion-crypto-farm-leak'],

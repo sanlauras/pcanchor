@@ -19,7 +19,11 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
     pages: ['/rob-run/tools/keys', '/rob-run/tools/shipments'],
     articles: [{ section: 'guides', slug: 'house' }],
   },
-  '/rob-run/tools/keys': { pages: ['/rob-run/tools/decoder', '/rob-run/items/valuables'] },
+  '/rob-run/tools/keys': {
+    pages: ['/rob-run/tools/decoder', '/rob-run/items/valuables'],
+    // グランドホテルの展示の車を盗む話（2026-12-18）
+    articles: [{ section: 'guides', slug: 'jammer' }],
+  },
   '/rob-run/tools/shipments': {
     pages: ['/rob-run/items/weapons', '/rob-run/tools/grow'],
     articles: [{ section: 'guides', slug: 'weapon-picks' }],
