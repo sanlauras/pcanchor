@@ -61,7 +61,7 @@ function Body() {
         the same patch, so the two now play quite differently.
       </p>
 
-      <h2 className={h2}>How to get into a SOLO city</h2>
+      <h2 id="how" className={h2}>How to get into a SOLO city</h2>
       <p>
         Pick a city on the global map (LOOTY BAY in the screenshot below) and a MIXED / SOLO toggle shows up above the
         city panel. Choose SOLO and hit ENTER (E) to load into a solo-only city.
@@ -103,7 +103,7 @@ function Body() {
         </div>
       </div>
 
-      <h2 className={h2}>SOLO vs MIXED</h2>
+      <h2 id="solo-vs-mixed" className={h2}>SOLO vs MIXED</h2>
       <table className="w-full max-w-[640px] border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-line text-xs text-fog-mute">
@@ -129,7 +129,7 @@ function Body() {
         I find once I&apos;ve put some time into it.
       </p>
 
-      <h2 className={h2}>Other changes in the same update</h2>
+      <h2 id="other-changes" className={h2}>Other changes in the same update</h2>
       <ul className="list-disc space-y-1.5 pl-5 marker:text-line-strong">
         {OTHERS.map((t) => (
           <li key={t}>{t}</li>

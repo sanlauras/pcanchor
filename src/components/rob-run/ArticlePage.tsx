@@ -6,11 +6,12 @@ import { findSection, sectionText } from '@/content/rob-run/sections';
 import { enDate, localePath, type Lang } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
 import { OPERATOR, SITE, absoluteUrl } from '@/lib/site';
+import { ArticleToc, collectHeadings } from './ArticleToc';
 import { RobRunCrumbs } from './RobRunCrumbs';
 
 /*
  * ROB RUN の記事のページ（2026-12-09・R2）。ガイドもニュースもこれを使う。
- * 並び: パンくず → 題名 → 日付と筆者 → 本文 → 出典と確認日。
+ * 並び: パンくず → 題名 → 日付と筆者 → 目次（本文の h2 から自動で作る。2026-12-18）→ 本文 → 出典と確認日。
  * 構造化データは Article と BreadcrumbList（中身はページに出している題名・日付・筆者だけ）。
  */
 
@@ -40,6 +41,7 @@ export function ArticlePage({ article, lang = 'ja' }: { article: RobRunArticleMo
   const sectionLabel = sectionText(section, lang).label;
   const url = absoluteUrl(localePath(lang, articleHref(m)));
   const d = (ymd: string) => (en ? enDate(ymd) : ymd);
+  const toc = collectHeadings(Body());
   const jsonLd = {
     '@type': 'Article',
     headline: m.title,
@@ -89,9 +91,10 @@ export function ArticlePage({ article, lang = 'ja' }: { article: RobRunArticleMo
             {en ? 'Draft (only shown in development)' : '下書きです（開発中だけ表示。公開のページには出ません）'}
           </p>
         )}
+        <ArticleToc items={toc} lang={lang} />
       </header>
 
-      <article className="pt-6 text-[15px] leading-[1.9] text-fog-dim">
+      <article className="pt-6 text-[15px] leading-[1.9] text-fog-dim [&_h2]:scroll-mt-28">
         <Body />
       </article>
 

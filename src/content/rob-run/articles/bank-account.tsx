@@ -86,7 +86,7 @@ function Body() {
         ）。自分とほかのプレイヤーの名前、チャット、Windows の表示はぼかしています。
       </p>
 
-      <h2 className={h2}>開く前にそろえる2つ</h2>
+      <h2 id="before" className={h2}>開く前にそろえる2つ</h2>
       <dl className="grid max-w-[560px] grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 text-sm">
         <dt className="font-mono text-lamp">$5,000</dt>
         <dd className="text-fog-dim">
@@ -103,7 +103,7 @@ function Body() {
         ）。クリミナルになったあとでシビリアンに戻る方法は、まだ確かめていません。
       </p>
 
-      <h2 className={h2}>口座を開く手順</h2>
+      <h2 id="steps" className={h2}>口座を開く手順</h2>
       <ol className="space-y-10">
         <Step n={1} title="地図で銀行を探す">
           <p>
@@ -147,7 +147,7 @@ function Body() {
         手順は運営者がゲーム内で確かめたものです（確認済み・{CHECKED}・バージョン {VERSION}）。
       </p>
 
-      <h2 className={h2}>口座ができたら</h2>
+      <h2 id="after" className={h2}>口座ができたら</h2>
       <p>
         家のロンダリングのデスク（LAUNDERING DESK）を開き、LAUNDERING のタブを見ると、下に BANK ACCOUNT
         の欄が出ています。洗い終わったお金は TRANSFER TO MY ACCOUNT を押すと、自分の口座に移ります。

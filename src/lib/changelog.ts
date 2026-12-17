@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-18',
+    title: 'ジャマーの記事に、実際にジャマーを見つけたプレイヤーの動画を追加',
+    body: '悪名レベル1でジャマーを見つけたという X の投稿を、記事の中で再生できるように X の公式の埋め込みで載せました。',
+    areas: ['/rob-run/guides/jammer'],
+  },
+  {
+    date: '2026-12-18',
     title: 'ガイド「ジャマーの入手場所と使い方」を追加',
     body: 'グランドホテルのランボ（Buletti Soltempra）を盗むのに要るジャマーについて、公式に書かれていること、見つかった場所の報告、盗む手順、盗むと手に入るカギとスキンを、確かさの札と出典を付けてまとめました。鍵と金庫の地図の下からも、この記事に行けるようにしています。',
     areas: ['/', '/rob-run/guides', '/rob-run/guides/jammer', '/rob-run/tools/keys'],

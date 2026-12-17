@@ -134,12 +134,12 @@ function Body() {
         この記事は、ドパガキよしぴさんの動画（2026年12月11日公開）で仕組みを知り、自分でも申請して戦ってみた内容をまとめたものです。自分で確かめた所と、動画で見ただけの所は、節ごとに札で分けています。
       </p>
 
-      <h2 className={h2}>大まかな流れ</h2>
+      <h2 id="flow" className={h2}>大まかな流れ</h2>
       <p>申請に使うのは、自分のお金ではなくクランの資金です。洗ったお金をクランに入れるところから始まります。</p>
       <Flow />
       <Basis level="verified">{VERIFIED_NOTE}</Basis>
 
-      <h2 className={h2}>まずクランの資金を用意する</h2>
+      <h2 id="funds" className={h2}>まずクランの資金を用意する</h2>
       <p>
         最初に、自分の銀行口座を開設しておく必要があります（開き方は
         <Link href="/rob-run/guides/bank-account" className="mx-1 text-lamp underline">
@@ -151,7 +151,7 @@ function Body() {
       <p className="mt-3">洗うのには時間がかかるので、申請したい日は先にデスクを回しておくと慌てずに済みます。</p>
       <Basis level="verified">{VERIFIED_NOTE}</Basis>
 
-      <h2 className={h2}>お店の前の看板から申請する</h2>
+      <h2 id="apply" className={h2}>お店の前の看板から申請する</h2>
       <ol className="space-y-10">
         <li className="border-l-2 border-lamp pl-4">
           <h3 className="font-bold text-fog">
@@ -235,7 +235,7 @@ function Body() {
       </p>
       <Basis level="verified">{VERIFIED_NOTE} 画面の値は {SHOT_DATE} のコンビニのもので、お店ごとに違います。</Basis>
 
-      <h2 className={h2}>戦いは小型なら3対3</h2>
+      <h2 id="fight" className={h2}>戦いは小型なら3対3</h2>
       <p>
         お店には小型・中型・大型があり、コンビニのような小型のお店は3対3で戦います。Sit-down
         までの残り時間が0になると攻められるようになるので、申請するのは、メンバーがそろう時間に残り時間が明けるときにしておくのが無難です。
@@ -260,7 +260,7 @@ function Body() {
       <p className="mt-3">中型と大型が何人対何人になるのかは、まだ確かめていません（不明）。</p>
       <Basis level="verified">{VERIFIED_NOTE} 中型・大型の人数は不明。</Basis>
 
-      <h2 className={h2}>取ったお店から入るお金</h2>
+      <h2 id="income" className={h2}>取ったお店から入るお金</h2>
       <p>
         取ったお店からは、3時間ごとにクランの資金へお金が入ります。お店の画面に出る金額は1時間あたり（Profit per hour）です。
       </p>
@@ -280,7 +280,7 @@ function Body() {
         公式のお知らせ「Global Map」（2026-09-24）・「Power Pyramid」（2026-10-28）。確認日 {CHECKED}。
       </Basis>
 
-      <h2 className={h2}>ソロでも申請はできる</h2>
+      <h2 id="solo" className={h2}>ソロでも申請はできる</h2>
       <p>
         クランはひとりでも作れて、ひとりのクランでもお店に申請できます。攻めてくるクランがいないあいだは、ソロでもお金を受け取り続けられます。
       </p>
@@ -290,13 +290,13 @@ function Body() {
       </p>
       <Basis level="community">出典: ドパガキよしぴさんの動画の 1:28〜1:56。確認日 {CHECKED}。</Basis>
 
-      <h2 className={h2}>クランそのものの決まり</h2>
+      <h2 id="clan-rules" className={h2}>クランそのものの決まり</h2>
       <p>
         1つのクランに入れるのは100人まで。クランはそのサーバーの中だけのもので、ワイプ（サーバーの区切り）の途中でも別のクランに移れます。公式は、サーバーをまたいだクランは今後変わるかもしれない、とも書いています。
       </p>
       <Basis level="official">公式のお知らせ「Frequently Asked Questions」（2026-10-02）。確認日 {CHECKED}。</Basis>
 
-      <h2 className={h2}>動画で実際の3対3が見られる</h2>
+      <h2 id="video" className={h2}>動画で実際の3対3が見られる</h2>
       <p>
         動画の
         <At t={257} label="4:17" />

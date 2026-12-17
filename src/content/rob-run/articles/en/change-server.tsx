@@ -107,7 +107,7 @@ function Body() {
         and chat are blurred.
       </p>
 
-      <h2 className={h2}>Step by step</h2>
+      <h2 id="steps" className={h2}>Step by step</h2>
       <ol className="space-y-10">
         <Step
           n={1}
@@ -165,7 +165,7 @@ function Body() {
       </ol>
       <p className="mt-6 text-xs text-fog-mute">Verified in-game: steps checked on Dec 9, 2026 (version 0.7.2.4073).</p>
 
-      <h2 className={h2}>What you lose and what you keep</h2>
+      <h2 id="lose-keep" className={h2}>What you lose and what you keep</h2>
       <p>
         Almost nothing comes with you. If you&apos;ve built a base or sunk a lot into Shipments on your current server, think
         it over before you go.
@@ -196,7 +196,7 @@ function Body() {
         is limited to 40 years in total, and the daily 40-year limit stays as it was.
       </p>
 
-      <h2 className={h2}>Joining your friends&apos; server</h2>
+      <h2 id="friends" className={h2}>Joining your friends&apos; server</h2>
       <p>
         The server list has a FRIENDS ONLINE column showing where your online friends are playing (official patch notes, Nov
         20, 2026). Tick Show only servers with friends at the top to filter the list down to those.
@@ -206,7 +206,7 @@ function Body() {
         list shows the region and your ping at the top.
       </p>
 
-      <h2 className={h2}>New servers and wipes</h2>
+      <h2 id="wipe" className={h2}>New servers and wipes</h2>
       <p>
         VETERANS needs 500+ years of jail time or $17.99+ spent in-game, plus a PC with TPM 2.0 and Secure Boot turned on
         (as shown on the screen). The

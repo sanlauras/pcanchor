@@ -63,7 +63,7 @@ function Body() {
         のほうはソロのボーナスが上がり、警察が増えたので、どちらに入るかで遊び方が変わります。
       </p>
 
-      <h2 className={h2}>SOLO の街への入り方</h2>
+      <h2 id="how" className={h2}>SOLO の街への入り方</h2>
       <p>
         全体の地図で街（下の画面では LOOTY BAY）を選ぶと、街のパネルの上に MIXED と SOLO の切り替えが出ます。SOLO
         を選んで ENTER（E キー）を押すと、ソロだけの街に入ります。
@@ -102,7 +102,7 @@ function Body() {
         </div>
       </div>
 
-      <h2 className={h2}>SOLO と MIXED の違い</h2>
+      <h2 id="solo-vs-mixed" className={h2}>SOLO と MIXED の違い</h2>
       <table className="w-full max-w-[640px] border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-line text-xs text-fog-mute">
@@ -126,7 +126,7 @@ function Body() {
         SOLO は警察が少ない代わりにボーナスが無く、MIXED はレベル5から始められる代わりに警察が多く、パーティーとも鉢合わせします。ソロで遊ぶ人にとっては、どちらが稼ぎやすいかはまだ分かりません。遊んでみて分かったことは、この記事に足していきます。
       </p>
 
-      <h2 className={h2}>同じアップデートで変わったこと</h2>
+      <h2 id="other-changes" className={h2}>同じアップデートで変わったこと</h2>
       <ul className="list-disc space-y-1.5 pl-5 marker:text-line-strong">
         {OTHERS.map((t) => (
           <li key={t}>{t}</li>

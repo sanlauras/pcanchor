@@ -3,6 +3,7 @@ import type { RobRunArticle, RobRunArticleModule } from '../articles';
 import type { Source } from '../facts';
 import { SHIPMENT_BY_ID, shipmentImage } from '../shipments';
 import { ITEM_IMAGE_CREDIT, itemImage } from '../collections';
+import { XPost } from '@/components/rob-run/XPost';
 
 /*
  * ガイド「ジャマー（Jammer）の入手方法と使い方」（2026-12-18 に下書き）。
@@ -19,7 +20,10 @@ import { ITEM_IMAGE_CREDIT, itemImage } from '../collections';
  *   （ロブラン ジャマー／入手場所／どこ／ランボ・ランボルギーニ／盗み方／グランドホテル／スキン）を題名・説明・見出しに入れた。
  *   よくある質問の節と FAQPage の構造化データ（ページに出している問いと答えだけ）、共有画像（make-article-covers.mjs）を足した。
  *   銀行の金庫室から出た報告と、ゲーム内の説明文（timesaver.gg が書き写したもの）を入手場所の手がかりに足した（どれも未確認）
+ * - 2026-12-18 公開。同日、実際にジャマーを見つけたプレイヤー（X の @ColttGG・12-15 の動画）の投稿を、X の公式の埋め込み（XPost）で足した。
+ *   ユーザー決定で、埋め込みの例外（CLAUDE.md ルール8）をゲームの実際の様子を見せるプレイヤーの投稿にも広げた。動画は保存して載せ直さない
  */
+const X_COLT = 'https://x.com/ColttGG/status/2132735404822433861';
 
 const CHECKED = '2026-12-18';
 /** 運営者がゲーム内で撮った日とバージョン */
@@ -55,6 +59,7 @@ const SRC = {
   deputy: c('Gaming Deputy「Rob Run: obtenir un jammer」（2026-11-20）', 'https://www.gamingdeputy.com/france/rob-run-obtenir-jammer/'),
   wiki: c('robrun-wiki.com「Jammer」（robrun.info のデータから）', 'https://robrun-wiki.com/en/wiki/gadgets/jammer/'),
   timesaver: c('timesaver.gg「ROB RUN Lambo Heist」（2026-12-08 更新）', 'https://timesaver.gg/blog/rob-run-lambo-heist'),
+  colt: c('X の @ColttGG の投稿（2026-12-15・ジャマーを見つけた動画）', X_COLT),
 } satisfies Record<string, Source>;
 
 const meta: RobRunArticle = {
@@ -349,7 +354,9 @@ function Faq() {
   };
   return (
     <>
-      <h2 className={h2}>よくある質問</h2>
+      <h2 id="faq" className={h2}>
+        よくある質問
+      </h2>
       <dl className="space-y-4">
         {FAQ.map((f) => (
           <div key={f.q}>
@@ -405,7 +412,12 @@ function Body() {
         <p className="font-bold text-fog">先に答え</p>
         <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-line-strong">
           <li>ジャマー（Jammer）は、グランドホテルに展示された Buletti Soltempra を盗むための道具です。これは Kefir が公式に書いています。</li>
-          <li>店では買えず、拾うしかない、とされています。見つかった報告が多いのは Looty Bay の銀行の金庫室の金庫です。確率は分かっていません。</li>
+          <li>
+            店では買えず、拾うしかない、とされています。見つかった報告が多いのは Looty Bay の銀行の金庫室の金庫です。確率は分かっていません。
+            <a href="#video" className="ml-1 text-lamp underline">
+              実際に見つけた人の動画を見る
+            </a>
+          </li>
           <li>
             ロビーの操作盤に付けて約1分守り切ると、ランボ（Buletti）のカギとスキンが手に入る、とされています。市内全体に知らされるので、警官が集まってきます。
           </li>
@@ -417,7 +429,9 @@ function Body() {
         </p>
       </div>
 
-      <h2 className={h2}>ジャマーとは（何に使うアイテムか）</h2>
+      <h2 id="about" className={h2}>
+        ジャマーとは（何に使うアイテムか）
+      </h2>
       <div className="mb-4 flex items-center gap-4">
         <div className="loot-mat rounded-sm border border-line p-2" data-rarity="exotic">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -443,7 +457,9 @@ function Body() {
       </p>
       <FactTable />
 
-      <h2 className={h2}>ジャマーの入手場所（どこで手に入る？）</h2>
+      <h2 id="where" className={h2}>
+        ジャマーの入手場所（どこで手に入る？）
+      </h2>
       <p>
         ジャマーを売っている店は見つかっていません。Black Market の品物にも、Lenny のパソコンの Shipments（研究）の木にも無く、このサイトの
         <Link href="/rob-run/tools/shipments" className="mx-1 text-lamp underline">
@@ -482,7 +498,23 @@ function Body() {
         <S s={SRC.gamesgg}>games.gg</S>・<S s={SRC.tpose}>T-Pose Gaming</S>）。
       </p>
 
-      <h2 className={h2}>グランドホテルでランボ（Buletti）を盗む手順</h2>
+      <h2 id="video" className={h2}>
+        実際にジャマーを出した人の動画
+      </h2>
+      <p>
+        Colt（@ColttGG）さんは
+        12月15日に、銀行で相手を返り討ちにしたあとジャマーをもう1つ見つけた、悪名はレベル1だった、と投稿しています（コミュニティ情報・未確認）。悪名が低くても出ることはある、という例です。
+      </p>
+      <XPost
+        url={X_COLT}
+        author="@ColttGG"
+        date="2026-12-15"
+        note="ジャマーを見つけたときの動画。X の公式の埋め込みで、再生は X から読み込みます。"
+      />
+
+      <h2 id="steal" className={h2}>
+        グランドホテルでランボ（Buletti）を盗む手順
+      </h2>
       <Steps />
       <Shot
         src="console"
@@ -496,7 +528,9 @@ function Body() {
         ）。手配度（ウォンテッドのレベル）がいくつ上がるかは不明です。
       </p>
 
-      <h2 className={h2}>盗むと手に入るもの（Buletti のカギとスキン）</h2>
+      <h2 id="reward" className={h2}>
+        盗むと手に入るもの（Buletti のカギとスキン）
+      </h2>
       <p>
         盗みに成功すると、Buletti Soltempra のカギ（2×2）がバッグに入ります。このカギが Buletti そのもので、売ると {money(4000000)} とされています（
         <S s={SRC.gamesgg}>games.gg</S>・コミュニティ情報・未確認）。
@@ -525,7 +559,9 @@ function Body() {
 
       <Faq />
 
-      <h2 className={h2}>分かっていないこと</h2>
+      <h2 id="unknown" className={h2}>
+        分かっていないこと
+      </h2>
       <p>
         ジャマーがどの入れ物から、どれくらいの確率で出るか。使うとなくなるか。盗んだあとの手配度。塗装が本当にワイプのあとも残るか。この4つは、どのサイトにも確かな答えがありませんでした。ゲーム内で確かめたら、この記事に書き足します。
       </p>

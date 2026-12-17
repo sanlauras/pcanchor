@@ -690,7 +690,7 @@ function Body() {
         も発表していません。この記事の数字は、ファンのサイトがゲームのファイルから取り出したものです。出るかどうか・いつ出るかは分からず、出るときには変わっているかもしれません。このサイトは自分ではファイルを解析しておらず、どの値もゲーム内で確かめていません。
       </p>
 
-      <h2 className={h2}>豪邸（Mansion）</h2>
+      <h2 id="mansion" className={h2}>豪邸（Mansion）</h2>
       <XPost
         url={X_MANSION}
         author="@robrunleaks"
@@ -720,7 +720,7 @@ function Body() {
         <ValueTable caption="豪邸の値と出どころ" rows={MANSION_ROWS} />
       </MoreTable>
 
-      <h2 className={h2}>クリプトファーム（Crypto Farm）</h2>
+      <h2 id="crypto-farm" className={h2}>クリプトファーム（Crypto Farm）</h2>
       <XPost
         url={X_CRYPTO}
         author="@robrunleaks"
@@ -744,13 +744,13 @@ function Body() {
         いちばん知りたい「1時間でいくら稼げるか」は、どのサイトも出せていません。採掘の速さがファイルに無いうえ、作業台と部品の値段は仮の値らしく、研究（Shipments）にいくらかかるかも出ていません。ウォレットが売るだけの品なのか、ほかに使い道があるのかも分かりません。今の段階で「稼げる」「元が取れる」と書いているページがあっても、計算の元になる値がそろっていないことは覚えておいてください。
       </p>
 
-      <h2 className={h2}>どこから出た話か</h2>
+      <h2 id="source" className={h2}>どこから出た話か</h2>
       <p>
         12月の頭から、X やファンのサイトで「豪邸が来る」「クリプトの採掘が来る」という話が出回っています。出どころをたどると、どれも同じ数件のファイルの取り出しに行き着きます。
       </p>
       <Timeline />
 
-      <h2 className={h2}>実装されたら</h2>
+      <h2 id="when-added" className={h2}>実装されたら</h2>
       <p>
         出たら、値段・枠の数・汚れた金の上限・採掘の速さをゲーム内で確かめて、この記事を書き換えます。確かめた値には確認日とバージョンを付け、リークの値と違っていたらそれも残します。
       </p>
