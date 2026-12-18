@@ -14,6 +14,12 @@ const UPDATE_1210 = {
   checkedAt: CHECKED,
 };
 
+const HOTFIX_1211 = {
+  title: 'Official post: "Hotfix" (Dec 11, 2026)',
+  url: 'https://store.steampowered.com/news/app/4262460/view/1851729137119017',
+  checkedAt: '2026-12-18',
+};
+
 const meta: RobRunArticle = {
   slug: 'solo-mode',
   section: 'news',
@@ -22,9 +28,9 @@ const meta: RobRunArticle = {
   description:
     "The December 10, 2026 ROB RUN update added SOLO, a temporary city mode that only solo players can join. How to get in, how it differs from MIXED (cop count, solo bonus), and the other changes in the same patch.",
   publishedAt: CHECKED,
-  updatedAt: CHECKED,
+  updatedAt: '2026-12-18',
   status: 'published',
-  sources: [UPDATE_1210],
+  sources: [UPDATE_1210, HOTFIX_1211],
   gameVersion: '0.7.2.4074',
   image: '/rob-run/news/solo-mode/map-solo.webp',
   ogImage: '/og/rob-run/solo-mode-cover.jpg',
@@ -36,12 +42,12 @@ const IMG = '/rob-run/news/solo-mode';
 const DIFF: { what: string; solo: string; mixed: string }[] = [
   { what: 'Who can join', solo: 'Solo players only, no parties', mixed: 'Anyone, solo or in a party' },
   { what: 'Solo bonus', solo: 'None', mixed: 'Going in solo starts you at Notoriety level 5' },
-  { what: 'Cops in the city', solo: '3', mixed: '5' },
+  { what: 'Cops in the city', solo: '3', mixed: "4 (went up to 5 on Dec 10, back to 4 in the Dec 11 hotfix)" },
 ];
 
 const OTHERS = [
   'Going into MIXED solo now gives a bigger bonus: you start at Notoriety level 5 straight away.',
-  'MIXED cities now have five cops.',
+  'MIXED cities went up to five cops. The Dec 11 hotfix put it back to four the next day.',
   'Cops take 2 seconds longer to refill their gear.',
   'Cops carry fewer flashbangs.',
   'Most Wanted takes more to trigger. Killing three NPCs still gets you there fast, but you can now kill more peaceful players before it kicks in.',
@@ -57,8 +63,8 @@ function Body() {
         it plays out and may change it or switch it off later.
       </p>
       <p className="mt-3">
-        If you play solo you can still pick MIXED, the city anyone can join. MIXED got a bigger solo bonus and more cops in
-        the same patch, so the two now play quite differently.
+        If you play solo you can still pick MIXED, the city anyone can join. MIXED got a bigger solo bonus in the same
+        patch, so the two now play quite differently.
       </p>
 
       <h2 id="how" className={h2}>How to get into a SOLO city</h2>
@@ -122,7 +128,7 @@ function Body() {
           ))}
         </tbody>
       </table>
-      <p className="mt-2 text-xs text-fog-mute">Official: from Kefir&apos;s Dec 10, 2026 post.</p>
+      <p className="mt-2 text-xs text-fog-mute">Official: from Kefir&apos;s Dec 10, 2026 post and the Dec 11 hotfix (cop count).</p>
       <p className="mt-4">
         SOLO trades the bonus for fewer cops. MIXED gets you to level 5 from the start, but with more cops around and
         parties to run into. Which one actually pays better for solo players is still an open question. I&apos;ll add what

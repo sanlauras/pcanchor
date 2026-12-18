@@ -12,6 +12,9 @@ import { SHIPMENT_BY_ID, shipmentImage } from '../shipments';
  * - 2026-12-18: 運営者がゲーム内で記事の値と説明をすべて確かめた（確認済み・バージョン 0.7.3.4079）。
  *   パーティの仲間なら家に自由に出入りできることも確かめた。画像は運営者のスクショ（scripts/make-house-shots.mjs でぼかした）
  * - 手がかりの一覧: side-session-notes の house-guide-sources-2026-12-17.md
+ * - 2026-12-18: クリスマスのアップデート（公式「Update」2026-12-18）に合わせ、Eviction Right の物々交換・レイドブロック中の自首・
+ *   電気の流れる有刺鉄線・コンクリート塀をバンから越えられなくなったこと（運営者が 0.7.4.4083 で確かめた）を足した。
+ *   くわしくはニュース記事 /rob-run/news/christmas-update
  */
 
 const CHECKED = '2026-12-17';
@@ -38,6 +41,7 @@ const SRC = {
   newsFirst: o('Steam のお知らせ「First Changes & Server Schedule」（2026-11-04）', `${NEWS}1848557880479055`),
   newsFaq2: o('Steam のお知らせ「FAQ」（2026-11-13）', `${NEWS}1849192144187218`),
   newsDec1: o('Steam のお知らせ（2026-12-01 のアップデート）', `${NEWS}1850460853003599`),
+  newsXmas: { ...o('Steam のお知らせ「Update」（2026-12-18）', `${NEWS}1852363463737177`), checkedAt: VERIFIED },
   infoBase: c('robrun.info「Base」', 'https://robrun.info/mechanics/base/'),
   infoTrailer: c('robrun.info「Trailer」', 'https://robrun.info/en/items/home_1/'),
   infoSmall: c('robrun.info「Small House」', 'https://robrun.info/en/items/home_2/'),
@@ -293,6 +297,20 @@ function UpgradeTables() {
         公式は、フェンスは侵入を難しくするだけで完全には守れない（空を飛ぶ乗り物もある）、車でフェンスを越えても建物の中には入れない、と答えています（
         <S s={SRC.newsFaq2}>公式・11月13日</S>）。
       </p>
+      <p className="mt-3">
+        12月18日のアップデートで、フェンスに付ける「Electrified Barbed Wire」（電気の流れる有刺鉄線）が加わりました。フェンスのセキュリティパネルの Special
+        Modules の、警報の3つの枠の下にある枠に差すと、塀の上に有刺鉄線が張られます。乗り越えようとした人はダメージを受けて遅くなり、持ち主でも触れると気絶することがあります。
+      </p>
+      <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-fog-mute">
+        <Tag b="checked" />
+        <span>
+          2026-12-18・バージョン 0.7.4.4083。LV3 のコンクリート塀は、これまでバンの屋根からジャンプすれば越えられましたが、アップデートの後は越えられなくなっていました。付け方の画面と、乗り越えようとした動画は
+          <Link href="/rob-run/news/christmas-update#barbed-wire" className="mx-1 text-lamp underline">
+            クリスマスのアップデートの記事
+          </Link>
+          にあります。
+        </span>
+      </p>
     </>
   );
 }
@@ -435,7 +453,13 @@ function Body() {
           ）。洗う前のお金を家に貯めすぎないのが、いちばん分かりやすい守り方です。
         </li>
         <li>
-          家を丸ごと消すには、とても珍しい拾うだけのアイテムが要ります。それを使われると、家具・建物・中の車まで取られます（<S s={SRC.newsFaq}>公式・10月2日</S>）。
+          家を丸ごと消すには、とても珍しいアイテムが要り、それを使われると家具・建物・中の車まで取られる、と公式は答えていました（<S s={SRC.newsFaq}>公式・10月2日</S>
+          ）。12月18日のアップデートで、家を丸ごと奪える Eviction Right が、また物々交換で手に入るようになりました。交換に要るデコーダーは前より多く、立ち退きにかかる時間も長くなっています。どちらも何個・何分かは公式に書かれていません（
+          <S s={SRC.newsXmas}>公式・12月18日</S>）。
+        </li>
+        <li>
+          家にレイドブロックがかかっている間に自首すると、家の中身が戦利品として落ちることがあり、その値打ちは刑期に数えられません。レイドブロックの間は、値打ちのある持ち物を壊すこともできません（
+          <S s={SRC.newsXmas}>公式・12月18日</S>）。
         </li>
         <li>
           突破されたあとのロックは7分、パネルの修理は7秒です（確認済み・{VERIFIED}）。
