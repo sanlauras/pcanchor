@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { pageMetadata } from '@/lib/seo';
 import { OPERATOR, SITE } from '@/lib/site';
@@ -38,8 +39,17 @@ export default function AboutEn() {
             <p className="text-base font-bold text-fog">{OPERATOR.name}</p>
             <p className="mt-2">
               I&apos;ve been playing shooters since elementary school, so a bit over ten years now. Fortnite and VALORANT
-              are my favorites, and lately I&apos;m hooked on ROB RUN, with more than 300 hours in the first month. I play
-              plenty of other stuff too, Minecraft and Apex Legends among them.
+              are my favorites, and I play plenty of other stuff too, Minecraft and Apex Legends among them.
+            </p>
+            <p className="mt-3">
+              ROB RUN is where most of my time goes right now: 418.3 hours on Steam as of December 19, 2026. I mostly run
+              the KL-545 (AK) and the SR Reaper (ASVAL), plus grenades. After this many years of shooters I&apos;m pretty
+              confident in gunfights, so a lot of my money comes from fighting other players rather than avoiding them.
+              More on loadouts in the{' '}
+              <Link href="/en/rob-run/guides/weapon-picks" className="text-lamp underline">
+                weapon guide
+              </Link>
+              .
             </p>
           </div>
         </section>

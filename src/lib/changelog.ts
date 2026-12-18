@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-19',
+    title: 'このサイトについての運営者の紹介に、ROB RUN の遊び方を追加',
+    body: 'ROB RUN のプレイ時間（418.3時間）、よく使う武器（AK・ASVAL・グレネード）、ファイトで稼ぐ遊び方を足しました。英語版の About も同じです。',
+    areas: ['/about', '/en/about'],
+  },
+  {
+    date: '2026-12-19',
     title: '英語版の記事を7本追加',
     body: '武器の選び方・クラン戦・銀行口座・家・ジャマー・豪邸とクリプトファームのリーク・VIP パスのリークに英語版を足しました。日本語の訳ではなく、英語のプレイヤー向けに書き直したものです。数字と札は日本語の記事と同じです。',
     areas: ['/en/rob-run/guides', '/en/rob-run/news'],

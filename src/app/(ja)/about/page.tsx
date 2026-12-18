@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 /*
  * 2026-12-03（R1）に ROB RUN のサイト向けに書き直した。
- * 運営者の紹介は、ユーザー本人から聞いた事実だけ（2026-09-27 の文のまま）。ROB RUN の遊び方などは聞いてから足す。
+ * 運営者の紹介は、ユーザー本人から聞いた事実だけ（2026-09-27 の文のまま）。ROB RUN のプレイ時間・よく使う武器・遊び方は 2026-12-19 に本人から聞いて足した（300時間の文はこれに置き換えた）。
  * 旧コンテンツ（PC・fps）の節と実測環境は、2026-12-16 に旧ページを消したので外した。
  */
 
@@ -42,8 +42,15 @@ export default function AboutPage() {
             <p className="text-base font-bold text-fog">{OPERATOR.name}</p>
             <p className="mt-2">
               {'小学生のころから FPS を遊んでいて、もう10年以上になります。好きな FPS / TPS は Fortnite と VALORANT。'}
-              {'最近は ROB RUN にも大はまり中で、1か月で300時間以上遊んでいます。'}
               {'ほかにもマインクラフトや Apex Legends など、いろいろなゲームを遊んでいます。'}
+            </p>
+            <p className="mt-3">
+              ROB RUN のプレイ時間は 418.3 時間（2026年12月19日、Steam の表示）。よく使うのは KL-545（AK）と SR
+              Reaper（ASVAL）、それにグレネードです。FPS を長くやってきたので撃ち合いには自信があり、お金もほかのプレイヤーとのファイトで稼ぐことが多いです。武器の選び方は
+              <Link href="/rob-run/guides/weapon-picks" className="text-lamp underline">
+                武器の記事
+              </Link>
+              に書いています。
             </p>
           </div>
         </section>
