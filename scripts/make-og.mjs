@@ -252,22 +252,16 @@ const CARDS = [
     },
   },
   {
-    // ニュース「有料の VIP パスのリーク」（2026-12-18）。リーク画像は無いので、右は自前の表だけ。
-    // 値は記事と同じ robrundb の Coming soon の値（どれもコミュニティ情報・未確認）
+    // ニュース「有料の VIP パスのリーク」（2026-12-18）
     id: 'vip-pass-leak',
     kind: 'ニュース',
     name: '有料の\nVIP パスは\n未実装',
     note: 'ゲームのファイルから出た効果と値段。\nKefir は発表していない',
     bg: 'heli',
-    compare: {
-      tape: '効果と値段（どれも未確認）',
-      rows: [
-        { name: '洗浄の速さ', sub: 'VIP の間', value: '+50%', leak: true },
-        { name: '警官の報酬', sub: 'VIP の間', value: '+15%', leak: true },
-        { name: '1日', sub: 'B-Coins', value: '100', leak: true },
-        { name: '30日', sub: 'B-Coins', value: '2,500', leak: true },
-      ],
-    },
+    // 右は YouTube の Nowhere さんの動画の画像（robrundb のページを写したもの）。2026-12-18 に運営者が Nowhere さんから許可を得た。
+    // CLAUDE.md ルール8（画像は自前だけ）の例外で、範囲はこの記事の共有画像だけ
+    ui: [[0, 0, 612, 656], 500],
+    uiTape: '画像: Nowhere（許可を得て使用）',
   },
 ];
 
@@ -363,7 +357,7 @@ async function card(c, fonts) {
     const [crop, w] = c.ui;
     const hgt = Math.round((w * (crop[3] - crop[1])) / (crop[2] - crop[0]));
     const src = await dataUri(join(ROOT, `public/og/rob-run/ui/${c.id}.png`), { crop, width: w * 2 });
-    layers.push(panel('ui', w, hgt, h('img', { key: 'shot', src, width: w - 4, height: hgt - 4 }), '実際の画面'));
+    layers.push(panel('ui', w, hgt, h('img', { key: 'shot', src, width: w - 4, height: hgt - 4 }), c.uiTape ?? '実際の画面'));
   }
   if (c.tiles) {
     const tw = 330;

@@ -46,8 +46,11 @@ const meta: RobRunArticle = {
   status: 'published',
   /** 一覧の表紙。リーク画像は無いので、共有画像の表を切り抜いたもの（node scripts/make-article-covers.mjs vip-pass-leak） */
   image: '/rob-run/news/vip-pass-leak/cover.webp',
-  /** 共有画像。自前の効果と値段の表（scripts/make-og.mjs の CARDS） */
-  ogImage: '/og/rob-run/vip-pass-leak.jpg',
+  /**
+   * 共有画像（scripts/make-og.mjs の CARDS）。右は YouTube の Nowhere さんの動画の画像で、2026-12-18 に運営者が許可を得た
+   * （CLAUDE.md ルール8の例外。範囲はこの記事の共有画像だけ）。?v=2 は、最初の自前の表の画像から変えたため SNS に読み直させる印
+   */
+  ogImage: '/og/rob-run/vip-pass-leak.jpg?v=2',
   sources: [SRC.helpPurchase, SRC.steamNews, SRC.video, SRC.dbSoon, SRC.citySecrets],
 };
 
@@ -239,6 +242,7 @@ function Body() {
         </Link>
         にあります。
       </p>
+      <p className="mt-8 text-xs text-fog-mute">共有画像の中の画像: Nowhere（YouTube・許可を得て使用）</p>
     </>
   );
 }

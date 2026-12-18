@@ -15,8 +15,12 @@ import sharp from 'sharp';
  * リーク画像は使えない（CLAUDE.md ルール8）ので、共有画像（scripts/make-og.mjs が作る）の右の値段の表だけを切り抜き、
  * トップの写真（運営者のスクショ）を暗くした 1280×720 の地の真ん中に置く。題名は一覧のカードの横に出るので入れない
  */
-/** 共有画像の札の幅（px）。札の文字の長さで変わる。ニュース「有料の VIP パスのリーク」（2026-12-18）も同じ作り */
-const LEAK_TAPE_WIDTH = { 'mansion-crypto-farm-leak': 223, 'vip-pass-leak': 239 };
+/**
+ * 共有画像の札の幅（px）。札の文字の長さで変わる。
+ * ニュース「有料の VIP パスのリーク」の表紙（public/rob-run/news/vip-pass-leak/cover.webp）も 12-18 にこの作り（札の幅 239）で作ったが、
+ * 同じ日に共有画像を Nowhere さんの画像に変えたので、もう作り直せない。表紙はそのまま使う
+ */
+const LEAK_TAPE_WIDTH = { 'mansion-crypto-farm-leak': 223 };
 const leakSlug = process.argv[2];
 if (leakSlug in LEAK_TAPE_WIDTH) {
   const CW = 1280;
