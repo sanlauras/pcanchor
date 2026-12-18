@@ -13,6 +13,13 @@ import { article as christmasUpdate } from './articles/christmas-update';
 import { article as changeServerEn } from './articles/en/change-server';
 import { article as soloModeEn } from './articles/en/solo-mode';
 import { article as christmasUpdateEn } from './articles/en/christmas-update';
+import { article as weaponPicksEn } from './articles/en/weapon-picks';
+import { article as clanWarEn } from './articles/en/clan-war';
+import { article as bankAccountEn } from './articles/en/bank-account';
+import { article as houseEn } from './articles/en/house';
+import { article as jammerEn } from './articles/en/jammer';
+import { article as mansionCryptoFarmLeakEn } from './articles/en/mansion-crypto-farm-leak';
+import { article as vipPassLeakEn } from './articles/en/vip-pass-leak';
 
 /**
  * ROB RUN の記事の一覧（2026-12-03 に型だけ、2026-12-09 に記事の仕組み・R2）。
@@ -78,7 +85,18 @@ export const ROB_RUN_ARTICLES: RobRunArticle[] = ROB_RUN_ARTICLE_MODULES.map((a)
  * 日本語の記事の訳ではなく、英語のプレイヤー向けに書き直したもの。出典と画像は日本語の記事と同じものを使う。
  * 英語版は検索に載せないので、サイトマップには入れない。
  */
-const ALL_EN: RobRunArticleModule[] = [changeServerEn, soloModeEn, christmasUpdateEn];
+const ALL_EN: RobRunArticleModule[] = [
+  changeServerEn,
+  soloModeEn,
+  christmasUpdateEn,
+  weaponPicksEn,
+  clanWarEn,
+  bankAccountEn,
+  houseEn,
+  jammerEn,
+  mansionCryptoFarmLeakEn,
+  vipPassLeakEn,
+];
 
 export const ROB_RUN_ARTICLE_MODULES_EN: RobRunArticleModule[] = ALL_EN.filter(
   (a) => showDrafts || a.meta.status === 'published',

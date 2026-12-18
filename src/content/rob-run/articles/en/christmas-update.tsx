@@ -7,7 +7,7 @@ import type { Source } from '../../facts';
  * 英語のプレイヤー向けに書き直したもの（訳ではない）。公式のお知らせ「Update」（2026-12-18）の英語の言い方
  * （raid block・surrender・Eviction Right・decoders・Valuable Cargo）に合わせ、文そのものは写さない。
  * 画像・確認日・バージョンは日本語の記事と同じ。時刻は見る人の時間帯が分からないので、日付だけ書く。
- * 家と銀行口座の記事には英語版が無いので、リンクは英語版があるもの（サーバーの変え方・デコーダー計算）だけ。
+ * 2026-12-19: 家と銀行口座の記事に英語版ができたので、日本語の記事と同じ所にリンクを足した。
  */
 
 const CHECKED = '2026-12-18';
@@ -138,7 +138,11 @@ function Body() {
         </Change>
       </ul>
       <p className="mt-3 text-sm text-fog-dim">
-        The notes don&apos;t say how long a raid block lasts or where you can see the time left.
+        Lockout and panel repair times after a breach are in the{' '}
+        <Link href="/en/rob-run/guides/house#raid" className={link}>
+          raid section of the house guide
+        </Link>
+        . The notes don&apos;t say how long a raid block lasts or where you can see the time left.
       </p>
 
       <h2 id="payment" className={h2}>Pick cash or bank when you buy</h2>
@@ -149,7 +153,12 @@ function Body() {
             account first. You can also split the cost between the two.
           </p>
           <p className="mt-2 text-sm text-fog-dim">
-            Bank money can&apos;t be stolen, cash can. Spending cash first means less of it sitting around to lose.
+            Bank money can&apos;t be stolen, cash can. Spending cash first means less of it sitting around to lose. No
+            account yet? See{' '}
+            <Link href="/en/rob-run/guides/bank-account" className={link}>
+              how to open a bank account
+            </Link>
+            .
           </p>
         </Change>
       </ul>
@@ -240,7 +249,12 @@ function Body() {
           className="w-full rounded border border-line"
         />
         <figcaption className="mt-1.5 text-xs text-fog-mute">
-          The Concrete Fence in the Black Market. My screenshot (Dec 18, 2026, version {VERSION}).
+          The Concrete Fence in the Black Market. My screenshot (Dec 18, 2026, version {VERSION}). Fence defense and
+          research costs are in the table in the{' '}
+          <Link href="/en/rob-run/guides/house#upgrade" className={link}>
+            house guide
+          </Link>
+          .
         </figcaption>
       </figure>
 

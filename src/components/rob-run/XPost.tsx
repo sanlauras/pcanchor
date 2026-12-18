@@ -54,9 +54,12 @@ type Props = {
   date: string;
   /** 投稿の中身の短い説明（投稿の文は写さない） */
   note: string;
+  /** 英語のページでは 'en'（2026-12-19）。ラベルと X の表示の言語が変わる */
+  lang?: 'ja' | 'en';
 };
 
-export function XPost({ url, author, date, note }: Props) {
+export function XPost({ url, author, date, note, lang = 'ja' }: Props) {
+  const en = lang === 'en';
   const box = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'waiting' | 'loading' | 'shown' | 'failed'>('waiting');
   const id = url.match(/status\/(\d+)/)?.[1];
@@ -72,7 +75,7 @@ export function XPost({ url, author, date, note }: Props) {
         io.disconnect();
         setState('loading');
         loadWidgets()
-          .then((twttr) => twttr.widgets.createTweet(id, el, { theme: 'dark', lang: 'ja', dnt: true, align: 'center' }))
+          .then((twttr) => twttr.widgets.createTweet(id, el, { theme: 'dark', lang, dnt: true, align: 'center' }))
           .then((tweet) => setState(tweet ? 'shown' : 'failed'))
           .catch(() => setState('failed'));
       },
@@ -80,21 +83,27 @@ export function XPost({ url, author, date, note }: Props) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [id]);
+  }, [id, lang]);
 
   return (
     <figure className="my-5 rounded border border-line bg-night-soft px-4 py-3 text-sm">
       <figcaption className="text-fog-dim">
         <a href={url} target="_blank" rel="noopener noreferrer" className="text-fog underline hover:text-lamp">
-          {author} の X の投稿
+          {en ? `${author} on X` : `${author} の X の投稿`}
         </a>
-        <span className="text-fog-mute">（{date}）</span>
+        <span className="text-fog-mute">{en ? ` (${date})` : `（${date}）`}</span>
         <span className="mt-1 block text-xs text-fog-mute">{note}</span>
       </figcaption>
       <div ref={box} className={`relative [&_iframe]:mx-auto ${state === 'shown' ? '' : 'min-h-[420px]'}`}>
         {state !== 'shown' && (
           <p className="absolute inset-0 flex items-center justify-center text-center text-xs text-fog-mute">
-            {state === 'failed' ? '投稿を表示できませんでした。上のリンクから X で開いてください。' : 'X の投稿を読み込んでいます…'}
+            {state === 'failed'
+              ? en
+                ? "Couldn't load the post. Open it on X with the link above."
+                : '投稿を表示できませんでした。上のリンクから X で開いてください。'
+              : en
+                ? 'Loading the post from X…'
+                : 'X の投稿を読み込んでいます…'}
           </p>
         )}
       </div>
