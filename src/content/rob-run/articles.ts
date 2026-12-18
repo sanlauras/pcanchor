@@ -49,7 +49,22 @@ export type RobRunArticle = {
 
 export type RobRunArticleModule = { meta: RobRunArticle; Body: () => React.ReactNode };
 
-const ALL: RobRunArticleModule[] = [changeServer, soloMode, weaponPicks, clanWar, bankAccount, mansionCryptoFarmLeak, house, jammer, vipPassLeak, christmasUpdate];
+/**
+ * 一覧は公開日・更新日の新しい順に並べる（下の byNewest）。日付が同じ記事どうしは、ここに書いた順（前ほど上）になる。
+ * 2026-12-19 ユーザー決定: 同じ 12-18 に出したクリスマスのニュースを VIP パスより上に出すため、vipPassLeak の前に置く
+ */
+const ALL: RobRunArticleModule[] = [
+  changeServer,
+  soloMode,
+  weaponPicks,
+  clanWar,
+  bankAccount,
+  mansionCryptoFarmLeak,
+  house,
+  jammer,
+  christmasUpdate,
+  vipPassLeak,
+];
 
 const showDrafts = process.env.NODE_ENV === 'development';
 
