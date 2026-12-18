@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-18',
+    title: 'ニュース「クリスマスのアップデート」を追加',
+    body: '12月18日のアップデートの中身を、公式のお知らせをもとにまとめました。レイドブロック中の自首、現金と銀行口座の払い分け、Eviction Right の物々交換、パトカーの席などの変更を、家や銀行口座の記事とつなげて説明しています。Looty Bay の飾り・ブラックマーケットの払い方の切り替え・家の塀は、運営者がゲーム内で撮った画面を載せています。拠点に付ける電気の流れる有刺鉄線は、付け方と、乗り越えようとして気絶した動画を載せています。',
+    areas: ['/', '/rob-run/news', '/rob-run/news/christmas-update'],
+  },
+  {
+    date: '2026-12-18',
     title: 'ゲームの画面に出る値を「確認済み」に',
     body: 'アイテムの売値・武器の性能・コレクションの中身・デコーダーの点・Shipments の費用・栽培の短縮の割合・鍵と金庫・ジャマーの売値などのうち、ゲームの画面に出る値を、運営者が画面で見て確かめた「確認済み」に変えました。確認日はそれぞれのページを公開した日です。画面に出ない値（武器の構える秒数、栽培のもとの時間など）と、ゲームにまだ無い品は未確認のままです。',
     areas: ['/rob-run/items', '/rob-run/tools', '/rob-run/guides/jammer', '/rob-run/guides/weapon-picks', '/rob-run/guides/house'],
