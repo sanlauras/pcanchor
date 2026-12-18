@@ -107,6 +107,8 @@ const PHOTO = {
   blackmarket: 'public/rob-run/guides/weapon-picks/black-market.webp',
   // 記事「銀行口座の作り方」（運営者のスクショ・名前と Windows の表示はぼかし済み。2026-12-15）
   bank: 'public/rob-run/guides/bank-account/counter.webp',
+  // ニュース「クリスマスのアップデート」（運営者のスクショ・飾りの付いた Lenny's Motel。名前・チャット・Windows の表示はぼかし済み。2026-12-19）
+  xmas: 'public/rob-run/news/christmas-update/motel.webp',
 };
 
 const CARDS = [
@@ -262,6 +264,14 @@ const CARDS = [
     // CLAUDE.md ルール8（画像は自前だけ）の例外で、範囲はこの記事の共有画像だけ
     ui: [[0, 0, 612, 656], 500],
     uiTape: '画像: Nowhere（許可を得て使用）',
+  },
+  {
+    // ニュース「クリスマスのアップデート」（2026-12-18）
+    id: 'christmas-update',
+    kind: 'ニュース',
+    name: 'クリスマスの\nアップデート',
+    note: '12/18。自首・支払い・\nEviction Right が変わった',
+    bg: 'xmas',
   },
 ];
 

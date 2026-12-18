@@ -35,6 +35,8 @@ const meta: RobRunArticle = {
   sources: [SRC.update],
   gameVersion: VERSION,
   image: `${IMG}/tree.webp`,
+  /** 共有画像は日本語の記事と同じ（右は運営者のスクショ） */
+  ogImage: '/og/rob-run/christmas-update.jpg?v=3',
 };
 
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';

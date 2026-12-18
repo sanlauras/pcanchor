@@ -8,6 +8,7 @@
  * 出力: public/rob-run/news/christmas-update/ の fence.webp・tree.webp・lights.webp・black-market.webp（幅1280）
  * ぼかすもの: 左下のプレイヤー名、左上のバージョンの右の番号、右下の Windows の表示（CLAUDE.md ルール8）
  * 有刺鉄線の画面の切り抜き（6.png・7.png）は名前が写っていないので、そのまま wire-item.webp・wire-slot.webp にする
+ * 9.webp（Lenny's Motel の飾り。共有画像の背景）は、左のチャット・仲間とクランの名前・自分の名前の欄をまとめてぼかし、motel.webp にする
  */
 import { mkdirSync } from 'node:fs';
 import sharp from 'sharp';
@@ -24,6 +25,7 @@ const SHOTS = [
   { src: '2', out: 'tree', blur: [ID_NUMBER, NAME, WATERMARK] },
   { src: '3', out: 'lights', blur: [ID_NUMBER, NAME, WATERMARK] },
   { src: '4', out: 'black-market', blur: [ID_NUMBER, WATERMARK] },
+  { src: '9', out: 'motel', blur: [ID_NUMBER, [30, 650, 330, 1000], WATERMARK] },
 ];
 
 mkdirSync(OUT, { recursive: true });

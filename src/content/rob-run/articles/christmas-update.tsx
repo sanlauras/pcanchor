@@ -39,6 +39,8 @@ const meta: RobRunArticle = {
   sources: [SRC.update],
   gameVersion: VERSION,
   image: `${IMG}/tree.webp`,
+  /** 共有画像（scripts/make-og.mjs の CARDS）。右は運営者のスクショ（飾りの付いた Lenny's Motel） */
+  ogImage: '/og/rob-run/christmas-update.jpg?v=3',
 };
 
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';
