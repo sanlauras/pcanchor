@@ -27,52 +27,52 @@ const topics = [
 
 export default function ContactPage() {
   return (
-    <main className="mx-auto max-w-[820px] px-5">
+    <main className="mx-auto max-w-[820px] px-5 text-fog">
       <Breadcrumbs trail={[{ href: '/contact', label: 'お問い合わせ' }]} />
-      <header className="border-b border-frame pt-8 pb-7">
-        <h1 className="mb-4 font-cond text-[clamp(1.8rem,5vw,3rem)] leading-none font-bold tracking-tight">
+      <header className="border-b border-line pt-4 pb-6">
+        <h1 className="text-2xl font-bold">
           お問い合わせ
         </h1>
-        <p className="max-w-[60ch] text-dim">
+        <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-fog-dim">
           数値の誤りのご指摘は特に歓迎しています。訂正した内容は記録に残しています。
         </p>
       </header>
 
       <div className="space-y-8 py-8 text-sm leading-relaxed">
-        <section className="rounded-lg border border-rule bg-panel p-5">
-          <h2 className="mb-2 font-cond text-lg font-bold">連絡先</h2>
-          <p className="text-dim">
+        <section className="rounded-md border border-line bg-night-soft p-5">
+          <h2 className="mb-2 text-lg font-bold text-fog">連絡先</h2>
+          <p className="text-fog-dim">
             メールでご連絡ください。
             <br />
             <a
-              href="mailto:sososi222777@gmail.com"
-              className="mt-1 inline-block font-mono text-base text-accent underline"
+              href="mailto:contact@pcanchor.jp"
+              className="mt-1 inline-block text-base text-lamp underline"
             >
-              sososi222777@gmail.com
+              contact@pcanchor.jp
             </a>
           </p>
-          <p className="mt-3 text-xs text-dim">
-            返信までお時間をいただくことがあります。数値の誤りのご指摘は、該当するモデル名とページのURLを添えていただけると助かります。
+          <p className="mt-3 text-xs text-fog-dim">
+            返信までお時間をいただくことがあります。値の誤りのご指摘は、ページの URL と項目の名前を添えていただけると助かります。
           </p>
         </section>
 
         <section>
-          <h2 className="mb-3 font-cond text-lg font-bold">ご連絡いただく内容の例</h2>
+          <h2 className="mb-3 text-lg font-bold text-fog">ご連絡いただく内容の例</h2>
           <dl className="space-y-4">
             {topics.map((t) => (
-              <div key={t.title} className="border-l-2 border-rule pl-4">
-                <dt className="font-medium text-ink">{t.title}</dt>
-                <dd className="mt-1 text-dim">{t.body}</dd>
+              <div key={t.title} className="border-l-2 border-line pl-4">
+                <dt className="font-medium text-fog">{t.title}</dt>
+                <dd className="mt-1 text-fog-dim">{t.body}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <p className="text-dim">
+        <p className="text-fog-dim">
           データの扱いについては
-          <Link href="/privacy" className="text-accent underline">プライバシーポリシー</Link>
+          <Link href="/privacy" className="text-lamp underline">プライバシーポリシー</Link>
           を、掲載内容の条件については
-          <Link href="/terms" className="text-accent underline">利用規約</Link>
+          <Link href="/terms" className="text-lamp underline">利用規約</Link>
           をご確認ください。
         </p>
       </div>

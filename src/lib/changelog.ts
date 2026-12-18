@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-19',
+    title: 'プライバシーポリシー・利用規約・お問い合わせ・更新履歴の見た目を、今のサイトに合わせた',
+    body: '前のサイトのままだった見出しの大きさ・文字・色を、ほかのページと同じにしました。お問い合わせの文に残っていた前のサイトの言い回しも直し、連絡先のメールをサイトのドメインのアドレス（contact@pcanchor.jp）に変えました。',
+    areas: ['/privacy', '/terms', '/contact', '/changelog'],
+  },
+  {
+    date: '2026-12-19',
     title: 'このサイトについての運営者の紹介に、ROB RUN の遊び方を追加',
     body: 'ROB RUN のプレイ時間（418.3時間）、よく使う武器（AK・ASVAL・グレネード）、ファイトで稼ぐ遊び方を足しました。英語版の About も同じです。',
     areas: ['/about', '/en/about'],

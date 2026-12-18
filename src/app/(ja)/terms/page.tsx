@@ -13,16 +13,16 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <main className="mx-auto max-w-[820px] px-5">
+    <main className="mx-auto max-w-[820px] px-5 text-fog">
       <Breadcrumbs trail={[{ href: '/terms', label: '利用規約' }]} />
-      <header className="border-b border-frame pt-8 pb-7">
-        <h1 className="font-cond text-[clamp(1.8rem,5vw,3rem)] leading-none font-bold tracking-tight">
+      <header className="border-b border-line pt-4 pb-6">
+        <h1 className="text-2xl font-bold">
           利用規約
         </h1>
       </header>
-      <div className="space-y-8 py-8 text-sm leading-relaxed text-dim">
+      <div className="space-y-8 py-8 text-sm leading-relaxed text-fog-dim">
         <section>
-          <h2 className="mb-2 font-cond text-lg font-bold text-ink">掲載している数値について</h2>
+          <h2 className="mb-2 text-lg font-bold text-fog">掲載している数値について</h2>
           <p>
             当サイトは ROB RUN の非公式ファンサイトで、開発元の Kefir とは関係ありません。アイテムの値段や性能、研究の費用などは、値ごとに「ゲーム内で確認済み」「公式の発表」「コミュニティ情報・未確認」のどれかを示し、確認日と出典を添えています。
           </p>
@@ -31,13 +31,13 @@ export default function TermsPage() {
           </p>
         </section>
         <section>
-          <h2 className="mb-2 font-cond text-lg font-bold text-ink">免責事項</h2>
+          <h2 className="mb-2 text-lg font-bold text-fog">免責事項</h2>
           <p>
             当サイトの情報を利用したことによって生じた損害について、運営者は責任を負いかねます。掲載内容は予告なく変更または削除することがあります。
           </p>
         </section>
         <section>
-          <h2 className="mb-2 font-cond text-lg font-bold text-ink">著作権について</h2>
+          <h2 className="mb-2 text-lg font-bold text-fog">著作権について</h2>
           <p>
             ROB RUN のゲーム名・ゲーム内の名称・アイコンは各権利者のものです。アイテムの切り抜き画像は robrun-wiki.com の運営者の許可を得て使っています。それ以外の画像は、運営者が撮ったゲーム内のスクリーンショットと自前で作った図です。
           </p>
@@ -49,18 +49,18 @@ export default function TermsPage() {
           </p>
         </section>
         <section>
-          <h2 className="mb-2 font-cond text-lg font-bold text-ink">リンクについて</h2>
+          <h2 className="mb-2 text-lg font-bold text-fog">リンクについて</h2>
           <p>当サイトへのリンクは自由です。事前のご連絡は不要です。</p>
         </section>
         <section>
-          <h2 className="mb-2 font-cond text-lg font-bold text-ink">お問い合わせ</h2>
+          <h2 className="mb-2 text-lg font-bold text-fog">お問い合わせ</h2>
           <p>
             本規約に関するお問い合わせは
-            <Link href="/contact" className="text-accent underline">お問い合わせページ</Link>
+            <Link href="/contact" className="text-lamp underline">お問い合わせページ</Link>
             からお願いします。
           </p>
         </section>
-        <p className="border-t border-rule-soft pt-4 text-xs">{SITE.name}</p>
+        <p className="border-t border-line-soft pt-4 text-xs">{SITE.name}</p>
       </div>
     </main>
   );

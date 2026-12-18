@@ -49,17 +49,17 @@ export function Breadcrumbs({ trail, updated: updatedOverride }: { trail: Crumb[
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-5">
-        <nav aria-label="パンくず" className="text-[13px] text-dim">
-          <ol className="flex flex-wrap items-center gap-1.5">
+        <nav aria-label="パンくず" className="text-xs text-fog-mute">
+          <ol className="flex flex-wrap items-center gap-1">
             {items.map((c, i) => (
-              <li key={c.href} className="flex items-center gap-1.5">
-                {i > 0 && <span aria-hidden>/</span>}
+              <li key={c.href} className="flex items-center gap-1">
+                {i > 0 && <span aria-hidden>›</span>}
                 {i === items.length - 1 ? (
-                  <span aria-current="page" className="text-ink">
+                  <span aria-current="page">
                     {c.label}
                   </span>
                 ) : (
-                  <Link href={c.href} className="hover:text-accent hover:underline">
+                  <Link href={c.href} className="hover:text-fog">
                     {c.label}
                   </Link>
                 )}
@@ -67,9 +67,9 @@ export function Breadcrumbs({ trail, updated: updatedOverride }: { trail: Crumb[
             ))}
           </ol>
         </nav>
-        <p className="font-mono text-[11px] text-dim">
+        <p className="text-xs text-fog-mute">
           最終更新{' '}
-          <Link href="/changelog" className="hover:text-accent hover:underline">
+          <Link href="/changelog" className="hover:text-fog">
             <time dateTime={updated}>{updated}</time>
           </Link>
         </p>
