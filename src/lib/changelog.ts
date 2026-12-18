@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-18',
+    title: 'ニュース「有料の VIP パスのリーク」を追加',
+    body: 'ゲームのファイルにあるという VIP パスの効果と値段を、出どころと確かさの札を付けてまとめ、Kefir のヘルプの「課金は見た目だけ」との食い違いを書きました。まだ実装されていません。',
+    areas: ['/', '/rob-run/news', '/rob-run/news/vip-pass-leak', '/rob-run/news/mansion-crypto-farm-leak'],
+  },
+  {
+    date: '2026-12-18',
     title: 'ジャマーの記事に、実際にジャマーを見つけたプレイヤーの動画を追加',
     body: '悪名レベル1でジャマーを見つけたという X の投稿を、記事の中で再生できるように X の公式の埋め込みで載せました。',
     areas: ['/rob-run/guides/jammer'],

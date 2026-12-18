@@ -8,6 +8,7 @@ import { article as weaponPicks } from './articles/weapon-picks';
 import { article as mansionCryptoFarmLeak } from './articles/mansion-crypto-farm-leak';
 import { article as house } from './articles/house';
 import { article as jammer } from './articles/jammer';
+import { article as vipPassLeak } from './articles/vip-pass-leak';
 import { article as changeServerEn } from './articles/en/change-server';
 import { article as soloModeEn } from './articles/en/solo-mode';
 
@@ -46,7 +47,7 @@ export type RobRunArticle = {
 
 export type RobRunArticleModule = { meta: RobRunArticle; Body: () => React.ReactNode };
 
-const ALL: RobRunArticleModule[] = [changeServer, soloMode, weaponPicks, clanWar, bankAccount, mansionCryptoFarmLeak, house, jammer];
+const ALL: RobRunArticleModule[] = [changeServer, soloMode, weaponPicks, clanWar, bankAccount, mansionCryptoFarmLeak, house, jammer, vipPassLeak];
 
 const showDrafts = process.env.NODE_ENV === 'development';
 

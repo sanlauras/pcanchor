@@ -251,6 +251,24 @@ const CARDS = [
       ],
     },
   },
+  {
+    // ニュース「有料の VIP パスのリーク」（2026-12-18）。リーク画像は無いので、右は自前の表だけ。
+    // 値は記事と同じ robrundb の Coming soon の値（どれもコミュニティ情報・未確認）
+    id: 'vip-pass-leak',
+    kind: 'ニュース',
+    name: '有料の\nVIP パスは\n未実装',
+    note: 'ゲームのファイルから出た効果と値段。\nKefir は発表していない',
+    bg: 'heli',
+    compare: {
+      tape: '効果と値段（どれも未確認）',
+      rows: [
+        { name: '洗浄の速さ', sub: 'VIP の間', value: '+50%', leak: true },
+        { name: '警官の報酬', sub: 'VIP の間', value: '+15%', leak: true },
+        { name: '1日', sub: 'B-Coins', value: '100', leak: true },
+        { name: '30日', sub: 'B-Coins', value: '2,500', leak: true },
+      ],
+    },
+  },
 ];
 
 /** 左の文字の地と、右の画面の境目（px） */

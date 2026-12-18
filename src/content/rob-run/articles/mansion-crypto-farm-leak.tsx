@@ -752,7 +752,11 @@ function Body() {
 
       <h2 id="when-added" className={h2}>実装されたら</h2>
       <p>
-        出たら、値段・枠の数・汚れた金の上限・採掘の速さをゲーム内で確かめて、この記事を書き換えます。確かめた値には確認日とバージョンを付け、リークの値と違っていたらそれも残します。
+        出たら、値段・枠の数・汚れた金の上限・採掘の速さをゲーム内で確かめて、この記事を書き換えます。確かめた値には確認日とバージョンを付け、リークの値と違っていたらそれも残します。同じくファイルから出た有料の VIP パスの話は、
+        <Link href="/rob-run/news/vip-pass-leak" className="mx-1 text-lamp underline">
+          VIP パスのリークの記事
+        </Link>
+        にまとめました。
       </p>
       <p className="mt-8 text-xs text-fog-mute">アイテム画像: robrun-wiki.com（許可を得て使用）・ゲームのアイコン © Kefir</p>
     </>

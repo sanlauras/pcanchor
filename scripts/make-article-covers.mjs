@@ -15,12 +15,15 @@ import sharp from 'sharp';
  * リーク画像は使えない（CLAUDE.md ルール8）ので、共有画像（scripts/make-og.mjs が作る）の右の値段の表だけを切り抜き、
  * トップの写真（運営者のスクショ）を暗くした 1280×720 の地の真ん中に置く。題名は一覧のカードの横に出るので入れない
  */
-if (process.argv[2] === 'mansion-crypto-farm-leak') {
+/** 共有画像の札の幅（px）。札の文字の長さで変わる。ニュース「有料の VIP パスのリーク」（2026-12-18）も同じ作り */
+const LEAK_TAPE_WIDTH = { 'mansion-crypto-farm-leak': 223, 'vip-pass-leak': 239 };
+const leakSlug = process.argv[2];
+if (leakSlug in LEAK_TAPE_WIDTH) {
   const CW = 1280;
   const CH = 720;
   // 共有画像の中の札と表の位置（px）。間の背景は切り抜かず、新しい地を見せる
-  const SRC = 'public/og/rob-run/mansion-crypto-farm-leak.jpg';
-  const TAPE = { left: 535, top: 109, width: 223, height: 27 };
+  const SRC = `public/og/rob-run/${leakSlug}.jpg`;
+  const TAPE = { left: 535, top: 109, width: LEAK_TAPE_WIDTH[leakSlug], height: 27 };
   const FRAME = { left: 535, top: 145, width: 600, height: 374 };
   const k = 620 / (FRAME.top + FRAME.height - TAPE.top);
   const sz = (r) => ({ width: Math.round(r.width * k), height: Math.round(r.height * k) });
@@ -34,7 +37,7 @@ if (process.argv[2] === 'mansion-crypto-farm-leak') {
     .resize(CW, CH, { fit: 'cover' })
     .composite([{ input: Buffer.from(`<svg width="${CW}" height="${CH}"><rect width="100%" height="100%" fill="rgb(10,12,16)" fill-opacity="0.45"/></svg>`) }])
     .toBuffer();
-  const out = 'public/rob-run/news/mansion-crypto-farm-leak';
+  const out = `public/rob-run/news/${leakSlug}`;
   await import('node:fs').then((fs) => fs.mkdirSync(out, { recursive: true }));
   await sharp(bg)
     .composite([
