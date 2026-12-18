@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { KeysTool } from '@/components/rob-run/KeysTool';
 import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
 import { BUILDINGS, KEYS, KEYS_SOURCE } from '@/content/rob-run/keys';
+import { SHIPMENTS_SOURCE } from '@/content/rob-run/shipments';
 import { MINI_DRILL, money } from '@/lib/rob-run/keys';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
@@ -43,8 +44,8 @@ export default function KeysPage() {
           Mini Drill が1本ずつ要ります。出かける前に、何本買っておけばいいかをここで数えられます。
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          値はコミュニティ情報で、まだゲーム内で確かめていません（確認日 {KEYS_SOURCE.checkedAt}
-          ）。アップデートで変わることがあります。
+          鍵で開く建物と金庫の数は、運営者がゲーム内で見て確かめたものです（確認済み・確認日 {KEYS_SOURCE.confirmed.checkedAt}
+          ・ゲームのバージョンは記録なし）。「推定」と添えた Mini Drill の本数だけは推定です。アップデートで変わることがあります。
         </p>
       </header>
 
@@ -106,13 +107,13 @@ export default function KeysPage() {
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
                   {s.title}
                 </a>
-                （{KEYS_SOURCE.status}・確認日 {KEYS_SOURCE.checkedAt}）
+                （手がかり・確認日 {KEYS_SOURCE.checkedAt}）
               </li>
             ))}
             <li>
               上の wiki が手がかりにしている元のデータ: {KEYS_SOURCE.origin}。日本語の名前と説明はこのサイトで書いたものです。
             </li>
-            <li>Mini Drill の値段と研究費: Shipments の費用と同じデータ（コミュニティ情報・未確認）。</li>
+            <li>Mini Drill の値段と研究費: Shipments の費用と同じデータ（確認済み・確認日 {SHIPMENTS_SOURCE.confirmed.checkedAt}）。</li>
             <li>
               地図: ゲーム内のマップを運営者が撮影したもの（ROB RUN ©
               Kefir）。地区の形と印はこのサイトで描きました。地区名はゲームの地図の表記（Palmside）に合わせています。wiki

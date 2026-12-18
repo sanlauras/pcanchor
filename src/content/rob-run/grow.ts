@@ -1,3 +1,4 @@
+import { operatorCheck } from './facts';
 import { SHIPMENT_BY_ID, type Shipment } from './shipments';
 
 /**
@@ -7,6 +8,8 @@ import { SHIPMENT_BY_ID, type Shipment } from './shipments';
  * - 基本の時間と modification の % は「コミュニティ情報・未確認」。下の4つの出典が同じ値で一致している。
  *   robrunstatus.com は Steam ビルド 26615022 のゲームデータから読んだ（100段階 × 36秒）と書き、
  *   robruncompanion.com は何も付けない台を遊んで60分と測ったと書いている。3つ全部の30分を遊んで測った、と確かに言える出典は無い
+ * - 2026-12-18 ユーザー決定: modification ごとの短縮の % は「確認済み」（運営者が画面で見て確かめた。確認日は公開の 2026-12-09・
+ *   バージョンは記録なし。GROW_SOURCE.confirmed）。何も付けない台の育つ時間（60分）は画面に数字が出ないので未確認のまま
  * - 「ゲームから抜けている間も育つ」は運営者がゲーム内で確かめた（確認済み・2026-12-09）
  * - ゲーム内では育ち具合が線（白い部分が伸び、いっぱいで収穫）で出るだけで、数字は出ない（運営者・2026-12-09）
  *
@@ -36,6 +39,8 @@ export const GROW_MODS: GrowMod[] = (Object.keys(SPEED) as GrowModId[]).map((id)
 export const GROW_SOURCE = {
   status: 'コミュニティ情報・未確認' as const,
   checkedAt: '2026-12-09',
+  /** modification ごとの % を運営者が画面で確かめた（2026-12-18 決定）。基本の時間は未確認のまま */
+  confirmed: operatorCheck('2026-12-09'),
   sources: [
     {
       title: 'robrunstatus.com の Grow Room 計算（ゲームデータから読んだ値）',

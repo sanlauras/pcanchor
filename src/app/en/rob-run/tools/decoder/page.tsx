@@ -4,7 +4,7 @@ import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { ITEM_IMAGE_CREDIT_EN } from '@/content/rob-run/collections';
 import { DECODER_SOURCE, DECODERS, FUSES, INSTALL_SECONDS } from '@/content/rob-run/decoder';
 import { toolJsonLd } from '@/content/rob-run/tools';
-import { enDate, statusLabel } from '@/lib/i18n';
+import { enDate } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 import { ToolFaq } from '@/components/rob-run/ToolFaq';
@@ -42,8 +42,9 @@ export default function DecoderPageEn() {
           ones to use.
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          Community info (unverified): I haven&apos;t checked these numbers in-game yet (last checked{' '}
-          {enDate(DECODER_SOURCE.checkedAt)}). Patches can change them.
+          Verified: I checked the structure values and fuse and decoder points by eye on the in-game screen (
+          {enDate(DECODER_SOURCE.confirmed.checkedAt)}, game version not recorded). The install time isn&apos;t shown
+          in-game, so that one is still unverified. Patches can change them.
         </p>
       </header>
 
@@ -117,7 +118,8 @@ export default function DecoderPageEn() {
               >
                 {DECODER_SOURCE.titleEn}
               </a>{' '}
-              ({statusLabel(DECODER_SOURCE.status, 'en')}, checked {enDate(DECODER_SOURCE.checkedAt)}).
+              (used as a lead; checked {enDate(DECODER_SOURCE.checkedAt)}). Points are verified in-game; install time is
+              community info, unverified.
             </li>
             <li>{ITEM_IMAGE_CREDIT_EN}</li>
           </ul>

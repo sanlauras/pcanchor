@@ -1,9 +1,12 @@
+import { operatorCheck } from './facts';
 import type { RarityId } from './rarity';
 
 /**
  * Shipments（Lenny のパソコンでの研究）の木（2026-12-04）。研究すると Black Market で買えるようになる。
  *
- * 状態はすべて「コミュニティ情報・未確認」（CLAUDE.md ルール6）。手がかりは robrun-wiki.com の Shipments プランナーで、
+ * 2026-12-18 ユーザー決定: ゲームの画面に出る値は「確認済み」（運営者が画面で見て確かめた。確認日は公開した日・バージョンは記録なし）。
+ *   出典のサイトは「手がかり」として残す。 値段・研究費が対象。
+ * 手がかりは robrun-wiki.com の Shipments プランナーで、
  * その wiki も robrun.info が読んだゲームデータとしている。ゲーム内で確かめたら SHIPMENTS_SOURCE を直し、
  * 値が違えばその行を直す。日本語の名前はこのサイトで付けたもの（車と銃の型名は英語のまま）。
  *
@@ -252,4 +255,6 @@ export const SHIPMENTS_SOURCE = {
   titleEn: 'robrun-wiki.com Shipments planner (based on game data from robrun.info)',
   url: 'https://robrun-wiki.com/ja/tools/shipments-planner/',
   checkedAt: '2026-12-04',
+  /** 値段・研究費を運営者が画面で確かめた（2026-12-18 決定・確認日は公開日） */
+  confirmed: operatorCheck('2026-12-04'),
 };

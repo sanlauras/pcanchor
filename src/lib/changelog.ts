@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-18',
+    title: 'ゲームの画面に出る値を「確認済み」に',
+    body: 'アイテムの売値・武器の性能・コレクションの中身・デコーダーの点・Shipments の費用・栽培の短縮の割合・鍵と金庫・ジャマーの売値などのうち、ゲームの画面に出る値を、運営者が画面で見て確かめた「確認済み」に変えました。確認日はそれぞれのページを公開した日です。画面に出ない値（武器の構える秒数、栽培のもとの時間など）と、ゲームにまだ無い品は未確認のままです。',
+    areas: ['/rob-run/items', '/rob-run/tools', '/rob-run/guides/jammer', '/rob-run/guides/weapon-picks', '/rob-run/guides/house'],
+  },
+  {
+    date: '2026-12-18',
     title: 'ニュース「有料の VIP パスのリーク」を追加',
     body: 'ゲームのファイルにあるという VIP パスの効果と値段を、出どころと確かさの札を付けてまとめ、Kefir のヘルプの「課金は見た目だけ」との食い違いを書きました。まだ実装されていません。',
     areas: ['/', '/rob-run/news', '/rob-run/news/vip-pass-leak', '/rob-run/news/mansion-crypto-farm-leak'],

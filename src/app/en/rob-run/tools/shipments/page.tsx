@@ -5,7 +5,7 @@ import { ShipmentsTool } from '@/components/rob-run/ShipmentsTool';
 import { ITEM_IMAGE_CREDIT_EN } from '@/content/rob-run/collections';
 import { BRANCHES, SHIPMENTS, SHIPMENTS_SOURCE } from '@/content/rob-run/shipments';
 import { toolJsonLd } from '@/content/rob-run/tools';
-import { enDate, statusLabel } from '@/lib/i18n';
+import { enDate } from '@/lib/i18n';
 import { money } from '@/lib/rob-run/shipments';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
@@ -43,8 +43,8 @@ export default function ShipmentsPageEn() {
           chains as trees and adds up what your goals really cost.
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          Community info (unverified): I haven&apos;t checked these prices in-game yet (last checked{' '}
-          {enDate(SHIPMENTS_SOURCE.checkedAt)}). Patches and servers can change them.
+          Verified: I checked the research and purchase costs by eye on the in-game screen (
+          {enDate(SHIPMENTS_SOURCE.confirmed.checkedAt)}, game version not recorded). Patches and servers can change them.
         </p>
       </header>
 
@@ -118,7 +118,7 @@ export default function ShipmentsPageEn() {
               >
                 {SHIPMENTS_SOURCE.titleEn}
               </a>{' '}
-              ({statusLabel(SHIPMENTS_SOURCE.status, 'en')}, checked {enDate(SHIPMENTS_SOURCE.checkedAt)}).
+              (used as a lead; checked {enDate(SHIPMENTS_SOURCE.checkedAt)}). Research and purchase costs are verified in-game.
             </li>
             <li>{ITEM_IMAGE_CREDIT_EN}</li>
           </ul>

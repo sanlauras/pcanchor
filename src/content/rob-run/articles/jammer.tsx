@@ -29,6 +29,8 @@ const CHECKED = '2026-12-18';
 /** 運営者がゲーム内で撮った日とバージョン */
 const VERIFIED = '2026-12-18';
 const VERSION = '0.7.3.4079';
+/** 売値・カギ・塗装と実績の名前を、運営者がゲームの画面で確かめた日（2026-12-18 ユーザー決定。バージョンは記録なし） */
+const SCREEN_CHECKED = '2026-12-18';
 const IMG = '/rob-run/guides/jammer';
 
 const o = (title: string, url: string): Source => ({
@@ -170,11 +172,11 @@ function FactTable() {
     },
     {
       name: 'ジャマーの売値',
-      v: `${money(64000)}（悪名レベル5で ${money(96000)}）`,
-      b: 'community',
+      v: `${money(64000)}（悪名レベル5で ${money(96000)} とされる。こちらは未確認）`,
+      b: 'checked',
       src: (
         <>
-          <S s={SRC.gamesgg}>games.gg</S>・<S s={SRC.tpose}>T-Pose Gaming</S>
+          <span className="text-fog-mute">運営者が画面で確認・{SCREEN_CHECKED}・バージョン記録なし</span>・手がかり <S s={SRC.gamesgg}>games.gg</S>・<S s={SRC.tpose}>T-Pose Gaming</S>
         </>
       ),
     },
@@ -182,13 +184,17 @@ function FactTable() {
     {
       name: 'Buletti のカギの売値',
       v: money(4000000),
-      b: 'community',
-      src: <S s={SRC.gamesgg}>games.gg</S>,
+      b: 'checked',
+      src: (
+        <>
+          <span className="text-fog-mute">運営者が画面で確認・{SCREEN_CHECKED}・バージョン記録なし</span>・手がかり <S s={SRC.gamesgg}>games.gg</S>
+        </>
+      ),
     },
     {
       name: 'Buletti を店で買うと',
       v: `研究 ${money(BULETTI.research)}・購入 ${money(BULETTI.price)}（先に ${LONGHORN_WILD.en} の研究が要る）`,
-      b: 'community',
+      b: 'checked',
       src: (
         <Link href="/rob-run/tools/shipments" className="text-fog-dim underline hover:text-fog">
           Shipments の費用
@@ -334,11 +340,11 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'ランボ（Buletti）を盗むと何がもらえますか？',
-    a: 'Buletti Soltempra のカギ（2×2）がバッグに入り、実績「Gone in 60 Seconds」でスキン「Conductor Tuning」が手に入るとされています（コミュニティ情報・未確認）。',
+    a: 'Buletti Soltempra のカギ（2×2）がバッグに入り、実績「Gone in 60 Seconds」でスキン「Conductor Tuning」が手に入ります（カギの大きさと、実績・スキンの名前は運営者がゲームの画面で確認済み）。',
   },
   {
     q: 'ジャマーは売ってもいいですか？',
-    a: 'フェンスでの売値は $64,000 前後とされていますが、盗める Buletti は店で買うと研究と購入で $12,000,000 かかるとされています。使うつもりがあるなら売らないほうがいいです（値はどれもコミュニティ情報・未確認）。',
+    a: 'フェンスでの売値は $64,000 ですが、盗める Buletti は店で買うと研究と購入で $12,000,000 かかります。使うつもりがあるなら売らないほうがいいです（値はどれも運営者がゲームの画面で確認済み）。',
   },
   {
     q: 'デコーダーやカードキーでジャマーの代わりになりますか？',
@@ -452,7 +458,7 @@ function Body() {
         ）。同じ答えの中で、品物の使い道をもっと分かりやすくし、間違って売れないようにする方法を考える、とも書いていました。
       </p>
       <p className="mt-3">
-        つまり、ジャマーを拾ったらフェンスに売らないことです。売値は {money(64000)} 前後とされていますが（コミュニティ情報・未確認）、盗める Buletti
+        つまり、ジャマーを拾ったらフェンスに売らないことです。売値は {money(64000)} ですが（運営者がゲームの画面で確認済み・{SCREEN_CHECKED}）、盗める Buletti
         のカギはその何十倍もの値で売れるとされています。
       </p>
       <FactTable />
@@ -532,12 +538,12 @@ function Body() {
         盗むと手に入るもの（Buletti のカギとスキン）
       </h2>
       <p>
-        盗みに成功すると、Buletti Soltempra のカギ（2×2）がバッグに入ります。このカギが Buletti そのもので、売ると {money(4000000)} とされています（
-        <S s={SRC.gamesgg}>games.gg</S>・コミュニティ情報・未確認）。
+        盗みに成功すると、Buletti Soltempra のカギ（2×2）がバッグに入ります。このカギが Buletti そのもので、売ると {money(4000000)} です（運営者がゲームの画面で確認済み・{SCREEN_CHECKED}。手がかり
+        <S s={SRC.gamesgg}>games.gg</S>）。
       </p>
       <p className="mt-3">
         もう1つは Buletti のスキン（塗装）です。盗み終えると実績「Gone in 60 Seconds」が解け、レジェンダリーの塗装「Conductor
-        Tuning」が手に入る、とされています。警官に止められた場合は手に入りません（
+        Tuning」が手に入ります（実績と塗装の名前は運営者がゲームの画面で確認済み・{SCREEN_CHECKED}）。警官に止められた場合は手に入らない、とされています（
         <S s={SRC.gamesgg}>games.gg</S>・コミュニティ情報・未確認）。
       </p>
       <div className="mt-4 flex items-center gap-3 rounded border border-line p-3 text-sm">
@@ -545,7 +551,7 @@ function Body() {
         <img src={shipmentImage(BULETTI.id)} alt="" width={80} height={70} className="rounded-sm" />
         <p>
           店で買うなら、Shipments で {LONGHORN_WILD.en} の次に研究 {money(BULETTI.research)}、購入 {money(BULETTI.price)}{' '}
-          です（コミュニティ情報・未確認）。盗めばこの {money(BULETTI.research + BULETTI.price)} が浮く計算です。
+          です（運営者がゲームの画面で確認済み）。盗めばこの {money(BULETTI.research + BULETTI.price)} が浮く計算です。
         </p>
       </div>
       <p className="mt-4">

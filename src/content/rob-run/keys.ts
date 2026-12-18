@@ -1,9 +1,12 @@
+import { operatorCheck } from './facts';
 import type { RarityId } from './rarity';
 
 /**
  * 鍵と金庫の地図のデータ（2026-12-07）。
  *
- * 状態はすべて「コミュニティ情報・未確認」（CLAUDE.md ルール6）。手がかりは robrun-wiki.com の
+ * 2026-12-18 ユーザー決定: ゲームの画面に出る値は「確認済み」（運営者が画面で見て確かめた。確認日は公開した日・バージョンは記録なし）。
+ *   出典のサイトは「手がかり」として残す。 鍵の場所・金庫の数が対象。Mini Drill の本数の推定は推定のまま。
+ * 手がかりは robrun-wiki.com の
  * 建物の一覧・鍵の一覧・強盗先のガイドで、その wiki も robrun.info が読んだゲームデータとしている。
  * 日本語の名前と説明はこのサイトで付けたもの。ゲーム内で確かめたら KEYS_SOURCE と該当の行を直す。
  *
@@ -635,6 +638,8 @@ export function keysOf(buildingId: string): RobKey[] {
 export const KEYS_SOURCE = {
   status: 'コミュニティ情報・未確認' as const,
   checkedAt: '2026-12-07',
+  /** 鍵の場所・金庫の数を運営者が画面で確かめた（2026-12-18 決定・確認日は公開日） */
+  confirmed: operatorCheck('2026-12-07'),
   sources: [
     {
       title: 'robrun-wiki.com「Rob Run heist locations」（建物ごとの鍵と金庫）',

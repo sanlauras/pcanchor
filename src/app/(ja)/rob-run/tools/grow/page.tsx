@@ -44,8 +44,8 @@ export default function GrowPage() {
           を選ぶと育つ時間が変わり、収穫の時刻が日本時間で出ます。ゲームから抜けている間も育つので、植えたらそのまま放っておいて大丈夫です。
         </p>
         <p className="mt-2 max-w-[66ch] text-xs leading-relaxed text-fog-mute">
-          育つ時間と短縮の割合はコミュニティ情報で、まだゲーム内で測っていません（確認日 {GROW_SOURCE.checkedAt}
-          ）。アップデートで変わることがあります。
+          modification ごとの短縮の割合は、運営者がゲーム内の画面で見て確かめた値です（確認済み・確認日 {GROW_SOURCE.confirmed.checkedAt}
+          ・ゲームのバージョンは記録なし）。何も付けない台で育つ時間（もとの時間）はゲームに数字が出ないので、ほかのサイトを手がかりにした未確認の値です。アップデートで変わることがあります。
         </p>
       </header>
 
@@ -67,7 +67,7 @@ export default function GrowPage() {
           </h2>
           <GrowTable8 />
           <p className="mt-2 text-xs leading-relaxed text-fog-mute">
-            {GROW_SOURCE.status}・確認日 {GROW_SOURCE.checkedAt}
+            短縮の割合: 確認済み（確認日 {GROW_SOURCE.confirmed.checkedAt}）・もとの時間: {GROW_SOURCE.status}（確認日 {GROW_SOURCE.checkedAt}）
           </p>
         </section>
       </div>
@@ -129,11 +129,11 @@ export default function GrowPage() {
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
                   {s.title}
                 </a>
-                （{GROW_SOURCE.status}・確認日 {GROW_SOURCE.checkedAt}）
+                （手がかり・確認日 {GROW_SOURCE.checkedAt}）
               </li>
             ))}
             <li>
-              modification の名前と画像: Shipments の費用と同じデータ（{SHIPMENTS_SOURCE.status}
+              modification の名前と画像: Shipments の費用と同じデータ（確認済み・確認日 {SHIPMENTS_SOURCE.confirmed.checkedAt}
               ）。日本語の説明はこのサイトで書いたものです。
             </li>
             <li>{ITEM_IMAGE_CREDIT}</li>

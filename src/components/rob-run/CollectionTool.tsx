@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import {
   COLLECTION_SETS,
+  COLLECTION_SOURCE,
   type CollectionSet,
   findItem,
   findTier,
@@ -404,7 +405,8 @@ function SetCard({
         <span className="text-fog-dim">{tr.crate(t)}</span>
         <span className="font-mono text-fog tabular-nums">{money(t.price)}</span>
       </p>
-      <p className="px-3 pb-2 text-[10px] text-fog-mute">{s.verified ? tr.verified(s.verified.checkedAt) : tr.unverified}</p>
+      <p className="px-3 pb-2 text-[10px] text-fog-mute">{/* 全セットの中身は運営者が画面で確かめた（2026-12-18）。セットごとの verified があればそちらの日付 */}
+        {tr.verified((s.verified ?? COLLECTION_SOURCE.confirmed).checkedAt)}</p>
     </li>
   );
 }

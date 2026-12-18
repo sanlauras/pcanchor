@@ -142,6 +142,8 @@ function ToolList({ lang }: { lang: Lang }) {
 function ArticleList({ id, lang }: { id: Exclude<RobRunSectionId, 'tools'>; lang: Lang }) {
   const list = articlesFor(lang, id);
   if (list.length === 0) {
+    // アイテムの節は上に一覧のページが並ぶので、「まだ記事がありません」は出さない（2026-12-18）
+    if (id === 'items') return null;
     return <p className="text-sm text-fog-dim">{lang === 'en' ? 'Nothing here yet.' : 'まだ記事がありません。'}</p>;
   }
   return (

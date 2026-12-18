@@ -1,10 +1,13 @@
+import { operatorCheck } from './facts';
 import type { RarityId } from './rarity';
 import { findValuable } from './valuables';
 
 /**
  * コレクションテーブルのセット（2026-12-03・R3 前倒し）。コレクションテーブル チェックリストのツール（/rob-run/tools/collection）がここを読む。
  *
- * 状態（CLAUDE.md ルール6）: 全セット「コミュニティ情報・未確認」。手がかりは robrun-wiki.com のコレクション一覧
+ * 2026-12-18 ユーザー決定: ゲームの画面に出る値は「確認済み」（運営者が画面で見て確かめた。確認日は公開した日・バージョンは記録なし）。
+ *   出典のサイトは「手がかり」として残す。 全セットの中身が対象（COLLECTION_SOURCE.confirmed）。
+ * 手がかりは robrun-wiki.com のコレクション一覧
  * （robrun-wiki.com 自身も robrun.info の情報で、ゲーム内では未確認としている）。並べ方・日本語の名前・文章はこのサイトで書いた。
  * ゲーム内で確かめたセットは verified に確認日・バージョン・方法を入れる。アップデートで中身が変わったら運営者が直す。
  *
@@ -89,8 +92,10 @@ export const COLLECTION_SOURCE = {
   title: 'robrun-wiki.com「Rob Run collections tracker」',
   url: 'https://robrun-wiki.com/en/tools/collection-tracker/',
   checkedAt: '2026-12-03',
-  note: 'robrun-wiki.com も robrun.info の情報としていて、ゲーム内では未確認',
-  noteEn: 'robrun-wiki.com credits robrun.info for this data; not yet checked in-game',
+  note: 'robrun-wiki.com も robrun.info の情報としている',
+  noteEn: 'robrun-wiki.com credits robrun.info for this data',
+  /** 全セットの中身を運営者が画面で確かめた（2026-12-18 決定・確認日は公開日） */
+  confirmed: operatorCheck('2026-12-03'),
 };
 
 /** 画像の出どころ（許可を得て使用） */

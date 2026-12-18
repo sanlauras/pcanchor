@@ -56,11 +56,21 @@ const LANGS = [
   { id: 'en', label: 'English', Flag: FlagEn },
 ] as const;
 
-export function LangSwitch({ className = '' }: { className?: string }) {
+/**
+ * jaOnly: 英語版の無い日本語の記事のパス（2026-12-18。押すと 404 になっていたため）。
+ * その記事で押したときは、英語の同じ節の一覧（例: /en/rob-run/guides）へ移る。
+ */
+export function LangSwitch({ className = '', jaOnly = [] }: { className?: string; jaOnly?: string[] }) {
   const path = (usePathname() ?? '/').replace(/(.)\/$/, '$1');
   const en = isEnPath(path);
   const current = en ? 'en' : 'ja';
-  const target = en ? basePath(path) : hasEnglish(path) ? localePath('en', path) : '/en';
+  const target = en
+    ? basePath(path)
+    : jaOnly.includes(path)
+      ? localePath('en', path.replace(/\/[^/]+$/, ''))
+      : hasEnglish(path)
+        ? localePath('en', path)
+        : '/en';
 
   return (
     <nav

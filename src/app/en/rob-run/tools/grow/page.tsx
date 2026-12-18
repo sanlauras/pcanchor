@@ -45,8 +45,9 @@ export default function GrowPageEn() {
           so you can plant and walk away.
         </p>
         <p className="mt-2 max-w-[66ch] text-xs leading-relaxed text-fog-mute">
-          The grow times and percentages are community info I haven&apos;t timed in-game yet (checked{' '}
-          {enDate(GROW_SOURCE.checkedAt)}). Patches can change them.
+          The modification percentages are verified: I checked them by eye on the in-game screen (
+          {enDate(GROW_SOURCE.confirmed.checkedAt)}, game version not recorded). The base grow time for a table with no mods
+          isn&apos;t shown in-game, so that one is community info and unverified. Patches can change them.
         </p>
       </header>
 
@@ -69,7 +70,8 @@ export default function GrowPageEn() {
           </h2>
           <GrowTable8 />
           <p className="mt-2 text-xs leading-relaxed text-fog-mute">
-            {statusLabel(GROW_SOURCE.status, 'en')} · checked {enDate(GROW_SOURCE.checkedAt)}
+            Percentages: Verified ({enDate(GROW_SOURCE.confirmed.checkedAt)}) · base time:{' '}
+            {statusLabel(GROW_SOURCE.status, 'en')} (checked {enDate(GROW_SOURCE.checkedAt)})
           </p>
         </section>
       </div>
@@ -136,12 +138,12 @@ export default function GrowPageEn() {
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
                   {s.titleEn}
                 </a>{' '}
-                ({statusLabel(GROW_SOURCE.status, 'en')}, checked {enDate(GROW_SOURCE.checkedAt)})
+                (used as a lead; checked {enDate(GROW_SOURCE.checkedAt)})
               </li>
             ))}
             <li>
-              Modification names and images: same data as the Shipments Cost Planner (
-              {statusLabel(SHIPMENTS_SOURCE.status, 'en')}).
+              Modification names and images: same data as the Shipments Cost Planner (Verified,{' '}
+              {enDate(SHIPMENTS_SOURCE.confirmed.checkedAt)}).
             </li>
             <li>{ITEM_IMAGE_CREDIT_EN}</li>
           </ul>

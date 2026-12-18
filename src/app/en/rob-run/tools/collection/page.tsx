@@ -40,8 +40,8 @@ export default function CollectionPageEn() {
           need several of, like ×10, have − / + buttons.
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          The set contents are community info and I haven&apos;t checked them one by one in-game yet (checked{' '}
-          {enDate(COLLECTION_SOURCE.checkedAt)}). Patches can change them.
+          Verified: I checked the set contents by eye on the in-game screen ({enDate(COLLECTION_SOURCE.confirmed.checkedAt)},
+          game version not recorded). Patches can change them.
         </p>
       </header>
 
@@ -98,7 +98,7 @@ export default function CollectionPageEn() {
               >
                 robrun-wiki.com &quot;Rob Run collections tracker&quot;
               </a>{' '}
-              (community info, unverified; checked {enDate(COLLECTION_SOURCE.checkedAt)}. {COLLECTION_SOURCE.noteEn}).
+              (used as a lead; checked {enDate(COLLECTION_SOURCE.checkedAt)}. {COLLECTION_SOURCE.noteEn}).
             </li>
             <li>{ITEM_IMAGE_CREDIT_EN}</li>
           </ul>

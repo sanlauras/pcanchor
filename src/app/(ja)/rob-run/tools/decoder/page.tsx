@@ -41,8 +41,8 @@ export default function DecoderPage() {
           狙う建物を選んで、警備パネルの枠にヒューズを入れていくと、防御点と、落とすのに要るデコーダーの数が出ます。手持ちの数を入れれば、どれを何個使うかも分かります。
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          値はコミュニティ情報で、まだゲーム内で確かめていません（確認日 {DECODER_SOURCE.checkedAt}
-          ）。アップデートで変わることがあります。
+          建物の点とヒューズ・デコーダーの点は、運営者がゲーム内の画面で見て確かめた値です（確認済み・確認日 {DECODER_SOURCE.confirmed.checkedAt}
+          ・ゲームのバージョンは記録なし）。取り付けにかかる秒数は画面に出ないので未確認です。アップデートで変わることがあります。
         </p>
       </header>
 
@@ -101,7 +101,7 @@ export default function DecoderPage() {
           <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>
           <ul className="space-y-1">
             <li>
-              建物の点・ヒューズとデコーダーの点・取り付け時間・買取額:{' '}
+              建物の点・ヒューズとデコーダーの点・取り付け時間・買取額の手がかり:{' '}
               <a
                 href={DECODER_SOURCE.url}
                 target="_blank"
@@ -110,7 +110,7 @@ export default function DecoderPage() {
               >
                 {DECODER_SOURCE.title}
               </a>
-              （{DECODER_SOURCE.status}・確認日 {DECODER_SOURCE.checkedAt}）。日本語の名前と説明はこのサイトで書いたものです。
+              （確認日 {DECODER_SOURCE.checkedAt}）。点は運営者がゲーム内で確かめた確認済み、取り付け時間はコミュニティ情報・未確認です。日本語の名前と説明はこのサイトで書いたものです。
             </li>
             <li>{ITEM_IMAGE_CREDIT}</li>
           </ul>

@@ -4,7 +4,10 @@ import { SHIPMENT_BY_ID, SHIPMENTS_SOURCE } from './shipments';
 /**
  * 武器の性能比較表（/rob-run/items/weapons）のデータ（2026-12-14）。
  *
- * 状態（CLAUDE.md ルール6）: 全件「コミュニティ情報・未確認」。手がかりは robrun.info の武器ごとのページ
+ * 状態（CLAUDE.md ルール6）: 2026-12-18 のユーザー決定で、ゲームの画面に出る値（ダメージ・連射・装弾数・リロード・大きさ・値段）は
+ * 「確認済み」（運営者が画面で見て確かめた。確認日は表を公開した 2026-12-14・バージョンは記録なし。OPERATOR_CHECK）。
+ * 画面に出ない値（構える・取り出す秒・速いリロード・距離・粒の数・頭への倍率）は「コミュニティ情報・未確認」のまま。
+ * 手がかりは robrun.info の武器ごとのページ
  * （`https://robrun.info/items/<id>/`、ロシア語のファンサイト）。2026-12-14 に46件を読んで、数字だけを使った。
  * 文章・訳は写していない。種類・弾の日本語の名前はこのサイトで付けた（銃の型名は英語のまま）。
  * 出典にゲームのバージョンは書かれていない（その時点で 12/10 のパッチと 12/11 の修正が出ていた）。
@@ -93,6 +96,20 @@ export const PELLETS_SOURCE = {
   url: 'https://robrun-wiki.com/ja/wiki/weapons/',
   checkedAt: '2026-12-13',
 };
+
+/**
+ * 運営者がゲームの画面で見て確かめた値（2026-12-18 ユーザー決定。確認日は表を公開した日）。
+ * SCREEN_KEYS の項目と大きさがこの扱いになる。行ごとの checked があればそちらが優先
+ */
+export const OPERATOR_CHECK: Omit<CheckedValue, 'value'> = {
+  date: '2026-12-14',
+  version: '記録なし',
+  how: '運営者がゲーム内の画面で見て、手がかりのサイトの値と同じか確かめた',
+  howEn: 'Checked by eye on the in-game screen against the source values',
+};
+
+/** ゲームの画面に出る項目（確認済みにするもの） */
+export const SCREEN_KEYS: StatKey[] = ['damage', 'rpm', 'magazine', 'reload'];
 
 /** 値段・研究費の出典（Shipments のデータと同じ） */
 export const PRICE_SOURCE = SHIPMENTS_SOURCE;
@@ -186,7 +203,13 @@ export function statOf(w: Weapon, key: StatKey): StatValue | undefined {
   if (key === 'pellets') return w.cls === 'shotgun' ? { value: SHOTGUN_PELLETS, verified: false } : undefined;
   if (key === 'aim' || key === 'draw') return { value: w.extra[key], verified: false };
   const v = w.stats[key];
-  return v === undefined ? undefined : { value: v, verified: false };
+  if (v === undefined) return undefined;
+  return SCREEN_KEYS.includes(key) ? { value: v, verified: true, check: { value: v, ...OPERATOR_CHECK } } : { value: v, verified: false };
+}
+
+/** 大きさの確認（画面に出るので確認済み） */
+export function sizeCheck(w: Weapon): Omit<CheckedValue, 'value'> {
+  return w.checkedOther?.size ?? OPERATOR_CHECK;
 }
 
 /** 1発（散弾銃は全粒）が全部当たったときのダメージ */

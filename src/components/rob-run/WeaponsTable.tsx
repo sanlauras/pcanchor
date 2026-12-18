@@ -8,10 +8,12 @@ import {
   headDps,
   magDamage,
   NOT_SOLD,
+  OPERATOR_CHECK,
   PELLETS_SOURCE,
   PRICE_SOURCE,
   shopOf,
   shotDamage,
+  sizeCheck,
   type StatKey,
   statOf,
   sustainedDps,
@@ -306,11 +308,13 @@ function sortValue(w: Weapon, key: SortKey): number | undefined {
 
 /** 行の状態: 全部未確認・全部確認済み・一部 */
 function rowStatus(w: Weapon): 'unverified' | 'verified' | 'partial' {
-  const n = Object.keys(w.checked ?? {}).length + Object.keys(w.checkedOther ?? {}).length;
+  // ダメージ・連射・装弾数・距離・リロード・のぞく速度・取り出す（＋速いリロード・粒の数）と大きさ。
+  // 画面に出る値は確認済み（2026-12-18）、出ない値は未確認なので、ふつうは「一部確認済み」になる
+  const keys: StatKey[] = ['damage', 'rpm', 'magazine', 'range', 'reload', 'aim', 'draw', 'fastReload', 'pellets'];
+  const vals = keys.map((k) => statOf(w, k)).filter((v) => v !== undefined);
+  const n = vals.filter((v) => v.verified).length + 1; // 大きさ（sizeCheck）は確認済み
   if (n === 0) return 'unverified';
-  // ダメージ・連射・装弾数・距離・リロード・のぞく速度・取り出す・大きさ（＋速いリロード・粒の数）
-  const total = 8 + (w.cls === 'shotgun' ? 1 : 0) + (w.stats.fastReload === undefined ? 0 : 1);
-  return n >= total ? 'verified' : 'partial';
+  return n >= vals.length + 1 ? 'verified' : 'partial';
 }
 
 function Thumb({ w, small = false }: { w: Weapon; small?: boolean }) {
@@ -409,16 +413,17 @@ function Detail({ w, lang, tr }: { w: Weapon; lang: Lang; tr: Tr }) {
     stat('aim', d.aimLong, sec),
     stat('draw', d.drawLong, sec),
     stat('range', tr.range, num),
-    { label: tr.size, value: sizeText(w.extra.size), check: w.checkedOther?.size, source: src },
+    { label: tr.size, value: sizeText(w.extra.size), check: sizeCheck(w), source: src },
     { label: d.mode, value: w.mode === 'auto' ? tr.auto : tr.single, source: src },
     { label: d.ammo, value: en ? ammo.ammoEn : ammo.ammoJa, source: src },
     shop
-      ? { label: tr.price, value: money(shop.price), source: priceSrc }
+      ? { label: tr.price, value: money(shop.price), check: OPERATOR_CHECK, source: priceSrc }
       : { label: d.obtain, value: en ? (NOT_SOLD[w.id]?.en ?? '—') : (NOT_SOLD[w.id]?.ja ?? '—'), source: src },
     shop
       ? {
           label: d.research,
           value: `${shop.research ? money(shop.research) : d.free}${dot(lang)}${shop.tier ? d.tier(ROMAN[shop.tier]) : d.unknownTier}`,
+          check: OPERATOR_CHECK,
           source: priceSrc,
         }
       : null,

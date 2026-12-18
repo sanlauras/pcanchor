@@ -44,8 +44,8 @@ export default function ShipmentsPage() {
           のパソコン（Shipments）で研究しておく必要があります。研究には順番があり、欲しい物の手前にある研究もすべて済ませなければなりません。このページでは、その順番を木の形で見せ、欲しい物までにかかるお金を足し合わせます。
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          値はコミュニティ情報で、まだゲーム内で確かめていません（確認日 {SHIPMENTS_SOURCE.checkedAt}
-          ）。アップデートやサーバーによって変わることがあります。
+          研究費と購入費は、運営者がゲーム内の画面で見て確かめた値です（確認済み・確認日 {SHIPMENTS_SOURCE.confirmed.checkedAt}
+          ・ゲームのバージョンは記録なし）。アップデートやサーバーによって変わることがあります。
         </p>
       </header>
 
@@ -106,7 +106,7 @@ export default function ShipmentsPage() {
           <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>
           <ul className="space-y-1">
             <li>
-              研究費・購入費・前提・店のティア・刑期・レア度:{' '}
+              研究費・購入費・前提・店のティア・刑期・レア度の手がかり:{' '}
               <a
                 href={SHIPMENTS_SOURCE.url}
                 target="_blank"
@@ -115,7 +115,7 @@ export default function ShipmentsPage() {
               >
                 {SHIPMENTS_SOURCE.title}
               </a>
-              （{SHIPMENTS_SOURCE.status}・確認日 {SHIPMENTS_SOURCE.checkedAt}）。日本語の名前と説明はこのサイトで書いたものです。
+              （確認日 {SHIPMENTS_SOURCE.checkedAt}）。研究費と購入費は運営者がゲーム内で確かめた確認済みです。日本語の名前と説明はこのサイトで書いたものです。
             </li>
             <li>{ITEM_IMAGE_CREDIT}</li>
           </ul>

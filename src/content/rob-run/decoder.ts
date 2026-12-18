@@ -1,7 +1,10 @@
+import { operatorCheck } from './facts';
 /**
  * デコーダー計算の値（2026-12-03）。拠点の建物の警備パネル・ヒューズ・デコーダー。
  *
- * 状態はすべて「コミュニティ情報・未確認」（CLAUDE.md ルール6）。手がかりは robrun-wiki.com のデコーダー計算と
+ * 2026-12-18 ユーザー決定: ゲームの画面に出る値は「確認済み」（運営者が画面で見て確かめた。確認日は公開した日・バージョンは記録なし）。
+ *   出典のサイトは「手がかり」として残す。 品ごとの点数・防御の点が対象。取り付けの秒数（INSTALL_SECONDS）は未確認のまま。
+ * 手がかりは robrun-wiki.com のデコーダー計算と
  * 各アイテムのページで、その wiki も robrun.info が読んだゲームデータとしている。ゲーム内で確かめたら、
  * DECODER_SOURCE.status を変え、確認日・バージョン・方法を書く。
  * 日本語の名前と説明はこのサイトで書いたもの。
@@ -68,4 +71,6 @@ export const DECODER_SOURCE = {
   titleEn: 'robrun-wiki.com decoder calculator and item pages (based on game data from robrun.info)',
   url: 'https://robrun-wiki.com/ja/tools/decoder-calculator/',
   checkedAt: '2026-12-03',
+  /** 点数・防御の点を運営者が画面で確かめた（2026-12-18 決定・確認日は公開日） */
+  confirmed: operatorCheck('2026-12-03'),
 };

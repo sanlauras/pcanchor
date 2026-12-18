@@ -37,8 +37,9 @@ export default function ValuablesPageEn() {
           column header to sort by it.
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          Community info (unverified): I haven&apos;t checked these prices one by one in-game yet (last checked{' '}
-          {enDate(VALUABLES_SOURCE.checkedAt)}). Patches can change them.
+          Verified: I checked the prices, sizes and rarities by eye on the in-game screen (
+          {enDate(VALUABLES_SOURCE.confirmed.checkedAt)}, game version not recorded). The only exception is crypto_wallet,
+          which isn&apos;t in the game yet. Patches can change them.
         </p>
       </header>
 

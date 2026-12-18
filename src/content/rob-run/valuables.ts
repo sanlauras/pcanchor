@@ -1,9 +1,12 @@
+import { operatorCheck } from './facts';
 import type { RarityId } from './rarity';
 
 /**
  * 貴重品（故買屋 Fence に売る品）の一覧（2026-12-03）。アイテムの売値一覧（/rob-run/items/valuables）とコレクションテーブル チェックリストが読む。
  *
- * 状態（CLAUDE.md ルール6）: 全件「コミュニティ情報・未確認」。手がかりは robrun-wiki.com の貴重品の一覧
+ * 2026-12-18 ユーザー決定: ゲームの画面に出る値は「確認済み」（運営者が画面で見て確かめた。確認日は公開した日・バージョンは記録なし）。
+ *   出典のサイトは「手がかり」として残す。 crypto_wallet はゲームに未実装の品なので未確認のまま（UNRELEASED_VALUABLES）。
+ * 手がかりは robrun-wiki.com の貴重品の一覧
  * （robrun-wiki.com も robrun.info の値として未確認としている）。日本語の名前はこのサイトで付けた。
  * 値はアップデートで変わるので、運営者がゲーム内で確かめて直す。
  * - price: 悪名 1 のときの故買屋の買い取り額（ドル・ゲーム内通貨）
@@ -29,9 +32,14 @@ export const VALUABLES_SOURCE = {
   title: 'robrun-wiki.com「Rob Run valuables」',
   url: 'https://robrun-wiki.com/en/wiki/valuables/',
   checkedAt: '2026-12-03',
-  note: 'robrun-wiki.com も robrun.info の値としていて、ゲーム内では未確認',
-  noteEn: 'robrun-wiki.com credits robrun.info for these values; not yet checked in-game',
+  note: 'robrun-wiki.com も robrun.info の値としている',
+  noteEn: 'robrun-wiki.com credits robrun.info for these values',
+  /** 売値・大きさ・レア度を運営者が画面で確かめた（2026-12-18 決定・確認日は公開日） */
+  confirmed: operatorCheck('2026-12-03'),
 };
+
+/** ゲームに未実装の品（確認済みにしない） */
+export const UNRELEASED_VALUABLES = ['crypto-wallet'];
 
 /** 売値の高い順 */
 export const VALUABLES: Valuable[] = [

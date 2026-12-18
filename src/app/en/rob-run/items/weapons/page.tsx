@@ -15,6 +15,7 @@ import {
   WEAPON_FAMILIES,
   WEAPONS,
   WEAPONS_SOURCE,
+  OPERATOR_CHECK,
 } from '@/content/rob-run/weapons';
 import { enDate } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
@@ -58,9 +59,10 @@ export default function WeaponsPageEn() {
           rarity.
         </p>
         <p className="mt-2 max-w-[66ch] text-xs leading-relaxed text-fog-mute">
-          Community info (unverified): I haven&apos;t checked these numbers one by one in-game yet (last checked{' '}
-          {enDate(WEAPONS_SOURCE.checkedAt)}, game version unknown). Hit &quot;Unverified&quot; on any row to see where
-          each value comes from. Values switch to &quot;Verified&quot; as I test them in-game.
+          Damage, fire rate, mag size, reload, size and price are verified: I checked them by eye on the in-game screen (
+          {enDate(OPERATOR_CHECK.date)}, game version not recorded). Things the game doesn&apos;t show, like ADS and draw
+          time, fast reload and range, are community info and unverified. Hit &quot;Partly verified&quot; on any row to
+          see the status and source of each value.
         </p>
       </header>
 
@@ -85,7 +87,7 @@ export default function WeaponsPageEn() {
             The source doesn&apos;t give a unit, so use it to compare guns, not to measure distances.
           </p>
           <p className="mt-3">
-            &quot;Fast reload&quot; (in the panel that opens from &quot;Unverified&quot;) is what the source lists as the fast reload time. It doesn&apos;t say when the
+            &quot;Fast reload&quot; (in the panel that opens from &quot;Partly verified&quot;) is what the source lists as the fast reload time. It doesn&apos;t say when the
             fast reload kicks in. The Harris 500 and ORDR-12 are listed at 0.35s, and the source doesn&apos;t say whether
             that&apos;s per shell or the full reload.
           </p>
@@ -149,7 +151,10 @@ export default function WeaponsPageEn() {
               </a>{' '}
               (checked {enDate(PRICE_SOURCE.checkedAt)}).
             </li>
-            <li>None of these are verified in-game yet.</li>
+            <li>
+              Damage, fire rate, mag size, reload, size and price were checked by eye in-game (
+              {enDate(OPERATOR_CHECK.date)}, game version not recorded). Everything else is unverified.
+            </li>
             <li>{ITEM_IMAGE_CREDIT_EN}</li>
           </ul>
         </section>

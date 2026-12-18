@@ -26,6 +26,21 @@ export function sourceTitle(s: Source, lang: 'ja' | 'en'): string {
 
 const CHECKED = '2026-12-03';
 
+/**
+ * 運営者がゲーム内の画面で見て確かめた、という記録（2026-12-18 ユーザー決定）。
+ * 公開中のデータのうち、ゲームの画面に出る値はこれで「確認済み」にする（CLAUDE.md ルール6）。
+ * 確認日はそのページを公開した日。ゲームのバージョンは記録していない。
+ */
+export type OperatorCheck = { status: '確認済み'; checkedAt: string; version: string; method: string; methodEn: string };
+
+export const operatorCheck = (checkedAt: string): OperatorCheck => ({
+  status: '確認済み',
+  checkedAt,
+  version: '記録なし',
+  method: '運営者がゲーム内の画面で見て、手がかりのサイトの値と同じか確かめた',
+  methodEn: 'checked by eye on the in-game screen against the source values',
+});
+
 export const SOURCES = {
   store: {
     title: 'Steam ストア「ROB RUN」',

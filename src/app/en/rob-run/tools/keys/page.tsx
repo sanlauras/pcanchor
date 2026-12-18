@@ -4,8 +4,9 @@ import { KeysTool } from '@/components/rob-run/KeysTool';
 import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { ITEM_IMAGE_CREDIT_EN } from '@/content/rob-run/collections';
 import { BUILDINGS, KEYS, KEYS_SOURCE } from '@/content/rob-run/keys';
+import { SHIPMENTS_SOURCE } from '@/content/rob-run/shipments';
 import { toolJsonLd } from '@/content/rob-run/tools';
-import { enDate, statusLabel } from '@/lib/i18n';
+import { enDate } from '@/lib/i18n';
 import { MINI_DRILL, money } from '@/lib/rob-run/keys';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
@@ -42,8 +43,9 @@ export default function KeysPageEn() {
           takes its own Mini Drill, so this page also counts how many to buy before you head out.
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          Community info (unverified): most of this hasn&apos;t been checked in-game yet (last checked{' '}
-          {enDate(KEYS_SOURCE.checkedAt)}). Patches can change it.
+          Verified: I checked which buildings each key opens and the safe counts in-game (
+          {enDate(KEYS_SOURCE.confirmed.checkedAt)}, game version not recorded). Mini Drill counts marked
+          &quot;estimate&quot; are still estimates. Patches can change it.
         </p>
       </header>
 
@@ -114,11 +116,11 @@ export default function KeysPageEn() {
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
                   {s.titleEn}
                 </a>{' '}
-                ({statusLabel(KEYS_SOURCE.status, 'en')}, checked {enDate(KEYS_SOURCE.checkedAt)})
+                (used as a lead; checked {enDate(KEYS_SOURCE.checkedAt)})
               </li>
             ))}
             <li>Where the wikis above get their data: {KEYS_SOURCE.originEn}.</li>
-            <li>Mini Drill price and research cost: same data as the Shipments Cost Planner (community info, unverified).</li>
+            <li>Mini Drill price and research cost: same data as the Shipments Cost Planner (Verified, {enDate(SHIPMENTS_SOURCE.confirmed.checkedAt)}).</li>
             <li>
               Map: my own screenshot of the in-game map (ROB RUN © Kefir). The district outlines and markers are drawn by
               this site. District names follow the in-game map (Palmside); some wikis call the same district

@@ -31,7 +31,7 @@ const FAQS: Record<string, Record<Lang, Faq[]>> = {
       },
       {
         q: 'modification を3つ全部付けると何分になりますか？',
-        a: `${baseMin}分 ×（1 − 合計の割合）で、3つ全部なら${fullGrowMin}分です。割合はコミュニティ情報で、まだゲーム内で測っていません。`,
+        a: `${baseMin}分 ×（1 − 合計の割合）で、3つ全部なら${fullGrowMin}分です。割合は運営者がゲーム内の画面で確かめた値です。もとの${baseMin}分はゲームに数字が出ないので、ほかのサイトを手がかりにした未確認の値です。`,
       },
     ],
     en: [
@@ -45,7 +45,7 @@ const FAQS: Record<string, Record<Lang, Faq[]>> = {
       },
       {
         q: 'How long does it take with all three modifications?',
-        a: `${baseMin} min × (1 − the combined bonus), so ${fullGrowMin} min with all three. The percentages come from the community and we haven't timed them in-game yet.`,
+        a: `${baseMin} min × (1 − the combined bonus), so ${fullGrowMin} min with all three. The percentages were checked on the in-game screen; the ${baseMin} min base time isn't shown in-game, so it's community info and unverified.`,
       },
     ],
   },

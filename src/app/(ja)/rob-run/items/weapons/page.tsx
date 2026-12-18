@@ -15,6 +15,7 @@ import {
   WEAPON_FAMILIES,
   WEAPONS,
   WEAPONS_SOURCE,
+  OPERATOR_CHECK,
 } from '@/content/rob-run/weapons';
 import { lastUpdated } from '@/lib/changelog';
 import { datasetJsonLd, pageMetadata } from '@/lib/seo';
@@ -84,8 +85,8 @@ export default function WeaponsPage() {
           丁）。表の左上の Mk1・Mk2・Mk3 で、どの Mk の数字を並べるかを切り替えられます。最初は DPS（1秒あたりのダメージ）の高い順で、見出しを押すと並べ替えられます。名前の下の色はレア度です。
         </p>
         <p className="mt-2 max-w-[66ch] text-xs leading-relaxed text-fog-mute">
-          数字はコミュニティ情報で、まだゲーム内で1つずつ確かめてはいません（確認日 {WEAPONS_SOURCE.checkedAt}
-          ・ゲームのバージョンは不明）。右端の「未確認」を押すと、その武器の値ごとの出典が開きます。ゲーム内で確かめた値から「確認済み」に変えていきます。
+          ダメージ・連射・装弾数・リロード・大きさ・値段は、運営者がゲーム内の画面で見て確かめた値です（確認済み・確認日 {OPERATOR_CHECK.date}
+          ・ゲームのバージョンは記録なし）。構える・取り出す秒数、速いリロード、距離のように画面に出ない値は、ほかのサイトを手がかりにした未確認の値です。右端の「一部確認済み」を押すと、値ごとの状態と出典が開きます。
         </p>
       </header>
 
@@ -106,7 +107,7 @@ export default function WeaponsPage() {
             頭に当たったときは、どの武器もダメージが{HEAD_MULTIPLIER}倍とされています（未確認）。DPS の下の「頭」は、頭に当て続けたときの DPS で、DPS の{HEAD_MULTIPLIER}倍です。「距離」は全ダメージが届く距離で、それより遠いとダメージが落ちます。出典に単位が書かれていないので、数字は比べるためだけに使ってください。
           </p>
           <p className="mt-3">
-            右端の「未確認」から開く欄の「速いリロード」は、出典で速いリロードとされている秒数です。どういうときに速くなるのかは出典に書かれていません。Harris 500 と ORDR-12
+            右端の「一部確認済み」から開く欄の「速いリロード」は、出典で速いリロードとされている秒数です。どういうときに速くなるのかは出典に書かれていません。Harris 500 と ORDR-12
             のリロードは 0.35 秒とされていますが、これが1発込める時間なのか全部込める時間なのかは出典に書かれていません。
           </p>
           <p className="mt-3">
@@ -139,11 +140,11 @@ export default function WeaponsPage() {
           <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>
           <ul className="space-y-1">
             <li>
-              ダメージ・連射・装弾数・距離・リロード・のぞく速度・取り出す時間・大きさ・射撃の形・弾・レア度:{' '}
+              ダメージ・連射・装弾数・距離・リロード・のぞく速度・取り出す時間・大きさ・射撃の形・弾・レア度の手がかり:{' '}
               <a href={WEAPONS_SOURCE.url} target="_blank" rel="noopener noreferrer" className={link}>
                 {WEAPONS_SOURCE.title}
               </a>
-              （確認日 {WEAPONS_SOURCE.checkedAt}。武器ごとのページは表の「未確認」から開けます）
+              （確認日 {WEAPONS_SOURCE.checkedAt}。武器ごとのページは表の「一部確認済み」から開けます）
             </li>
             <li>
               ショットガンの粒の数:{' '}
@@ -153,13 +154,16 @@ export default function WeaponsPage() {
               （確認日 {PELLETS_SOURCE.checkedAt}）
             </li>
             <li>
-              値段・研究費・店のティア:{' '}
+              値段・研究費・店のティアの手がかり:{' '}
               <a href={PRICE_SOURCE.url} target="_blank" rel="noopener noreferrer" className={link}>
                 {PRICE_SOURCE.title}
               </a>
               （確認日 {PRICE_SOURCE.checkedAt}）
             </li>
-            <li>どれもゲーム内では未確認です。種類と弾の日本語の名前、説明はこのサイトで書いたものです。</li>
+            <li>
+              ダメージ・連射・装弾数・リロード・大きさ・値段は、運営者がゲーム内の画面で見て確かめました（確認済み・確認日 {OPERATOR_CHECK.date}
+              ・ゲームのバージョンは記録なし）。そのほかの値はゲーム内では未確認です。種類と弾の日本語の名前、説明はこのサイトで書いたものです。
+            </li>
             <li>{ITEM_IMAGE_CREDIT}</li>
           </ul>
         </section>

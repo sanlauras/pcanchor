@@ -41,8 +41,8 @@ export default function CollectionPage() {
           のような数の要る品は −／＋ で数えられます。
         </p>
         <p className="mt-2 text-xs text-fog-mute">
-          中身はコミュニティ情報で、まだゲーム内で1つずつ確かめてはいません（確認日 {COLLECTION_SOURCE.checkedAt}
-          ）。アップデートで変わることがあります。
+          セットの中身は、運営者がゲーム内の画面で見て確かめたものです（確認済み・確認日 {COLLECTION_SOURCE.confirmed.checkedAt}
+          ・ゲームのバージョンは記録なし）。アップデートで変わることがあります。
         </p>
       </header>
 
@@ -88,7 +88,7 @@ export default function CollectionPage() {
           <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>
           <ul className="space-y-1">
             <li>
-              セットの中身:{' '}
+              セットの中身の手がかり:{' '}
               <a
                 href={COLLECTION_SOURCE.url}
                 target="_blank"

@@ -1,7 +1,10 @@
 import Link from 'next/link';
+import { articleHref, ROB_RUN_ARTICLES, ROB_RUN_ARTICLES_EN } from '@/content/rob-run/articles';
 import { ROB_RUN_STATUS } from '@/content/rob-run/status';
-import type { Lang } from '@/lib/i18n';
+import { localePath, type Lang } from '@/lib/i18n';
 import { mainNav } from '@/lib/nav';
+import { ROB_RUN_SECTIONS } from '@/content/rob-run/sections';
+import { sectionHasContent } from '@/components/rob-run/SectionPage';
 import { searchEntries } from '@/lib/search-index';
 import { SITE } from '@/lib/site';
 import { LangSwitch } from './LangSwitch';
@@ -18,8 +21,15 @@ import { SiteSearch } from './SiteSearch';
  */
 export function SiteHeader({ lang = 'ja' }: { lang?: Lang }) {
   const search = searchEntries(lang);
-  const nav = mainNav(lang);
+  // 中身の無い節（いまは「設定・デバイス」）はメニューに出さない（2026-12-18。空のページへ案内しないため。AdSense の見直し）
+  const emptyHrefs = new Set(
+    ROB_RUN_SECTIONS.filter((s) => !sectionHasContent(s.id)).map((s) => localePath(lang, s.href)),
+  );
+  const nav = mainNav(lang).filter((n) => !emptyHrefs.has(n.href));
   const en = lang === 'en';
+  // 英語版の無い日本語の記事（言語の切り替えで 404 にしないため）
+  const enPaths = new Set(ROB_RUN_ARTICLES_EN.map(articleHref));
+  const jaOnly = ROB_RUN_ARTICLES.map(articleHref).filter((p) => !enPaths.has(p));
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-night text-fog">
       <div className="relative mx-auto flex h-13 max-w-[1240px] items-center gap-5 px-5 lg:h-14">
@@ -29,7 +39,7 @@ export function SiteHeader({ lang = 'ja' }: { lang?: Lang }) {
         </Link>
         <SiteSearch entries={search} className="hidden w-full max-w-md lg:block" />
         {/* 日本語 ⇔ 英語（2026-12-11）。スマホではメニューの左に */}
-        <LangSwitch className="ml-auto lg:ml-auto" />
+        <LangSwitch className="ml-auto lg:ml-auto" jaOnly={jaOnly} />
         <MobileNav items={nav} search={search} />
       </div>
       <DesktopNav items={nav} />
