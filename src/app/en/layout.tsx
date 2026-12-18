@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next';
+import { AdSense } from '@/components/AdSense';
 import { Analytics } from '@/components/Analytics';
 import { GrowDock } from '@/components/rob-run/GrowDock';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader, StatusStrip } from '@/components/site/SiteHeader';
-import { SITE } from '@/lib/site';
+import { ADSENSE_CLIENT, SITE } from '@/lib/site';
 import { fontVars } from '../fonts';
 import '../globals.css';
 
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
     siteName: SITE.nameEn,
   },
   twitter: { card: 'summary_large_image' },
+  other: { 'google-adsense-account': ADSENSE_CLIENT },
 };
 
 export default function EnglishLayout({ children }: LayoutProps<'/en'>) {
@@ -42,6 +44,7 @@ export default function EnglishLayout({ children }: LayoutProps<'/en'>) {
     <html lang="en" className={`${fontVars} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <Analytics />
+        <AdSense />
         <SiteHeader lang="en" />
         <StatusStrip lang="en" />
         <div className="flex-1">{children}</div>

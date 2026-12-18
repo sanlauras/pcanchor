@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next';
+import { AdSense } from '@/components/AdSense';
 import { Analytics } from '@/components/Analytics';
 import { GrowDock } from '@/components/rob-run/GrowDock';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader, StatusStrip } from '@/components/site/SiteHeader';
-import { OPERATOR, SITE } from '@/lib/site';
+import { ADSENSE_CLIENT, OPERATOR, SITE } from '@/lib/site';
 import { fontVars } from '../fonts';
 import '../globals.css';
 
@@ -36,6 +37,8 @@ export const metadata: Metadata = {
   verification: {
     google: 'N05x0Q_9dPRmn4rp6M4lhw9EX6ykCmzRdXGfgWgmbxs',
   },
+  // AdSense のサイトの確認（2026-12-19）。タグ（AdSense.tsx）と同じ番号
+  other: { 'google-adsense-account': ADSENSE_CLIENT },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
@@ -75,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="ja" className={`${fontVars} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <Analytics />
+        <AdSense />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

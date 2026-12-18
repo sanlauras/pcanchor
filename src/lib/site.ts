@@ -25,6 +25,12 @@ export const OPERATOR = {
   name: 'そうし',
 } as const;
 
+/**
+ * Google AdSense のサイト運営者 ID（2026-12-19 申し込み）。秘密の値ではない（全ページの HTML に出る）。
+ * 使う所: src/components/AdSense.tsx（タグ）、各 layout の google-adsense-account のメタタグ、public/ads.txt（ここと同じ番号を手で書く）
+ */
+export const ADSENSE_CLIENT = 'ca-pub-3156782749030458';
+
 /** 絶対URLを作る。canonical と sitemap で使う */
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE.url).toString();
