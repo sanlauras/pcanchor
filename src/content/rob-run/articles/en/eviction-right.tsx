@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { RobRunArticle, RobRunArticleModule } from '../../articles';
 import type { Source } from '../../facts';
 import { DECODERS, STRUCTURES, FUSES } from '../../decoder';
+import { TikTokPost } from '@/components/rob-run/TikTokPost';
 
 /*
  * 英語版のガイド「Eviction Right」（2026-12-19 に下書き）。
@@ -28,6 +29,7 @@ const SRC = {
   helpWipe: o('Kefir help: "What is the Federal Raid (Wipe)?"', `${HELP}1346-what-is-the-federal-raid-wipe/`),
   infoItem: c('robrun.info: "Eviction Right"', 'https://robrun.info/en/items/evict_plot_1/'),
   wikiItem: c('robrun-wiki.com: "Eviction Right"', 'https://robrun-wiki.com/en/wiki/gadgets/eviction-right/'),
+  tiktok: c('TikTok: @kidmontana11 (2026-11-18)', 'https://www.tiktok.com/@kidmontana11/video/7709495013347986695'),
   outputlag: c('outputlag: "ROB RUN Christmas Update" (updated 2026-12-19)', 'https://outputlag.com/guides/rob-run-christmas-update/'),
 } satisfies Record<string, Source>;
 
@@ -221,6 +223,13 @@ function Body() {
         everything on the property, furniture, buildings and any cars parked inside. Right now that&apos;s the only way to
         get someone else&apos;s car (<S s={SRC.newsFaq}>Kefir, Oct 2</S>).
       </p>
+      <TikTokPost
+        url="https://www.tiktok.com/@kidmontana11/video/7709495013347986695"
+        author="@kidmontana11"
+        date="2026-11-18"
+        note="A player using an Eviction Right (community, unverified). It was posted before the Dec 18 update, so the eviction may take longer now than it does here."
+        lang="en"
+      />
       <p className="mt-3">
         The loot doesn&apos;t scatter, though. It seems to land in a box called Temporary Storage. On a friend&apos;s screen
         (Russian client) the box showed 14:57 left, with options to open it or take it as cargo <Tag b="community" />. Anyone can

@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-19',
+    title: 'Eviction Right の記事に、実際に使っている TikTok の動画を足した',
+    body: 'プレイヤーが Eviction Right を使っている TikTok の動画を、TikTok の公式の埋め込みで載せました（動画の近くまで読み進めたときだけ読み込みます）。プライバシーポリシーに TikTok の埋め込みの節を足しました。',
+    areas: ['/rob-run/guides/eviction-right', '/privacy'],
+  },
+  {
+    date: '2026-12-19',
     title: 'Eviction Right の記事に、一時保管庫の中身をほかのプレイヤーも取れることを足した',
     body: '立ち退きのあとに出る一時保管庫の中身は、立ち退かせた側だけでなく、ほかのプレイヤーも取れることを、運営者が確かめて「確認済み」で足しました。英語版も同じです。',
     areas: ['/rob-run/guides/eviction-right'],

@@ -38,6 +38,13 @@ export default function PrivacyPage() {
           </p>
         </section>
         <section>
+          {/* 2026-12-19 追加。プレイヤーの TikTok の動画の埋め込み（src/components/rob-run/TikTokPost.tsx） */}
+          <h2 className="mb-2 text-lg font-bold text-fog">TikTok の動画の表示について</h2>
+          <p>
+            一部の記事では、TikTok の動画を TikTok の公式の埋め込みプレーヤーで表示しています。動画の場所が画面に入る少し手前になったときに、TikTok のプレーヤーが読み込まれ、TikTok の Cookie が使われることがあります。動画の場所が画面に入らなければ、TikTok のプレーヤーも Cookie も読み込みません。TikTok によるデータの扱いは、TikTok のプライバシーポリシーをご確認ください。
+          </p>
+        </section>
+        <section>
           {/*
             2026-11-09 書き換え。ユーザーの決定で、アフィリエイトのリンク（Amazon）を画面から外したため。
             リンクを戻すとき（src/lib/affiliate.ts の AFFILIATE_LINKS_ENABLED）は、この節を

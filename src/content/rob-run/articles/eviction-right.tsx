@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { RobRunArticle, RobRunArticleModule } from '../articles';
 import type { Source } from '../facts';
 import { DECODERS, STRUCTURES, FUSES } from '../decoder';
+import { TikTokPost } from '@/components/rob-run/TikTokPost';
 
 /*
  * ガイド「Eviction Right」（2026-12-19 に下書き。ユーザーの依頼）。
@@ -34,6 +35,7 @@ const SRC = {
   helpWipe: o('Kefir ヘルプ「What is the Federal Raid (Wipe)?」', `${HELP}1346-what-is-the-federal-raid-wipe/`),
   infoItem: c('robrun.info「Eviction Right」', 'https://robrun.info/en/items/evict_plot_1/'),
   wikiItem: c('robrun-wiki.com「Eviction Right」', 'https://robrun-wiki.com/en/wiki/gadgets/eviction-right/'),
+  tiktok: c('TikTok「@kidmontana11」の動画（2026-11-18）', 'https://www.tiktok.com/@kidmontana11/video/7709495013347986695'),
   outputlag: c('outputlag「ROB RUN Christmas Update」（2026-12-19 更新）', 'https://outputlag.com/guides/rob-run-christmas-update/'),
 } satisfies Record<string, Source>;
 
@@ -231,6 +233,12 @@ function Body() {
         公式も、拠点を地図から消すには「とても珍しい、拾うしかないアイテム」が要り、使えば家具・建物・中に止めた車まで敷地の全部を奪える、と答えています。他人の車を手に入れる方法は、今はこれしかないそうです（
         <S s={SRC.newsFaq}>公式・10月2日</S>）。
       </p>
+      <TikTokPost
+        url="https://www.tiktok.com/@kidmontana11/video/7709495013347986695"
+        author="@kidmontana11"
+        date="2026-11-18"
+        note="ほかのプレイヤーが Eviction Right を使っている動画です（コミュニティ情報・未確認）。12月18日のアップデートより前の投稿なので、立ち退きにかかる時間は今より短いかもしれません。"
+      />
       <p className="mt-3">
         落ちた物は、地面にばらばらに散らばるのではなく、「一時保管庫」という箱に入って出てくるようです。友人の画面（ロシア語の表示）では、箱に残り 14 分 57 秒の時間が出ていて、「開ける」と「荷物を取る」を選べました
         <Tag b="community" />。この箱の中身は、立ち退かせた側だけでなく、ほかのプレイヤーも取れます（確認済み）。15 分ほどで消えるとすれば、立ち退かせたあとは、横取りされる前に急いで運び出すことになります。時間が切れたあとどうなるかは分かっていません。
