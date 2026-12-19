@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-19',
+    title: 'ガイド「Eviction Right」を追加（日本語・英語）',
+    body: '相手の土地と家を丸ごと消す Eviction Right の、Lenny のモーテルでの物々交換の条件（デコーダー エピック 50 個＋レジェンダリー 5 個）、11月17日に消えて12月18日に戻った経緯、全部のパネルを破ってから Plot Plan に使う手順、使われる側に残るものをまとめました。物々交換の画面・アイテムの説明・Plot Plan は運営者がゲーム内で撮った画面です。家の記事からもリンクしています。',
+    areas: ['/', '/rob-run/guides', '/rob-run/guides/eviction-right', '/rob-run/guides/house', '/en/rob-run/guides'],
+  },
+  {
+    date: '2026-12-19',
     title: 'プライバシーポリシー・利用規約・お問い合わせ・更新履歴の見た目を、今のサイトに合わせた',
     body: '前のサイトのままだった見出しの大きさ・文字・色を、ほかのページと同じにしました。お問い合わせの文に残っていた前のサイトの言い回しも直し、連絡先のメールをサイトのドメインのアドレス（contact@pcanchor.jp）に変えました。',
     areas: ['/privacy', '/terms', '/contact', '/changelog'],

@@ -446,7 +446,12 @@ function Body() {
           Kefir originally said wiping someone&apos;s whole base takes a very rare item, and that it takes the furniture,
           buildings and even the cars inside (<S s={SRC.newsFaq}>official, Oct 2</S>). Since the Dec 18 update, that item,
           the Eviction Right, can be bartered for again. It now costs more decoders and the eviction takes longer; Kefir
-          didn&apos;t give numbers for either (<S s={SRC.newsXmas}>official, Dec 18</S>).
+          didn&apos;t give numbers for either (<S s={SRC.newsXmas}>official, Dec 18</S>). The barter cost and how to use it
+          are in the
+          <Link href="/en/rob-run/guides/eviction-right" className="mx-1 text-lamp underline">
+            Eviction Right guide
+          </Link>
+          .
         </li>
         <li>
           Surrender while your base is under a raid block and your stuff at home can drop as loot, and its value
