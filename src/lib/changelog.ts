@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-19',
+    title: 'Eviction Right の記事に、一時保管庫の中身をほかのプレイヤーも取れることを足した',
+    body: '立ち退きのあとに出る一時保管庫の中身は、立ち退かせた側だけでなく、ほかのプレイヤーも取れることを、運営者が確かめて「確認済み」で足しました。英語版も同じです。',
+    areas: ['/rob-run/guides/eviction-right'],
+  },
+  {
+    date: '2026-12-19',
     title: 'ガイド「Eviction Right」を追加（日本語・英語）',
     body: '相手の土地と家を丸ごと消す Eviction Right の、Lenny のモーテルでの物々交換の条件（デコーダー エピック 50 個＋レジェンダリー 5 個）、11月17日に消えて12月18日に戻った経緯、全部のパネルを破ってから Plot Plan に使う手順、使われる側に残るものをまとめました。物々交換の画面・アイテムの説明・Plot Plan は運営者がゲーム内で撮った画面です。家の記事からもリンクしています。',
     areas: ['/', '/rob-run/guides', '/rob-run/guides/eviction-right', '/rob-run/guides/house', '/en/rob-run/guides'],

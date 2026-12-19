@@ -186,7 +186,7 @@ const UNKNOWNS = [
   'Whether the owner can stop it by repairing a panel mid-eviction',
   'Whether the Eviction Right is used up, or how many times it works',
   'How big the attacker’s share is (the item text just says you keep “a portion”)',
-  'Whether anyone, not just the attacker, can take what’s in the Temporary Storage, and what happens when its timer ends',
+  'What happens to the Temporary Storage when its timer runs out',
 ];
 
 /** 記事の一番上の画像（2026-12-19。ユーザーの指定で物々交換の画面を大きく使う）。画像は scripts/make-eviction-shots.mjs */
@@ -223,9 +223,9 @@ function Body() {
       </p>
       <p className="mt-3">
         The loot doesn&apos;t scatter, though. It seems to land in a box called Temporary Storage. On a friend&apos;s screen
-        (Russian client) the box showed 14:57 left, with options to open it or take it as cargo <Tag b="community" />. If it
-        really lasts about 15 minutes, you&apos;ll want to haul it out fast after an eviction. Nobody I know has checked
-        what happens when the timer runs out.
+        (Russian client) the box showed 14:57 left, with options to open it or take it as cargo <Tag b="community" />. Anyone can
+        loot that box, not just the player who did the evicting (Verified). If it really lasts about 15 minutes, you&apos;ll
+        want to haul it out fast before someone else does. Nobody I know has checked what happens when the timer runs out.
       </p>
 
       <h2 id="get" className={h2}>Getting one: the barter at Lenny&apos;s Motel</h2>
