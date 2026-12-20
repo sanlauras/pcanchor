@@ -318,6 +318,14 @@ function Body() {
           .
         </li>
         <li>
+          Put a First Aid Cabinet in your other buildings too, so you can respawn somewhere other than inside the house or at
+          Lenny&apos;s Motel and fight back mid-raid. Setup is in the
+          <Link href="/en/rob-run/guides/first-aid-cabinet" className="mx-1 text-lamp underline">
+            First Aid Cabinet guide
+          </Link>
+          .
+        </li>
+        <li>
           Surrendering while your house is under a raid block can drop its contents as loot (<S s={SRC.newsXmas}>Kefir, Dec 18</S>
           ). If your base is being hit, don&apos;t turn yourself in.
         </li>

@@ -11,6 +11,7 @@ import { article as jammer } from './articles/jammer';
 import { article as vipPassLeak } from './articles/vip-pass-leak';
 import { article as christmasUpdate } from './articles/christmas-update';
 import { article as evictionRight } from './articles/eviction-right';
+import { article as firstAidCabinet } from './articles/first-aid-cabinet';
 import { article as changeServerEn } from './articles/en/change-server';
 import { article as soloModeEn } from './articles/en/solo-mode';
 import { article as christmasUpdateEn } from './articles/en/christmas-update';
@@ -22,6 +23,7 @@ import { article as jammerEn } from './articles/en/jammer';
 import { article as mansionCryptoFarmLeakEn } from './articles/en/mansion-crypto-farm-leak';
 import { article as vipPassLeakEn } from './articles/en/vip-pass-leak';
 import { article as evictionRightEn } from './articles/en/eviction-right';
+import { article as firstAidCabinetEn } from './articles/en/first-aid-cabinet';
 
 /**
  * ROB RUN の記事の一覧（2026-12-03 に型だけ、2026-12-09 に記事の仕組み・R2）。
@@ -74,6 +76,7 @@ const ALL: RobRunArticleModule[] = [
   christmasUpdate,
   vipPassLeak,
   evictionRight,
+  firstAidCabinet,
 ];
 
 const showDrafts = process.env.NODE_ENV === 'development';
@@ -100,6 +103,7 @@ const ALL_EN: RobRunArticleModule[] = [
   mansionCryptoFarmLeakEn,
   vipPassLeakEn,
   evictionRightEn,
+  firstAidCabinetEn,
 ];
 
 export const ROB_RUN_ARTICLE_MODULES_EN: RobRunArticleModule[] = ALL_EN.filter(

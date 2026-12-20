@@ -386,7 +386,11 @@ function Body() {
       <h2 id="inside" className={h2}>家でできること</h2>
       <p>
         公式のお知らせによると、家にははじめからノートPC・救急箱・棚がいくつかあり、ほかの家具や作業台は自分で置きます。建物も家具も、持ち物からアイテムとして置きます。死んだときは家から復活します（
-        <S s={SRC.newsBase}>公式・10月16日</S>）。
+        <S s={SRC.newsBase}>公式・10月16日</S>）。救急箱（First Aid Cabinet）をほかの建物にも置くと、そこからも復活できます。使い方は
+        <Link href="/rob-run/guides/first-aid-cabinet" className="mx-1 text-lamp underline">
+          First Aid Cabinet の記事
+        </Link>
+        に書いています。
       </p>
       <ul className="mt-3 list-disc space-y-1 pl-5 marker:text-line-strong">
         <li>

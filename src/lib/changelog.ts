@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-20',
+    title: 'ガイド「First Aid Cabinet」を公開した',
+    body: '救急箱（First Aid Cabinet）の記事を足しました。置いた建物が復活先に加わるので、全部の建物に置いて戦う装備も一緒に置いておく使い方を、運営者のスクショ付きで書いています。家の記事と Eviction Right の記事からリンクしました。',
+    areas: ['/rob-run/guides/first-aid-cabinet', '/rob-run/guides/house', '/rob-run/guides/eviction-right'],
+  },
+  {
     date: '2026-12-19',
     title: 'Eviction Right の記事に、実際に使っている TikTok の動画を足した',
     body: 'プレイヤーが Eviction Right を使っている TikTok の動画を、TikTok の公式の埋め込みで載せました（動画の近くまで読み進めたときだけ読み込みます）。プライバシーポリシーに TikTok の埋め込みの節を足しました。',

@@ -320,6 +320,13 @@ function Body() {
           にあります。
         </li>
         <li>
+          ほかの建物にも救急箱（First Aid Cabinet）を置いておくと、攻められている最中でも家の中や Lenny&apos;s Motel 以外から復活して戦い直せます。置き方は
+          <Link href="/rob-run/guides/first-aid-cabinet" className="mx-1 text-lamp underline">
+            First Aid Cabinet の記事
+          </Link>
+          にあります。
+        </li>
+        <li>
           家にレイドブロックがかかっている間に自首すると、家の中身が戦利品として落ちることがあります（<S s={SRC.newsXmas}>公式・12月18日</S>）。追われて逃げ場がないときでも、拠点が攻められている最中の自首は避けたほうが安全です。
         </li>
       </ul>

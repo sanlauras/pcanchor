@@ -369,7 +369,12 @@ function Body() {
       <p>
         According to Kefir, every house comes with a laptop, a first aid kit and some shelves; other furniture and
         workbenches you place yourself, from your inventory. You respawn at home when you die (
-        <S s={SRC.newsBase}>official, Oct 16</S>).
+        <S s={SRC.newsBase}>official, Oct 16</S>). Put a First Aid Cabinet in your other buildings and you can respawn
+        there too; see the
+        <Link href="/en/rob-run/guides/first-aid-cabinet" className="mx-1 text-lamp underline">
+          First Aid Cabinet guide
+        </Link>
+        .
       </p>
       <ul className="mt-3 list-disc space-y-1 pl-5 marker:text-line-strong">
         <li>
