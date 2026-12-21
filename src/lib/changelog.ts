@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-21',
+    title: 'ガイド「コードタブレットの貯め方と使い方」を公開した',
+    body: 'Loraine Hills の家の絵の裏にある、鍵もドリルも要らない金庫でコードタブレット（Code Tablet）を貯める方法を、運営者の動画の場面付きで書きました。満タン3個でガラスカッターと交換できることも載せています。',
+    areas: ['/rob-run/guides/code-tablet'],
+  },
+  {
     date: '2026-12-20',
     title: 'ガイド「First Aid Cabinet」を公開した',
     body: '救急箱（First Aid Cabinet）の記事を足しました。置いた建物が復活先に加わるので、全部の建物に置いて戦う装備も一緒に置いておく使い方を、運営者のスクショ付きで書いています。家の記事と Eviction Right の記事からリンクしました。',
