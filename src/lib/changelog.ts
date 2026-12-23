@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-23',
+    title: 'VIP パスのリークの記事に、ゲーム内で見つけた「VIP Room」の扉を足した',
+    body: 'ストリップクラブの中で「No VIP pass」と出る扉を、運営者の画面と地図付きで載せました。前は「遊べる範囲の外にあり、ストリップクラブとは別の場所とみられる」と書いていたので、直しています。鍵が必要と出て開かない警察署の部屋と配達のバンも足しました。',
+    areas: ['/rob-run/news/vip-pass-leak'],
+  },
+  {
     date: '2026-12-21',
     title: 'ガイド「コードタブレットの貯め方と使い方」を公開した',
     body: 'Loraine Hills の家の絵の裏にある、鍵もドリルも要らない金庫でコードタブレット（Code Tablet）を貯める方法を、運営者の動画の場面付きで書きました。満タン3個でガラスカッターと交換できることも載せています。',

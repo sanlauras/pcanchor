@@ -10,10 +10,17 @@ import type { Source } from '../facts';
  * - 「課金は見た目だけ」は Kefir のヘルプの文（公式）。VIP パスの話は Kefir から出ていない
  * - 円・ドルでいくらかは不明（B-Coins の値段の表をこのサイトは持っていない）。1日あたりの値は割り算で出した
  * - アイテムの一覧などのデータには入れない。実装されたら、ゲーム内で確かめた中身に書き換える
+ * - 2026-12-23: 運営者が VIP Room の扉をゲーム内で見つけた（ストリップクラブの中・0.7.4.4087）。前の「遊べる範囲の外・ストリップクラブとは別の場所とみられる」を直した。
+ *   同じ日に撮った警察署の Officer's Office と配達のバンは「Key required」で、VIP とは出ない。関係があるとは書かない
+ *   画像は scripts/make-vip-room-shots.mjs
  * - 英語版は、日本語の中身が決まってから足す（ユーザー決定）
  */
 
 const CHECKED = '2026-12-18';
+/** VIP Room の扉をゲーム内で確かめた日とバージョン */
+const SEEN = '2026-12-23';
+const VERSION = '0.7.4.4087';
+const IMG = '/rob-run/news/vip-pass-leak';
 
 const c = (title: string, url: string): Source => ({ title, url, checkedAt: CHECKED, kind: 'community' });
 const o = (title: string, url: string): Source => ({ title, url, checkedAt: CHECKED });
@@ -31,7 +38,7 @@ const SRC = {
   ),
   video: c('YouTube「ROB RUN Has a Paid VIP Pass Hidden in the Game Files..」Nowhere（2026-12-16）', VIDEO_URL),
   dbSoon: c('robrundb「Coming soon」（VIP pass の節）', 'https://robrundb.com/coming-soon'),
-  citySecrets: c('robrun.city「Secrets」（VIP Room の扉）', 'https://robrun.city/secrets'),
+  citySecrets: { ...c('robrun.city「Secrets」（VIP Room の扉）', 'https://robrun.city/secrets'), checkedAt: SEEN },
 } satisfies Record<string, Source>;
 
 const meta: RobRunArticle = {
@@ -40,9 +47,9 @@ const meta: RobRunArticle = {
   title: 'ROB RUN（ロブラン）のリーク情報｜有料の VIP パスについて（未実装）',
   summary: '洗浄が速くなる有料のパスがファイルにある、という話。まだゲームから買えず、Kefir も何も言っていない',
   description:
-    'ROB RUN（ロブラン）のゲームのファイルに、B-Coins で買う「VIP パス」が入っているというリーク情報を、出どころ付きでまとめました。洗浄の速さ・警官の報酬などの効果と、1日〜30日の値段、Kefir が「課金は見た目だけ」と書いていることとの食い違いを並べます。2026年12月18日の時点で未実装です。',
+    'ROB RUN（ロブラン）のゲームのファイルに、B-Coins で買う「VIP パス」が入っているというリーク情報を、出どころ付きでまとめました。洗浄の速さ・警官の報酬などの効果と、1日〜30日の値段、Kefir が「課金は見た目だけ」と書いていることとの食い違いを並べます。ストリップクラブの中にある「VIP Room」の扉も、運営者の画面付きで載せています。',
   publishedAt: CHECKED,
-  updatedAt: CHECKED,
+  updatedAt: SEEN,
   status: 'published',
   /** 一覧の表紙。リーク画像は無いので、共有画像の表を切り抜いたもの（node scripts/make-article-covers.mjs vip-pass-leak） */
   image: '/rob-run/news/vip-pass-leak/cover.webp',
@@ -56,8 +63,9 @@ const meta: RobRunArticle = {
 
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';
 
-function Tag({ kind }: { kind: 'official' | 'community' | 'unknown' }) {
+function Tag({ kind }: { kind: 'checked' | 'official' | 'community' | 'unknown' }) {
   const cls = 'inline-block shrink-0 whitespace-nowrap rounded-sm px-1.5 py-px text-[11px] leading-snug';
+  if (kind === 'checked') return <span className={`${cls} border border-lamp bg-lamp text-night-deep`}>確認済み</span>;
   if (kind === 'official') return <span className={`${cls} border border-lamp text-lamp`}>公式</span>;
   if (kind === 'unknown') return <span className={`${cls} border border-line text-fog-mute`}>不明</span>;
   return <span className={`${cls} border border-dashed border-line-strong text-fog-mute`}>コミュニティ情報・未確認</span>;
@@ -68,6 +76,26 @@ function S({ s, children }: { s: Source; children: React.ReactNode }) {
     <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
       {children}
     </a>
+  );
+}
+
+/** 運営者が撮った画面（1280×720 に切り抜いたもの） */
+function Shot({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+  return (
+    <figure className="mt-4">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`${IMG}/${src}.webp`}
+        alt={alt}
+        width={1280}
+        height={720}
+        loading="lazy"
+        className="w-full rounded border border-line"
+      />
+      <figcaption className="mt-1.5 text-xs text-fog-mute">
+        {caption}（運営者が撮った画面・{SEEN}・バージョン {VERSION}）
+      </figcaption>
+    </figure>
   );
 }
 
@@ -184,6 +212,13 @@ function Body() {
         もこの件について何も発表していません。ここに書く効果や値段は、ファンのサイトがファイルから読んだもので、出るかどうか、いつ出るか、数字がこのままかは分かりません。
       </p>
       <p className="mt-4">
+        12月23日に、ゲームの中で「No VIP pass」と出る扉を見つけました。場所と画面は
+        <a href="#room" className="mx-1 text-lamp underline">
+          VIP Room の扉
+        </a>
+        に載せています。
+      </p>
+      <p className="mt-4">
         このサイトがこの話を知ったのは、YouTube の Nowhere さんの48秒の動画（
         <S s={SRC.video}>ROB RUN Has a Paid VIP Pass Hidden in the Game Files..</S>
         、12月16日）です。数字は動画の説明欄に挙がっている出典のうち、<S s={SRC.dbSoon}>robrundb</S> のページで確かめ直しました。
@@ -218,16 +253,60 @@ function Body() {
         ファイルの VIP パスがこのまま出ると、洗浄の速さと警官の報酬が上がるので、この答えと合わなくなります。Kefir が VIP の中身を変えるのか、出さないのか、ヘルプの書き方を変えるのかは、今は分かりません。どれになっても、出てきたら書き足します。
       </p>
 
-      <h2 id="room" className={h2}>ゲームの中にある「VIP Room」の扉</h2>
+      <h2 id="room" className={h2}>ストリップクラブの中に「VIP Room」の扉がある</h2>
       <p>
+        <Tag kind="checked" />{' '}
+        <span>
+          Sunny Beach のストリップクラブの中に、「VIP ROOM」と出る扉があります。入口からステージの手前を左へ入り、赤いじゅうたんの廊下を進んだ先です。E（Open）を押すと「No VIP pass」（VIP パスを持っていない）と出て、開きません。犯罪者になる前の、一般人の状態で試しました。
+        </span>
+      </p>
+      <Shot
+        src="door"
+        alt="暗い廊下の扉の前。「VIP ROOM」「E Open」の表示と、画面の下に「No VIP pass」の文字"
+        caption="E を押すと「No VIP pass」と出る"
+      />
+      <Shot
+        src="door-map"
+        alt="Looty Bay の地図の Sunny Beach の南西。黄緑の矢印の横に、ハイヒールの印が付いた建物"
+        caption="扉のある建物。黄緑の矢印の横の、ハイヒールの印がストリップクラブ"
+      />
+      <p className="mt-4">
+        VIP パスという言葉がゲームの画面に出ることは、これで確かめられました。ただ、この扉が求めているパスが、ファイルにある有料のパスと同じ物かは <Tag kind="unknown" />{' '}
+        です。扉の先に何があるかも見えません。
+      </p>
+      <p className="mt-4">
         <Tag kind="community" />{' '}
         <span>
-          <S s={SRC.citySecrets}>robrun.city</S> によると、西の出口から230mほど先、遊べる範囲の外に「VIP Room」という扉があり、開けようとすると「No VIP pass」と出るそうです。このサイトの
+          <S s={SRC.citySecrets}>robrun.city</S> は、VIP パスはまだゲームに無く、ルームキーで開くストリップクラブの VIP ルームはこれとは別の扉だと書いています。ルームキーのほうは
           <Link href="/rob-run/tools/keys" className="mx-1 text-lamp underline">
             鍵と金庫の地図
           </Link>
-          にあるストリップクラブの VIP ルーム（ルームキーで開く部屋）とは、別の場所とみられます。運営者はまだこの扉を見に行っていません。行けたら、画面を撮って確認済みに変えます。
+          にあります。
         </span>
+      </p>
+      <p className="mt-4 border-l-2 border-line-strong pl-3 text-sm text-fog-dim">
+        訂正（{SEEN}）: 前はこの扉を「遊べる範囲の外にあり、ストリップクラブとは別の場所とみられる」と書いていました。実際はストリップクラブの中でした。
+      </p>
+
+      <h3 id="other-locked" className="mt-10 mb-3 font-bold text-fog">ほかにも開かない所が2つあった</h3>
+      <p>
+        <Tag kind="checked" />{' '}
+        <span>
+          同じ日に、警察署の「OFFICER&apos;S OFFICE」の扉と、街に止まっている「CARGO VAN」も試しました。どちらも出るのは「Key required」（鍵が必要）で、VIP パスとは出ません。VIP と関係があるかは分かりません。
+        </span>
+      </p>
+      <Shot
+        src="office"
+        alt="警察署の白い扉。「OFFICER'S OFFICE」「E Unlock」の表示と「Key required」の文字"
+        caption="警察署に入ってすぐの部屋。クリスマスツリーの奥の扉"
+      />
+      <Shot
+        src="van"
+        alt="白い配達のバンの運転席の前。「CARGO VAN」「E Become Delivery Person」の表示と「Key required」の文字"
+        caption="Sunny Beach の宝石店の南の路地に止まっているバン"
+      />
+      <p className="mt-4">
+        バンに出る「Become Delivery Person」は「配達員になる」という意味です。配達の仕事が後から入るようにも読めますが、これは推測で、Kefir の発表はありません。どちらも、合う鍵が何かは <Tag kind="unknown" /> です。
       </p>
 
       <h2 id="when-added" className={h2}>実装されたら</h2>

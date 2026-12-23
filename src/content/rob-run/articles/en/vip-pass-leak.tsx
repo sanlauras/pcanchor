@@ -9,6 +9,10 @@ import type { Source } from '../../facts';
  */
 
 const CHECKED = '2026-12-18';
+/** VIP Room の扉をゲーム内で確かめた日とバージョン（日本語の記事と同じ） */
+const SEEN = '2026-12-23';
+const VERSION = '0.7.4.4087';
+const IMG = '/rob-run/news/vip-pass-leak';
 
 const c = (title: string, url: string): Source => ({ title, url, checkedAt: CHECKED, kind: 'community' });
 const o = (title: string, url: string): Source => ({ title, url, checkedAt: CHECKED });
@@ -23,7 +27,7 @@ const SRC = {
   steamNews: o('Official Steam news for ROB RUN (nothing about a VIP pass)', 'https://store.steampowered.com/news/app/4262460'),
   video: c('YouTube: "ROB RUN Has a Paid VIP Pass Hidden in the Game Files.." by Nowhere (Dec 16, 2026)', VIDEO_URL),
   dbSoon: c('robrundb: "Coming soon" (VIP pass section)', 'https://robrundb.com/coming-soon'),
-  citySecrets: c('robrun.city: "Secrets" (the VIP Room door)', 'https://robrun.city/secrets'),
+  citySecrets: { ...c('robrun.city: "Secrets" (the VIP Room door)', 'https://robrun.city/secrets'), checkedAt: SEEN },
 } satisfies Record<string, Source>;
 
 const meta: RobRunArticle = {
@@ -32,9 +36,9 @@ const meta: RobRunArticle = {
   title: 'ROB RUN leak: a paid VIP pass is sitting in the game files (not in the game yet)',
   summary: "Faster laundering for B-Coins, apparently. You can't buy it and Kefir hasn't said a word",
   description:
-    "Dataminers found a B-Coins \"VIP pass\" in ROB RUN's files. What it would do (laundering speed, cop rewards), the 1 to 30-day prices, and why it clashes with Kefir saying purchases are cosmetic only. Not in the game as of December 18, 2026.",
+    "Dataminers found a B-Coins \"VIP pass\" in ROB RUN's files. What it would do (laundering speed, cop rewards), the 1 to 30-day prices, and why it clashes with Kefir saying purchases are cosmetic only. Plus where to find the locked VIP Room door in the strip club.",
   publishedAt: CHECKED,
-  updatedAt: '2026-12-19',
+  updatedAt: SEEN,
   status: 'published',
   image: '/rob-run/news/vip-pass-leak/cover.webp',
   /** 共有画像は日本語の記事と同じ（右は Nowhere さんの動画の画像・許可を得て使用） */
@@ -45,8 +49,9 @@ const meta: RobRunArticle = {
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';
 const link = 'text-lamp underline';
 
-function Tag({ kind }: { kind: 'official' | 'community' | 'unknown' }) {
+function Tag({ kind }: { kind: 'checked' | 'official' | 'community' | 'unknown' }) {
   const cls = 'inline-block shrink-0 whitespace-nowrap rounded-sm px-1.5 py-px text-[11px] leading-snug';
+  if (kind === 'checked') return <span className={`${cls} border border-lamp bg-lamp text-night-deep`}>Verified</span>;
   if (kind === 'official') return <span className={`${cls} border border-lamp text-lamp`}>Official</span>;
   if (kind === 'unknown') return <span className={`${cls} border border-line text-fog-mute`}>Unknown</span>;
   return <span className={`${cls} border border-dashed border-line-strong text-fog-mute`}>Community, unverified</span>;
@@ -57,6 +62,25 @@ function S({ s, children }: { s: Source; children: React.ReactNode }) {
     <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
       {children}
     </a>
+  );
+}
+
+function Shot({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+  return (
+    <figure className="mt-4">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`${IMG}/${src}.webp`}
+        alt={alt}
+        width={1280}
+        height={720}
+        loading="lazy"
+        className="w-full rounded border border-line"
+      />
+      <figcaption className="mt-1.5 text-xs text-fog-mute">
+        {caption} (my screenshot, Dec 23, 2026, version {VERSION})
+      </figcaption>
+    </figure>
   );
 }
 
@@ -177,6 +201,13 @@ function Body() {
         anyone&apos;s guess.
       </p>
       <p className="mt-4">
+        Update, December 23: I found a door in the game that says &quot;No VIP pass&quot;. Location and screenshots are{' '}
+        <a href="#room" className={link}>
+          further down
+        </a>
+        .
+      </p>
+      <p className="mt-4">
         I first saw this in Nowhere&apos;s 48-second short (
         <S s={SRC.video}>ROB RUN Has a Paid VIP Pass Hidden in the Game Files..</S>, Dec 16). I double-checked the numbers
         against <S s={SRC.dbSoon}>robrundb</S>, one of the sources linked in the video description.
@@ -219,19 +250,68 @@ function Body() {
         happens, I&apos;ll update this.
       </p>
 
-      <h2 id="room" className={h2}>There&apos;s a &quot;VIP Room&quot; door in the game</h2>
+      <h2 id="room" className={h2}>There&apos;s a locked &quot;VIP Room&quot; door in the strip club</h2>
       <p>
+        <Tag kind="checked" />{' '}
+        <span>
+          It&apos;s inside the strip club in Sunny Beach. From the entrance, turn left just before the stage and follow the
+          red-carpet hallway. The prompt says &quot;VIP ROOM&quot;, and hitting E (Open) just gets you &quot;No VIP
+          pass&quot;. I tried it as a civilian, before going criminal.
+        </span>
+      </p>
+      <Shot
+        src="door"
+        alt="A door in a dark hallway with the prompt VIP ROOM, E Open, and the message No VIP pass"
+        caption="Press E and you get &quot;No VIP pass&quot;"
+      />
+      <Shot
+        src="door-map"
+        alt="Map of southwest Sunny Beach with a green arrow next to a building marked with a high heel"
+        caption="The building: the high heel icon next to the green arrow is the strip club"
+      />
+      <p className="mt-4">
+        So the game itself does mention a VIP pass. Whether this door wants the same paid pass that&apos;s in the files:{' '}
+        <Tag kind="unknown" />. I couldn&apos;t see what&apos;s behind it either.
+      </p>
+      <p className="mt-4">
         <Tag kind="community" />{' '}
         <span>
-          According to <S s={SRC.citySecrets}>robrun.city</S>, about 230 m past the west exit, outside the playable
-          area, there&apos;s a door marked &quot;VIP Room&quot; that says &quot;No VIP pass&quot; when you try it. That
-          looks like a different place from the strip club VIP room on my{' '}
+          <S s={SRC.citySecrets}>robrun.city</S> says there&apos;s no VIP pass in the game yet, and that the club&apos;s
+          lootable VIP room is a different door, the one a Room Key opens. That one is on my{' '}
           <Link href="/en/rob-run/tools/keys" className={link}>
             keys and safes map
-          </Link>{' '}
-          (the one you open with a room key). I haven&apos;t been out to that door yet. When I do, I&apos;ll grab a
-          screenshot and mark it verified.
+          </Link>
+          .
         </span>
+      </p>
+      <p className="mt-4 border-l-2 border-line-strong pl-3 text-sm text-fog-dim">
+        Correction, December 23: this post used to say the door was outside the playable area and probably not in the strip
+        club. That was wrong. It&apos;s in the strip club.
+      </p>
+
+      <h3 id="other-locked" className="mt-10 mb-3 font-bold text-fog">Two more things that won&apos;t open</h3>
+      <p>
+        <Tag kind="checked" />{' '}
+        <span>
+          Same day, I also tried the &quot;OFFICER&apos;S OFFICE&quot; door at the police station and a parked &quot;CARGO
+          VAN&quot;. Both say &quot;Key required&quot;, not &quot;No VIP pass&quot;, so I can&apos;t say they have anything
+          to do with VIP.
+        </span>
+      </p>
+      <Shot
+        src="office"
+        alt="A white door in the police station with the prompt OFFICER'S OFFICE, E Unlock, and the message Key required"
+        caption="Just inside the police station, behind the Christmas tree"
+      />
+      <Shot
+        src="van"
+        alt="A white delivery van with the prompt CARGO VAN, E Become Delivery Person, and the message Key required"
+        caption="Parked in the alley south of the jewelry store in Sunny Beach"
+      />
+      <p className="mt-4">
+        The van&apos;s prompt is &quot;Become Delivery Person&quot;, which sounds like a delivery job could be coming.
+        That&apos;s my guess, though, and Kefir hasn&apos;t said anything. Which key either one takes:{' '}
+        <Tag kind="unknown" />.
       </p>
 
       <h2 id="when-added" className={h2}>If it ships</h2>
