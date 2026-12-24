@@ -529,7 +529,11 @@ function Body() {
         <Link href="/en/rob-run/tools/shipments" className={link}>
           Shipments planner
         </Link>
-        .
+        . You can&apos;t repair a gun or bump its Mk yourself right now, but there&apos;s a{' '}
+        <Link href="/en/rob-run/news/weapon-table-leak" className={link}>
+          leaked Weapons Table
+        </Link>{' '}
+        that would do both.
       </p>
 
       <p className="mt-12 text-xs text-fog-mute">

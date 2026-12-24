@@ -20,14 +20,14 @@ import sharp from 'sharp';
  * ニュース「有料の VIP パスのリーク」の表紙（public/rob-run/news/vip-pass-leak/cover.webp）も 12-18 にこの作り（札の幅 239）で作ったが、
  * 同じ日に共有画像を Nowhere さんの画像に変えたので、もう作り直せない。表紙はそのまま使う
  */
-const LEAK_TAPE_WIDTH = { 'mansion-crypto-farm-leak': 223 };
+const LEAK_TAPE_WIDTH = { 'mansion-crypto-farm-leak': 223, 'weapon-table-leak': 263 };
 const leakSlug = process.argv[2];
 if (leakSlug in LEAK_TAPE_WIDTH) {
   const CW = 1280;
   const CH = 720;
   // 共有画像の中の札と表の位置（px）。間の背景は切り抜かず、新しい地を見せる
   const SRC = `public/og/rob-run/${leakSlug}.jpg`;
-  const TAPE = { left: 535, top: 109, width: LEAK_TAPE_WIDTH[leakSlug], height: 27 };
+  const TAPE = { left: 535, top: 109, width: LEAK_TAPE_WIDTH[leakSlug], height: 25 };
   const FRAME = { left: 535, top: 145, width: 600, height: 374 };
   const k = 620 / (FRAME.top + FRAME.height - TAPE.top);
   const sz = (r) => ({ width: Math.round(r.width * k), height: Math.round(r.height * k) });

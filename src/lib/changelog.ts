@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-24',
+    title: 'ニュース「武器の修理と強化ができる Weapons Table のリーク」を公開した',
+    body: '12月18日のアップデートのファイルから出たとされる、武器を修理・強化する作業台の画像に何が写っているかを書きました。Kefir が公式に予定としているのは武器の修理だけで、作業台と強化は未発表です。今の武器の耐久（最初は3、死ぬと1減る）も載せています。',
+    areas: ['/rob-run/news/weapon-table-leak'],
+  },
+  {
+    date: '2026-12-24',
     title: '「刑期で開放されるもの一覧」を公開した',
     body: '合計の刑期（Jail time）が何年になると何が開放されるかを、5年の AFAK から1,000年の DRM-14 Mk3 まで年数の順に並べました。自分の刑期を入れると、次の開放まであと何年かが分かります。年数は運営者がゲーム内で確かめたものです（警報装置だけ未確認）。',
     areas: ['/rob-run/items', '/rob-run/items/jail-time', '/privacy'],

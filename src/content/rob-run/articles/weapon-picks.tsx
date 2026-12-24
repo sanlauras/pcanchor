@@ -581,7 +581,11 @@ function Body() {
         <Link href="/rob-run/tools/shipments" className={`mx-1 ${link}`}>
           Shipments 計画ツール
         </Link>
-        で確かめられます。
+        で確かめられます。手持ちの武器を直したり Mk を上げたりする方法は、今はありません。ファイルから出た作業台の話は
+        <Link href="/rob-run/news/weapon-table-leak" className={`mx-1 ${link}`}>
+          Weapons Table のリークの記事
+        </Link>
+        に書いています。
       </p>
 
       <p className="mt-12 text-xs text-fog-mute">
