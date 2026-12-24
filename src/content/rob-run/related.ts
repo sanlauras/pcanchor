@@ -17,7 +17,7 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   '/rob-run/tools/scan': { pages: ['/rob-run/tools/collection', '/rob-run/items/valuables'] },
   '/rob-run/tools/decoder': {
     pages: ['/rob-run/tools/keys', '/rob-run/tools/shipments'],
-    articles: [{ section: 'guides', slug: 'house' }],
+    articles: [{ section: 'guides', slug: 'early-money' }, { section: 'guides', slug: 'house' }],
   },
   '/rob-run/tools/keys': {
     pages: ['/rob-run/tools/decoder', '/rob-run/items/valuables'],
@@ -28,11 +28,14 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
     pages: ['/rob-run/items/jail-time', '/rob-run/items/weapons', '/rob-run/tools/grow'],
     articles: [{ section: 'guides', slug: 'weapon-picks' }],
   },
-  '/rob-run/tools/grow': { pages: ['/rob-run/tools/shipments', '/rob-run/tools/wipe'] },
+  '/rob-run/tools/grow': {
+    pages: ['/rob-run/tools/shipments', '/rob-run/tools/wipe'],
+    articles: [{ section: 'guides', slug: 'early-money' }],
+  },
   '/rob-run/tools/players': { pages: ['/rob-run/tools/wipe'], articles: [{ section: 'news', slug: 'solo-mode' }] },
   '/rob-run/tools/wipe': {
     pages: ['/rob-run/tools/players', '/rob-run/tools/grow'],
-    articles: [{ section: 'guides', slug: 'change-server' }],
+    articles: [{ section: 'guides', slug: 'early-money' }, { section: 'guides', slug: 'change-server' }],
   },
   '/rob-run/items/valuables': { pages: ['/rob-run/tools/collection', '/rob-run/tools/scan'] },
   '/rob-run/items/weapons': {
@@ -62,7 +65,7 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   },
   '/rob-run/guides/weapon-picks': {
     pages: ['/rob-run/items/jail-time'],
-    articles: [{ section: 'guides', slug: 'clan-war' }, { section: 'guides', slug: 'first-aid-cabinet' }],
+    articles: [{ section: 'guides', slug: 'early-money' }, { section: 'guides', slug: 'clan-war' }],
   },
   '/rob-run/guides/jammer': {
     pages: ['/rob-run/items/valuables'],
@@ -71,6 +74,10 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   '/rob-run/guides/code-tablet': {
     pages: ['/rob-run/tools/collection'],
     articles: [{ section: 'guides', slug: 'jammer' }],
+  },
+  '/rob-run/guides/early-money': {
+    pages: [],
+    articles: [{ section: 'guides', slug: 'house' }, { section: 'guides', slug: 'code-tablet' }],
   },
   '/rob-run/guides/eviction-right': {
     pages: [],

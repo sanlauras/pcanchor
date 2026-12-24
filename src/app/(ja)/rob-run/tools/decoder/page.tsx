@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { toolJsonLd } from '@/content/rob-run/tools';
 import { DecoderTool } from '@/components/rob-run/DecoderTool';
@@ -10,7 +11,7 @@ import { ToolFaq } from '@/components/rob-run/ToolFaq';
 import { faqJsonLd } from '@/content/rob-run/faq';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN デコーダーの必要数と計算｜拠点ごとの早見表と時間',
+  title: 'ROB RUN デコーダーの入手方法と必要数｜拠点ごとの早見表と計算',
   description:
     'ROB RUN（ロブラン）の拠点の建物とフェンスを選び、警備パネルに差さっているヒューズを入れると、防御点と、落とすのに要るデコーダーの数・取り付け時間が出ます。手持ちのデコーダーから、早さ優先と損の少なさ優先の組み合わせも出します。',
   path: '/rob-run/tools/decoder',
@@ -91,6 +92,20 @@ export default function DecoderPage() {
           </div>
           <p className="mt-2 text-xs text-fog-mute">
             点は確認済みの値、個数はそこから計算したものです。フェンスのある家は、フェンスと建物の両方を落とす数が要ることがあります。
+          </p>
+        </section>
+
+        <section>
+          <h2 id="get" className={h2}>デコーダーの入手方法</h2>
+          <p>
+            デコーダーは、紫と金の鍵の部屋にある、Mini Drill で開ける金庫から出やすいです。集めたいときは、鍵を集めて部屋を回るのがいちばんの近道です。運営者が遊んできた中での感覚で、出る確率を数えたものではありません。
+          </p>
+          <p className="mt-3">
+            どの鍵でどの部屋が開くか、中に金庫がいくつあるかは
+            <Link href="/rob-run/tools/keys" className="mx-1 text-lamp underline">
+              鍵と金庫の地図
+            </Link>
+            で調べられます。
           </p>
         </section>
 

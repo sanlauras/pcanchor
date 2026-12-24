@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { DecoderTool } from '@/components/rob-run/DecoderTool';
+import Link from 'next/link';
 import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { ITEM_IMAGE_CREDIT_EN } from '@/content/rob-run/collections';
 import { DECODER_SOURCE, DECODERS, FUSES, INSTALL_SECONDS } from '@/content/rob-run/decoder';
@@ -56,6 +57,18 @@ export default function DecoderPageEn() {
       </div>
 
       <div className="max-w-[720px] space-y-10 pb-12 text-sm leading-relaxed text-fog-dim">
+        <section>
+          <h2 id="get" className={h2}>Where to get decoders</h2>
+          <p>
+            Your best bet is the Mini Drill safes inside the purple and gold key rooms, so farm keys and run those rooms.
+            That&apos;s from my own time in the game, not a counted drop rate. The{' '}
+            <Link href="/en/rob-run/tools/keys" className="text-lamp underline">
+              key map
+            </Link>{' '}
+            shows which key opens which room and how many safes are inside.
+          </p>
+        </section>
+
         <section>
           <h2 className={h2}>How panels work</h2>
           <p>

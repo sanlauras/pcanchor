@@ -14,6 +14,7 @@ import { article as evictionRight } from './articles/eviction-right';
 import { article as firstAidCabinet } from './articles/first-aid-cabinet';
 import { article as codeTablet } from './articles/code-tablet';
 import { article as weaponTableLeak } from './articles/weapon-table-leak';
+import { article as earlyMoney } from './articles/early-money';
 import { article as changeServerEn } from './articles/en/change-server';
 import { article as soloModeEn } from './articles/en/solo-mode';
 import { article as christmasUpdateEn } from './articles/en/christmas-update';
@@ -83,6 +84,7 @@ const ALL: RobRunArticleModule[] = [
   firstAidCabinet,
   codeTablet,
   weaponTableLeak,
+  earlyMoney,
 ];
 
 const showDrafts = process.env.NODE_ENV === 'development';

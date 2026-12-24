@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-25',
+    title: 'ガイド「序盤の金策」を公開した',
+    body: 'ワイプ直後に一人で MIXED の街へ入り、宝石店やホテルをあさって10万ドルを貯め、AK と防具を買うまでの順番を書きました。店の場所と換金所の場所は地図で見られます。デコーダーのページには入手方法を足しました。',
+    areas: ['/rob-run/guides/early-money', '/rob-run/tools/decoder'],
+  },
+  {
+    date: '2026-12-25',
     title: 'サーバーの確認方法、デコーダーの必要数の早見表、紫と金の鍵部屋の一覧を足した',
     body: 'サーバーの変え方の記事に、今いるサーバーの確認と、フレンドと合流するときの ID の探し方、12月18日の自首の変更を足しました。デコーダーのページには建物ごとの必要数の表、鍵のページには色ごとの鍵部屋、武器の表には修理できるかの答えがあります。ワイプのページには、消えるもの・残るものと、セルフワイプのやり方を足しました。',
     areas: ['/rob-run/tools/wipe', '/rob-run/guides/change-server', '/rob-run/tools/decoder', '/rob-run/tools/keys', '/rob-run/items/weapons'],
