@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { toolJsonLd } from '@/content/rob-run/tools';
 import { SavedNote } from '@/components/rob-run/SavedNote';
@@ -20,9 +21,9 @@ import { ToolFaq } from '@/components/rob-run/ToolFaq';
 import { faqJsonLd } from '@/content/rob-run/faq';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN（ロブラン）のワイプはいつ？何時？新サーバーと残り時間の確認（日本時間）',
+  title: 'ROB RUN（ロブラン）のワイプとは？いつ・何時か、新サーバーと残り時間の確認（日本時間）',
   description:
-    'ROB RUN（ロブラン）の新サーバーが開く時刻と、ワイプまでの残り時間を日本時間で出します。ゲームに出る自分のサーバーの経過時間（LIFETIME）を入れると、自分のサーバーのワイプまでの残り時間を確認でき、トップにも出ます。公式の開設時刻と7日の周期から計算しています。',
+    'ROB RUN（ロブラン）の新サーバーが開く時刻と、ワイプまでの残り時間を日本時間で出します。ゲームに出る自分のサーバーの経過時間（LIFETIME）を入れると、自分のサーバーのワイプまでの残り時間を確認でき、トップにも出ます。ワイプで消えるもの・残るものと、セルフワイプのやり方も載せています。',
   path: '/rob-run/tools/wipe',
   image: { url: '/og/rob-run/wipe.jpg', alt: 'ROB RUN ワイプの残り時間' },
 });
@@ -33,6 +34,13 @@ export const metadata: Metadata = pageMetadata({
  */
 
 const h2 = 'mb-3 text-lg font-bold text-fog';
+
+/** 消えるもの・残るものの出典。家の記事と同じ公式のヘルプ */
+const HELP_WIPE = {
+  title: 'Kefir ヘルプ「What is the Federal Raid (Wipe)?」',
+  url: 'https://kefirgames.helpshift.com/hc/en/14-rob-run/faq/1346-what-is-the-federal-raid-wipe/',
+  checkedAt: '2026-12-17',
+};
 
 export default function WipePage() {
   return (
@@ -70,6 +78,40 @@ export default function WipePage() {
       </div>
 
       <div className="max-w-[720px] space-y-10 pb-4 text-sm leading-relaxed text-fog-dim">
+        <section>
+          <h2 className={h2}>ワイプとは？消えるもの・残るもの</h2>
+          <p>
+            ワイプ（ゲームの中では Federal Raid）は、サーバーごとの区切りです。公式の FAQ では、今の周期は{WIPE_CYCLE_DAYS}
+            日とされています。全部のサーバーが同じ日にワイプされるのではなく、開いた時刻がサーバーごとに違うので、ワイプの時刻も違います。
+          </p>
+          <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
+            <dt className="font-bold text-fog">消える</dt>
+            <dd>区画・拠点・武器・現金。持っていた分は刑期と権威（authority）に変わります</dd>
+            <dt className="font-bold text-lamp">残る</dt>
+            <dd>ためた刑期、服などの見た目、名前、設定、チュートリアルの進み具合</dd>
+          </dl>
+          <p className="mt-2 text-xs text-fog-mute">公式のヘルプによるものです（確認日 {HELP_WIPE.checkedAt}）。</p>
+          <p className="mt-3">
+            刑期で何が開放されるかは
+            <Link href="/rob-run/items/jail-time" className="mx-1 text-lamp underline">
+              刑期で開放されるもの一覧
+            </Link>
+            にあります。
+          </p>
+        </section>
+
+        <section>
+          <h2 className={h2}>セルフワイプのやり方</h2>
+          <p>
+            ワイプを待たずに自分からやり直すには、全体の地図で刑務所（PRISON）を選んで自首（SURRENDER TO
+            FEDS）します。持ち物・車・家・土地・銀行のお金は没収され、刑期は残ります。脱出するときに新しいサーバーを選べます。画面ごとの手順は
+            <Link href="/rob-run/guides/change-server" className="mx-1 text-lamp underline">
+              サーバーの変え方
+            </Link>
+            に書いています。
+          </p>
+        </section>
+
         <section>
           <h2 className={h2}>計算のしかた</h2>
           <p>
@@ -136,7 +178,7 @@ export default function WipePage() {
         <section className="text-xs text-fog-mute">
           <h2 className="mb-2 text-sm font-bold text-fog">出典と確認日</h2>
           <ul className="space-y-1">
-            {[SOURCES.schedule, SOURCES.faq, SOURCES.update1201].map((s) => (
+            {[SOURCES.schedule, SOURCES.faq, SOURCES.update1201, HELP_WIPE].map((s) => (
               <li key={s.url}>
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-fog-dim underline hover:text-fog">
                   {s.title}

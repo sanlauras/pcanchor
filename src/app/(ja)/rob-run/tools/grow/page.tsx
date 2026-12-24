@@ -12,8 +12,8 @@ import { ToolFaq } from '@/components/rob-run/ToolFaq';
 import { faqJsonLd } from '@/content/rob-run/faq';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN 大麻の栽培時間とタイマー｜Fan・Water Pump・UV Lamp の短縮',
-  description: `ROB RUN（ロブラン）の Grow Room の栽培台で、大麻が育つ時間を modification ごとに出します。何も付けないと${BASE_GROW_SECONDS / 60}分。台ごとに自分のタイマーを置けて、収穫の時刻が日本時間で分かります。`,
+  title: 'ROB RUN（ロブラン）の大麻（マリファナ）の栽培時間とタイマー｜Fan・Water Pump・UV Lamp の短縮',
+  description: `ROB RUN（ロブラン）の Grow Room の栽培台で、大麻（マリファナ）が育つ時間を modification ごとに出します。何も付けないと${BASE_GROW_SECONDS / 60}分。台ごとに自分のタイマーを置けて、収穫の時刻が日本時間で分かります。`,
   path: '/rob-run/tools/grow',
   image: { url: '/og/rob-run/grow.jpg', alt: 'ROB RUN 大麻の栽培タイマー' },
 });
@@ -38,9 +38,9 @@ export default function GrowPage() {
       />
 
       <header className="border-b border-line pt-4 pb-6">
-        <h1 className="text-2xl font-bold">ROB RUN の大麻の栽培時間とタイマー</h1>
+        <h1 className="text-2xl font-bold">ROB RUN の大麻（マリファナ）の栽培時間とタイマー</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
-          Grow Room の栽培台（Grow Table）に植えた大麻が、いつ収穫できるかを数えます。台に付けている modification
+          大麻は、何も付けない栽培台なら{BASE_GROW_SECONDS / 60}分（未確認）、modification を3つ付けるとその半分で育ちます。Grow Room の栽培台（Grow Table）に植えた大麻が、いつ収穫できるかを数えます。台に付けている modification
           を選ぶと育つ時間が変わり、収穫の時刻が日本時間で出ます。ゲームから抜けている間も育つので、植えたらそのまま放っておいて大丈夫です。
         </p>
         <p className="mt-2 max-w-[66ch] text-xs leading-relaxed text-fog-mute">
