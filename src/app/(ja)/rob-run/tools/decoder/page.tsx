@@ -3,14 +3,14 @@ import { RobRunCrumbs } from '@/components/rob-run/RobRunCrumbs';
 import { toolJsonLd } from '@/content/rob-run/tools';
 import { DecoderTool } from '@/components/rob-run/DecoderTool';
 import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
-import { DECODER_SOURCE, DECODERS, FUSES, INSTALL_SECONDS } from '@/content/rob-run/decoder';
+import { DECODER_SOURCE, DECODERS, FUSES, INSTALL_SECONDS, STRUCTURES } from '@/content/rob-run/decoder';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 import { ToolFaq } from '@/components/rob-run/ToolFaq';
 import { faqJsonLd } from '@/content/rob-run/faq';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN デコーダー計算｜拠点のハッキングに要るデコーダーの数と時間',
+  title: 'ROB RUN デコーダーの必要数と計算｜拠点ごとの早見表と時間',
   description:
     'ROB RUN（ロブラン）の拠点の建物とフェンスを選び、警備パネルに差さっているヒューズを入れると、防御点と、落とすのに要るデコーダーの数・取り付け時間が出ます。手持ちのデコーダーから、早さ優先と損の少なさ優先の組み合わせも出します。',
   path: '/rob-run/tools/decoder',
@@ -24,6 +24,9 @@ export const metadata: Metadata = pageMetadata({
 
 const h2 = 'mb-3 text-lg font-bold text-fog';
 
+/** 早見表の1マス: その防御点を、1種類のデコーダーだけで0にする数 */
+const need = (points: number, per: number) => Math.ceil(points / per);
+
 export default function DecoderPage() {
   return (
     <main className="mx-auto max-w-[1000px] px-5 text-fog">
@@ -36,7 +39,7 @@ export default function DecoderPage() {
       />
 
       <header className="border-b border-line pt-4 pb-6">
-        <h1 className="text-2xl font-bold">デコーダー計算</h1>
+        <h1 className="text-2xl font-bold">ROB RUN のデコーダー必要数の計算</h1>
         <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-fog-dim">
           狙う建物を選んで、警備パネルの枠にヒューズを入れていくと、防御点と、落とすのに要るデコーダーの数が出ます。手持ちの数を入れれば、どれを何個使うかも分かります。
         </p>
@@ -54,6 +57,43 @@ export default function DecoderPage() {
       </div>
 
       <div className="max-w-[720px] space-y-10 pb-12 text-sm leading-relaxed text-fog-dim">
+        <section>
+          <h2 className={h2}>建物ごとのデコーダーの必要数</h2>
+          <p>
+            1種類のデコーダーだけで落とすときの数です。左がヒューズの無いとき、右が全部の枠にレジェンダリーのヒューズを差したときで、実際の数はこの間になります。アンコモンは1個で1点減るので、アンコモンの数がそのまま防御点です。
+          </p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full max-w-[560px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-line text-xs text-fog-mute">
+                  <th scope="col" className="py-2 pr-3 font-normal">建物・フェンス</th>
+                  <th scope="col" className="py-2 pr-3 font-normal">アンコモン</th>
+                  <th scope="col" className="py-2 pr-3 font-normal">エピック</th>
+                  <th scope="col" className="py-2 font-normal">レジェンダリー</th>
+                </tr>
+              </thead>
+              <tbody>
+                {STRUCTURES.map((s) => {
+                  const full = s.base + s.slots * FUSES.legendary.points;
+                  return (
+                    <tr key={s.id} className="border-b border-line-soft">
+                      <th scope="row" className="py-2 pr-3 font-normal text-fog">{s.ja}</th>
+                      {(['uncommon', 'epic', 'legendary'] as const).map((t) => (
+                        <td key={t} className="py-2 pr-3 font-mono">
+                          {`${need(s.base, DECODERS[t].points)}〜${need(full, DECODERS[t].points)}`}
+                        </td>
+                      ))}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-fog-mute">
+            点は確認済みの値、個数はそこから計算したものです。フェンスのある家は、フェンスと建物の両方を落とす数が要ることがあります。
+          </p>
+        </section>
+
         <section>
           <h2 className={h2}>パネルの仕組み</h2>
           <p>

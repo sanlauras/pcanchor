@@ -46,7 +46,7 @@ export default function WipePage() {
       />
 
       <header className="border-b border-line pt-4 pb-6">
-        <h1 className="text-2xl font-bold">ワイプの残り時間</h1>
+        <h1 className="text-2xl font-bold">ROB RUN のワイプはいつ？残り時間の確認</h1>
         <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-fog-dim">
           新しいサーバーが開く時刻と、ワイプまでの残り時間を日本時間で出します。ゲームに出る自分のサーバーの経過時間を入れておくと、トップページにもその残り時間が出ます。
         </p>

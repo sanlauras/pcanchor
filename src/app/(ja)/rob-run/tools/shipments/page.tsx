@@ -38,7 +38,7 @@ export default function ShipmentsPage() {
       />
 
       <header className="border-b border-line pt-4 pb-6">
-        <h1 className="text-2xl font-bold">Shipments の費用</h1>
+        <h1 className="text-2xl font-bold">ROB RUN の Shipments（研究ツリー）の費用計算</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
           Black Market で売られる物は、先に Lenny
           のパソコン（Shipments）で研究しておく必要があります。研究には順番があり、欲しい物の手前にある研究もすべて済ませなければなりません。このページでは、その順番を木の形で見せ、欲しい物までにかかるお金を足し合わせます。

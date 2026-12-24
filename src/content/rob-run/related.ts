@@ -21,8 +21,8 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   },
   '/rob-run/tools/keys': {
     pages: ['/rob-run/tools/decoder', '/rob-run/items/valuables'],
-    // グランドホテルの展示の車を盗む話（2026-12-18）
-    articles: [{ section: 'guides', slug: 'jammer' }],
+    // グランドホテルの展示の車を盗む話（2026-12-18）と、鍵の要らない金庫（2026-12-25）
+    articles: [{ section: 'guides', slug: 'jammer' }, { section: 'guides', slug: 'code-tablet' }],
   },
   '/rob-run/tools/shipments': {
     pages: ['/rob-run/items/jail-time', '/rob-run/items/weapons', '/rob-run/tools/grow'],
@@ -42,6 +42,51 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   '/rob-run/items/jail-time': {
     pages: ['/rob-run/tools/shipments', '/rob-run/tools/wipe'],
     articles: [{ section: 'guides', slug: 'change-server' }],
+  },
+  // 記事（2026-12-25・SEO）。記事ページの本文の下に出る。本文ですでに大きく案内しているページは避ける
+  '/rob-run/guides/change-server': {
+    pages: [],
+    articles: [{ section: 'news', slug: 'solo-mode' }, { section: 'guides', slug: 'clan-war' }, { section: 'guides', slug: 'house' }],
+  },
+  '/rob-run/guides/bank-account': {
+    pages: [],
+    articles: [{ section: 'guides', slug: 'house' }, { section: 'guides', slug: 'change-server' }],
+  },
+  '/rob-run/guides/clan-war': {
+    pages: [],
+    articles: [{ section: 'guides', slug: 'weapon-picks' }, { section: 'guides', slug: 'first-aid-cabinet' }, { section: 'guides', slug: 'house' }],
+  },
+  '/rob-run/guides/house': {
+    pages: ['/rob-run/tools/shipments'],
+    articles: [{ section: 'guides', slug: 'clan-war' }],
+  },
+  '/rob-run/guides/weapon-picks': {
+    pages: ['/rob-run/items/jail-time'],
+    articles: [{ section: 'guides', slug: 'clan-war' }, { section: 'guides', slug: 'first-aid-cabinet' }],
+  },
+  '/rob-run/guides/jammer': {
+    pages: ['/rob-run/items/valuables'],
+    articles: [{ section: 'guides', slug: 'code-tablet' }],
+  },
+  '/rob-run/guides/code-tablet': {
+    pages: ['/rob-run/tools/collection'],
+    articles: [{ section: 'guides', slug: 'jammer' }],
+  },
+  '/rob-run/guides/eviction-right': {
+    pages: [],
+    articles: [{ section: 'guides', slug: 'clan-war' }, { section: 'guides', slug: 'code-tablet' }],
+  },
+  '/rob-run/guides/first-aid-cabinet': {
+    pages: ['/rob-run/tools/decoder'],
+    articles: [{ section: 'guides', slug: 'clan-war' }],
+  },
+  '/rob-run/news/solo-mode': {
+    pages: ['/rob-run/tools/wipe', '/rob-run/tools/keys'],
+    articles: [{ section: 'guides', slug: 'change-server' }],
+  },
+  '/rob-run/news/christmas-update': {
+    pages: [],
+    articles: [{ section: 'guides', slug: 'eviction-right' }, { section: 'news', slug: 'solo-mode' }],
   },
 };
 

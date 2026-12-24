@@ -7,6 +7,7 @@ import { enDate, localePath, type Lang } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
 import { OPERATOR, SITE, absoluteUrl } from '@/lib/site';
 import { ArticleToc, collectHeadings } from './ArticleToc';
+import { RelatedLinks } from './RelatedLinks';
 import { RobRunCrumbs } from './RobRunCrumbs';
 
 /*
@@ -97,6 +98,11 @@ export function ArticlePage({ article, lang = 'ja' }: { article: RobRunArticleMo
       <article className="pt-6 text-[15px] leading-[1.9] text-fog-dim [&_h2]:scroll-mt-28">
         <Body />
       </article>
+
+      {/* 記事から次に読むページへ（2026-12-25・SEO）。中身は related.ts。登録の無い記事では何も出ない */}
+      <div className="mt-12 text-sm leading-relaxed">
+        <RelatedLinks from={articleHref(m)} lang={lang} />
+      </div>
 
       {m.sources.length > 0 && (
         <section className="mt-12 border-t border-line pt-5 text-xs text-fog-mute">

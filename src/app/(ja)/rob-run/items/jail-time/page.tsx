@@ -47,7 +47,7 @@ export default function JailTimePage() {
       />
 
       <header className="pt-4 pb-6">
-        <h1 className="text-2xl font-bold">刑期で開放されるもの一覧</h1>
+        <h1 className="text-2xl font-bold">ROB RUN の刑期（Jail time）で開放されるもの一覧</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
           捕まるたびに積み上がる合計の刑期（TOTAL JAIL
           TIME）が決まった年数に届くと、研究できる物や入れるサーバーが増えます。必要な年数の少ない順に並べました。

@@ -45,7 +45,7 @@ export default function ValuablesPage() {
       />
 
       <header className="pt-4 pb-6">
-        <h1 className="text-2xl font-bold">アイテムの売値一覧（アイテム一覧）</h1>
+        <h1 className="text-2xl font-bold">ROB RUN のアイテム一覧と売値</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
           故買屋（Fence）に売れる{VALUABLES.length}
           件を、売値の高い順に並べました。画像の地の色はレア度で、赤がエキゾチック、金がレジェンダリー、紫がエピック、緑がアンコモン、灰色がコモンです。見出しを押すと並べ替えられます。

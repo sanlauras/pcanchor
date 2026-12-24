@@ -38,7 +38,7 @@ export default function GrowPage() {
       />
 
       <header className="border-b border-line pt-4 pb-6">
-        <h1 className="text-2xl font-bold">大麻の栽培タイマー</h1>
+        <h1 className="text-2xl font-bold">ROB RUN の大麻の栽培時間とタイマー</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
           Grow Room の栽培台（Grow Table）に植えた大麻が、いつ収穫できるかを数えます。台に付けている modification
           を選ぶと育つ時間が変わり、収穫の時刻が日本時間で出ます。ゲームから抜けている間も育つので、植えたらそのまま放っておいて大丈夫です。

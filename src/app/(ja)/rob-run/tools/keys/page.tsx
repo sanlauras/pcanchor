@@ -4,14 +4,14 @@ import { toolJsonLd } from '@/content/rob-run/tools';
 import Link from 'next/link';
 import { KeysTool } from '@/components/rob-run/KeysTool';
 import { ITEM_IMAGE_CREDIT } from '@/content/rob-run/collections';
-import { BUILDINGS, KEYS, KEYS_SOURCE } from '@/content/rob-run/keys';
+import { BUILDINGS, DISTRICTS, KEYS, KEYS_SOURCE, type RobKey } from '@/content/rob-run/keys';
 import { SHIPMENTS_SOURCE } from '@/content/rob-run/shipments';
 import { MINI_DRILL, money } from '@/lib/rob-run/keys';
 import { pageMetadata } from '@/lib/seo';
 import { RelatedLinks } from '@/components/rob-run/RelatedLinks';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'ROB RUN 鍵一覧と開く建物｜金庫の数と要る Mini Drill の本数',
+  title: 'ROB RUN 鍵一覧｜紫と金の鍵で開く鍵部屋と場所・金庫の数と要る Mini Drill の本数',
   description: `ROB RUN（ロブラン）の鍵${KEYS.length}本が、どの建物のどの扉を開けるかを地区ごとに並べました。持っている鍵を押すと、行く建物の大きな金庫の数と、持っていく Mini Drill の本数・額が分かります。`,
   path: '/rob-run/tools/keys',
   // ?v= は SNS が前の画像を覚えているのを避ける印。画像を作り直したら数字を変える（2026-12-16）
@@ -24,6 +24,18 @@ export const metadata: Metadata = pageMetadata({
  */
 
 const h2 = 'mb-3 text-lg font-bold text-fog';
+/** 部屋の鍵を色（レア度）で分ける。紫 = エピック、金 = レジェンダリー */
+const ROOM_KEYS = [
+  { color: '紫の鍵（エピック）', keys: KEYS.filter((k) => k.kind === 'room' && k.rarity === 'epic') },
+  { color: '金の鍵（レジェンダリー）', keys: KEYS.filter((k) => k.kind === 'room' && k.rarity === 'legendary') },
+];
+/** 「コンビニ（サニービーチ）」のように、同じ名前の建物を地区で見分ける。特別な部屋だけ部屋の名前も添える */
+function roomLabel(k: RobKey) {
+  const b = BUILDINGS.find((x) => x.id === k.building);
+  const district = DISTRICTS.find((d) => d.id === b?.district)?.ja;
+  const room = k.opens === '鍵のかかった部屋' ? '' : `の${k.opens}`;
+  return `${b?.ja ?? k.building}${room}（${district ?? '地区は不明'}）`;
+}
 const allDrills = BUILDINGS.reduce((n, b) => n + b.drills, 0);
 
 export default function KeysPage() {
@@ -38,7 +50,7 @@ export default function KeysPage() {
       />
 
       <header className="border-b border-line pt-4 pb-6">
-        <h1 className="text-2xl font-bold">鍵と金庫の地図</h1>
+        <h1 className="text-2xl font-bold">ROB RUN の鍵一覧と金庫の地図</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
           拾った鍵がどの地区のどの建物の扉を開けるのかを、ゲーム内の地図の上で光らせて見せます。その先に大きな金庫がいくつあるのかも一緒に出します。部屋の鍵で開くのは扉だけで、中の大きな金庫には別に
           Mini Drill が1本ずつ要ります。出かける前に、何本買っておけばいいかをここで数えられます。
@@ -66,6 +78,21 @@ export default function KeysPage() {
             カードキーも同じく拾い物ですが、IDカードの2枚は交換でしか手に入りません。警察の武器庫のカードは証拠品20個と、銀行の金塊の部屋のカードは
             Deposit Box Keys をいっぱいにしたものと交換します。
           </p>
+        </section>
+
+        <section>
+          <h2 className={h2}>紫の鍵と金の鍵で開く鍵部屋</h2>
+          <p>部屋の鍵（Room Key）を色で分けると、開く部屋は次のとおりです。場所は上の地図で鍵を押すと出ます。</p>
+          {ROOM_KEYS.map((g) => (
+            <div key={g.color} className="mt-4">
+              <h3 className="font-bold text-fog">{g.color}</h3>
+              <ul className="mt-1 list-disc space-y-1 pl-5 marker:text-line-strong">
+                {g.keys.map((k) => (
+                  <li key={k.id}>{roomLabel(k)}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
 
         <section>

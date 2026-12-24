@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-25',
+    title: 'サーバーの確認方法、デコーダーの必要数の早見表、紫と金の鍵部屋の一覧を足した',
+    body: 'サーバーの変え方の記事に、今いるサーバーの確認と、フレンドと合流するときの ID の探し方、12月18日の自首の変更を足しました。デコーダーのページには建物ごとの必要数の表、鍵のページには色ごとの鍵部屋、武器の表には修理できるかの答えがあります。',
+    areas: ['/rob-run/guides/change-server', '/rob-run/tools/decoder', '/rob-run/tools/keys', '/rob-run/items/weapons'],
+  },
+  {
     date: '2026-12-24',
     title: 'ニュース「武器の修理と強化ができる Weapons Table のリーク」を公開した',
     body: '12月18日のアップデートのファイルから出たとされる、武器を修理・強化する作業台の画像に何が写っているかを書きました。Kefir が公式に予定としているのは武器の修理だけで、作業台と強化は未発表です。今の武器の耐久（最初は3、死ぬと1減る）も載せています。',

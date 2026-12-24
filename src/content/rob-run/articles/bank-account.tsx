@@ -62,6 +62,9 @@ function Body() {
   return (
     <>
       <p>
+        銀行口座は、Looty Bay の Downtown の北にある FIRST NATIONAL BANK の窓口で、$5,000 を現金で払うと開けます。クリミナルの状態では開けないので、シビリアンのまま行ってください。
+      </p>
+      <p className="mt-3">
         ROB RUN では、盗んだお金を家のロンダリングのデスクで洗っても、銀行口座が無いと入れ先がありません。クランを作るのにも口座が要り、クランの資金（Clan
         Balance）に入れるお金も銀行から出すので、
         <Link href="/rob-run/guides/clan-war" className="mx-1 text-lamp underline">

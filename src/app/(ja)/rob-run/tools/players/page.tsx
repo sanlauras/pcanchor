@@ -34,7 +34,7 @@ export default function PlayersPage() {
       />
 
       <header className="border-b border-line pt-4 pb-6">
-        <h1 className="text-2xl font-bold">同時接続の推移</h1>
+        <h1 className="text-2xl font-bold">ROB RUN の同接（同時接続数）の推移</h1>
         <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-fog-dim">
           ROB RUN を Steam
           で遊んでいる人の数を、このサイトで10分ごとに記録しています。日本の夜に人が多いか少ないか、ワイプの前後や週末で変わるかを、日本時間のグラフで見られます。

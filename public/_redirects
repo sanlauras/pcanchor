@@ -1,0 +1,5 @@
+# Cloudflare Pages が読む転送の設定（2026-12-25）。
+# /rob-run だけを開くとページが無くて 404 になるので、トップへ送る。
+# 消した旧ページ（/tools /gpu など）はここに書かない。functions/ が 410 を返す（CONTEXT.md「旧コンテンツの削除」）
+/rob-run / 301
+/en/rob-run /en 301

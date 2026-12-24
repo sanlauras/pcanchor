@@ -9,6 +9,7 @@ import { REGION_SCHEDULES, SOURCES } from '../../facts';
  */
 
 const CHECKED = '2026-12-09';
+const UPDATED = '2026-12-25';
 
 const NEWS = {
   faq1113: {
@@ -26,6 +27,11 @@ const NEWS = {
     url: 'https://store.steampowered.com/news/app/4262460/view/1851095567578528',
     checkedAt: CHECKED,
   },
+  update1218: {
+    title: 'Official post: "Update" (Dec 18, 2026)',
+    url: 'https://store.steampowered.com/news/app/4262460/view/1852363463737177',
+    checkedAt: '2026-12-18',
+  },
 };
 
 const meta: RobRunArticle = {
@@ -36,9 +42,9 @@ const meta: RobRunArticle = {
   description:
     "How to switch servers in ROB RUN, step by step with screenshots. There's no menu option: you surrender to the feds, go to prison and pick a server when you escape. Possessions, vehicles, properties, land and your bank balance are confiscated, Shipments unlocks reset, and your jail time carries over.",
   publishedAt: CHECKED,
-  updatedAt: CHECKED,
+  updatedAt: UPDATED,
   status: 'published',
-  sources: [NEWS.faq1113, NEWS.patch1120, NEWS.update1204, SOURCES.schedule, SOURCES.update1201],
+  sources: [NEWS.faq1113, NEWS.patch1120, NEWS.update1204, NEWS.update1218, SOURCES.schedule, SOURCES.update1201],
   gameVersion: '0.7.2.4073',
   image: '/rob-run/guides/change-server/prison.webp',
   ogImage: '/og/rob-run/change-server-cover.jpg',
@@ -204,6 +210,14 @@ function Body() {
       <p>
         The server list has a FRIENDS ONLINE column showing where your online friends are playing (official patch notes, Nov
         20, 2026). Tick Show only servers with friends at the top to filter the list down to those.
+      </p>
+      <p className="mt-3">
+        You can also search the list by server ID. Your friend&apos;s ID is in the top-left corner of their global map, next
+        to STATE (mine read US-01900, with the name PINE CERRO under it).
+      </p>
+      <p className="mt-3">
+        One warning since the Dec 18 update: if you surrender while your base is raid blocked, what&apos;s inside can drop as
+        loot, and its value won&apos;t count toward your jail time (official).
       </p>
       <p className="mt-3">
         There are two server regions, {REGION_SCHEDULES.map((r) => r.nameEn).join(' and ')} (official, Nov 4, 2026). The

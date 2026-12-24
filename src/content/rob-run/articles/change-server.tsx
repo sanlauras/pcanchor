@@ -12,6 +12,8 @@ import { REGION_SCHEDULES, SOURCES } from '../facts';
  */
 
 const CHECKED = '2026-12-09';
+/** 12-18 のアップデートの変更と、今いるサーバーの見方を足した日 */
+const UPDATED = '2026-12-25';
 
 const NEWS = {
   faq1113: {
@@ -29,19 +31,24 @@ const NEWS = {
     url: 'https://store.steampowered.com/news/app/4262460/view/1851095567578528',
     checkedAt: CHECKED,
   },
+  update1218: {
+    title: '公式のお知らせ「Update」（2026-12-18）',
+    url: 'https://store.steampowered.com/news/app/4262460/view/1852363463737177',
+    checkedAt: '2026-12-18',
+  },
 };
 
 const meta: RobRunArticle = {
   slug: 'change-server',
   section: 'guides',
-  title: 'ROB RUN（ロブラン）のサーバーの変え方｜刑務所で選び直す手順と没収されるもの',
+  title: 'ROB RUN（ロブラン）のサーバーの変え方｜今のサーバーの確認とフレンドとの合流',
   summary: '自首して刑務所に入り、脱出するときにサーバーを選び直す。車・家・土地・銀行のお金は没収',
   description:
-    'ROB RUN（ロブラン）でサーバーを変える（サーバー変更する）手順を、実際の画面で説明します。メニューからは選べず、自首して刑務所（Prison）に入り、脱出するときに選び直します。持ち物・車・家・土地・銀行のお金は没収され、Shipments の解放もやり直しになり、刑期は残ります。',
+    'ROB RUN（ロブラン）でサーバーを変える（サーバー変更する）手順を、実際の画面で説明します。メニューからは選べず、自首して刑務所（Prison）に入り、脱出するときに選び直します。持ち物・車・家・土地・銀行のお金は没収され、Shipments の解放もやり直しになり、刑期は残ります。今いるサーバーの確認のしかたと、フレンドと同じサーバーに入る方法も載せています。',
   publishedAt: CHECKED,
-  updatedAt: CHECKED,
+  updatedAt: UPDATED,
   status: 'published',
-  sources: [NEWS.faq1113, NEWS.patch1120, NEWS.update1204, SOURCES.schedule, SOURCES.update1201],
+  sources: [NEWS.faq1113, NEWS.patch1120, NEWS.update1204, NEWS.update1218, SOURCES.schedule, SOURCES.update1201],
   gameVersion: '0.7.2.4073',
   image: '/rob-run/guides/change-server/prison.webp',
   ogImage: '/og/rob-run/change-server-cover.jpg',
@@ -111,6 +118,13 @@ function Body() {
         0.7.2.4073）。自分とほかのプレイヤーの名前、チャットはぼかしています。
       </p>
 
+      <h2 id="current" className={h2}>今いるサーバーを確認する</h2>
+      <p>
+        全体の地図を開くと、左上の STATE の横にサーバーの ID、その下に名前が出ます。下の手順2の画面では、ID が
+        US-01900、名前が PINE CERRO です。ID の先頭は地域で、US が米国東部、EU がヨーロッパです。フレンドと同じサーバーかどうかは、この
+        ID を見せ合えば分かります。
+      </p>
+
       <h2 id="steps" className={h2}>サーバーを変える手順</h2>
       <ol className="space-y-10">
         <Step
@@ -134,7 +148,7 @@ function Body() {
           title="確認の画面で、もう一度押す"
           shots={[{ src: 'surrender', alt: '自首するか確かめる SURRENDER TO FEDS の画面' }]}
         >
-          「自首すると、今の州（サーバー）の持ち物はすべて没収され、刑期が付く」と出ます。ここで押すと戻れません。
+          「自首すると、今の州（サーバー）の持ち物はすべて没収され、刑期が付く」と出ます。ここで押すと戻れません。12月18日のアップデートからは、拠点にレイドブロックがかかっている間に自首すると、拠点の中身が戦利品として落ちることがあり、その分は刑期に数えられません（公式）。
         </Step>
         <Step
           n={4}
@@ -210,6 +224,9 @@ function Body() {
         サーバーの一覧には FRIENDS ONLINE
         の列があり、オンラインのフレンドが遊んでいるサーバーが分かります（公式のパッチノート・2026年11月20日）。上の Show only
         servers with friends を使うと、フレンドのいるサーバーだけに絞れます。
+      </p>
+      <p className="mt-3">
+        一覧の左上には ID を入れて探す欄もあります。フレンドに全体の地図の左上の ID を教えてもらい、それを入れて探す手もあります。一覧は種類（FIRST-TIMERS・VETERANS）と地域ごとに分かれているので、先にその2つをフレンドとそろえてください。
       </p>
       <p className="mt-3">
         サーバーの地域は{REGION_SCHEDULES.map((r) => r.name).join('と')}

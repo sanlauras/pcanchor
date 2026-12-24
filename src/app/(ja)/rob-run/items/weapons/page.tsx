@@ -79,7 +79,7 @@ export default function WeaponsPage() {
       />
 
       <header className="pt-4 pb-6">
-        <h1 className="text-2xl font-bold">武器の性能比較表</h1>
+        <h1 className="text-2xl font-bold">ROB RUN の武器一覧と性能比較表</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
           ROB RUN の武器{WEAPON_FAMILIES.length}種類を1行ずつ並べました（Mk2・Mk3 を入れると{WEAPONS.length}
           丁）。表の左上の Mk1・Mk2・Mk3 で、どの Mk の数字を並べるかを切り替えられます。最初は DPS（1秒あたりのダメージ）の高い順で、見出しを押すと並べ替えられます。名前の下の色はレア度です。
@@ -131,6 +131,18 @@ export default function WeaponsPage() {
               Shipments 計画ツール
             </Link>
             で確かめられます。LM 249 と PDW90 は店で買えず、拾うか警察署の武器庫で手に入れるものとされています。
+          </p>
+        </section>
+
+        <section>
+          <h2 className={h2}>武器は修理できる？</h2>
+          <p>
+            今は修理できません（公式・2026年11月13日の FAQ）。耐久は最初が3で、死ぬと1減り、0
+            になると壊れて撃てなくなります（確認済み）。修理は今後のアップデートで足す予定とされていますが、日付は出ていません。ファイルから見つかった作業台の画像は
+            <Link href="/rob-run/news/weapon-table-leak" className={`mx-1 ${link}`}>
+              Weapons Table のリークの記事
+            </Link>
+            にまとめています。
           </p>
         </section>
 

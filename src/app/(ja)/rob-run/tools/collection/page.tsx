@@ -34,7 +34,7 @@ export default function CollectionPage() {
       />
 
       <header className="pt-4 pb-6">
-        <h1 className="text-2xl font-bold">コレクションテーブル チェックリスト</h1>
+        <h1 className="text-2xl font-bold">ROB RUN のコレクションテーブル一覧とチェックリスト</h1>
         <p className="mt-2 max-w-[66ch] text-sm leading-relaxed text-fog-dim">
           コレクションテーブルの{COLLECTION_SETS.length}
           セットを、必要な品の画像つきで並べました。持っている品を押すと印が付き、セットの完成数と、密輸業者に売ったときの報酬の合計が出ます。×10
