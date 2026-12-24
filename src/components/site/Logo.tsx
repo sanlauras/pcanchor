@@ -57,7 +57,7 @@ export function LogoEn({ className = 'h-6' }: { className?: string }) {
           {ANCHOR_PATHS}
         </g>
       </svg>
-      <span className="font-headline text-[1.15rem] leading-none tracking-[0.01em] whitespace-nowrap lg:text-[1.25rem]">Game Anchor</span>
+      <span className="font-headline text-[0.8rem] leading-none min-[360px]:text-base min-[430px]:text-[1.15rem] tracking-[0.01em] whitespace-nowrap lg:text-[1.25rem]">Game Anchor</span>
     </span>
   );
 }

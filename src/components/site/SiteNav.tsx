@@ -51,7 +51,7 @@ export function MobileNav({ items, search }: { items: NavLink[]; search: SearchE
 
   return (
     <details
-      className="group lg:hidden"
+      className="group shrink-0 lg:hidden"
       onKeyDown={(e) => {
         if (e.key === 'Escape' && e.currentTarget.open) {
           e.currentTarget.removeAttribute('open');
@@ -60,7 +60,7 @@ export function MobileNav({ items, search }: { items: NavLink[]; search: SearchE
       }}
     >
       <summary
-        className="cursor-pointer list-none rounded border border-line-strong px-3 py-1.5 text-xs text-fog select-none
+        className="cursor-pointer list-none rounded border border-line-strong px-2.5 py-1.5 text-xs whitespace-nowrap text-fog select-none min-[430px]:px-3
                    group-open:border-lamp group-open:text-lamp [&::-webkit-details-marker]:hidden"
       >
         <span className="group-open:hidden">{en ? 'Menu' : 'メニュー'}</span>

@@ -10,7 +10,7 @@ import { basePath, isEnPath, localePath } from '@/lib/i18n';
  * いまの言語は明るく（押せない）、もう一方を押すと、いま見ているページのもう一方の言語のページへ移る。
  * 国旗は絵文字を使わずに SVG で描く（Windows では国旗の絵文字が「JP」「US」の文字で出てしまうため）。
  * 英語の旗はアメリカ（ROB RUN のサーバーが EU と東アメリカで、英語の旗として最も見慣れたもの）。
- * いまの言語は下にランプ色の線を引いて示す。幅の狭いスマホ（420px 未満）では言語名を隠して旗だけにする
+ * いまの言語は下にランプ色の線を引いて示す。幅の狭い画面（520px 未満）では言語名を隠して旗だけにする
  * （ヘッダーの幅が足りないため。読み上げ用の名前は残す）。
  *
  * 英語版があるのは ROB RUN のページ・トップ・About だけ（プライバシーポリシーなどは日本語だけ）なので、
@@ -81,10 +81,10 @@ export function LangSwitch({ className = '', jaOnly = [] }: { className?: string
         const inner = (
           <>
             <Flag />
-            <span className="hidden min-[420px]:inline">{label}</span>
+            <span className="hidden min-[520px]:inline">{label}</span>
           </>
         );
-        const base = 'flex items-center gap-1.5 px-2 py-1.5 min-[420px]:px-2.5';
+        const base = 'flex items-center gap-1.5 px-2 py-1.5 min-[520px]:px-2.5';
         return id === current ? (
           <span key={id} lang={id} aria-current="true" aria-label={label} className={`${base} bg-night-soft text-fog shadow-[inset_0_-2px_0_var(--lamp)]`}>
             {inner}

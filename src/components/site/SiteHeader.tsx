@@ -17,6 +17,7 @@ import { SiteSearch } from './SiteSearch';
  *
  * スクロールしても上に残す。高さは --header-h（globals.css）と合わせる。旧ページの sticky な部品もこの値を使う。
  * スマホの幅ではロゴと「メニュー」だけの1段にし、検索窓はメニューの中に入れる。
+ * 幅の狭いスマホでは、メニューのボタンが折れたりはみ出したりしないよう、余白・すき間・ロゴを段階で縮める（2026-12-24）。
  * 背景のぼかし（すりガラス）は使わない（CLAUDE.md ルール8）。
  */
 export function SiteHeader({ lang = 'ja' }: { lang?: Lang }) {
@@ -32,9 +33,9 @@ export function SiteHeader({ lang = 'ja' }: { lang?: Lang }) {
   const jaOnly = ROB_RUN_ARTICLES.map(articleHref).filter((p) => !enPaths.has(p));
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-night text-fog">
-      <div className="relative mx-auto flex h-13 max-w-[1240px] items-center gap-5 px-5 lg:h-14">
+      <div className="relative mx-auto flex h-13 max-w-[1240px] items-center gap-2 px-3 min-[360px]:px-4 min-[375px]:px-5 min-[430px]:gap-5 lg:h-14">
         <Link href={en ? '/en' : '/'} className="flex shrink-0 items-center hover:opacity-85">
-          {en ? <LogoEn className="h-6 w-auto lg:h-[26px]" /> : <Logo className="h-6 w-auto lg:h-[26px]" />}
+          {en ? <LogoEn className="h-4 w-auto min-[360px]:h-5 min-[430px]:h-6 lg:h-[26px]" /> : <Logo className="h-4 w-auto min-[360px]:h-5 min-[430px]:h-6 lg:h-[26px]" />}
           <span className="sr-only">{en ? SITE.nameEn : SITE.name}</span>
         </Link>
         <SiteSearch entries={search} className="hidden w-full max-w-md lg:block" />
