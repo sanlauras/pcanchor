@@ -79,7 +79,11 @@ export default function ShipmentsPageEn() {
           <p className="mt-3">
             Some items also need time served in jail before you can research them. The total box shows the longest jail
             requirement on your chosen paths. The DRM-14 line needs close to 1,000 years, so check that early if you&apos;re
-            going for it.
+            going for it. The{' '}
+            <Link href="/en/rob-run/items/jail-time" className="underline hover:text-fog">
+              jail time unlocks
+            </Link>{' '}
+            page lists everything by years needed.
           </p>
         </section>
 

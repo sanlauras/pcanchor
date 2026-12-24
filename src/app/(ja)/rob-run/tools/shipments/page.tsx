@@ -79,7 +79,11 @@ export default function ShipmentsPage() {
           </p>
           <p className="mt-3">
             一部の品は、研究するのに刑務所で過ごした年数（刑期）が必要です。合計の欄には、選んだ道すじの中でいちばん長い刑期を出しています。DRM-14
-            の系統のように1000年近く要るものもあるので、狙うなら早めに確かめておくと安心です。
+            の系統のように1000年近く要るものもあります。年数の順に見たいときは
+            <Link href="/rob-run/items/jail-time" className="mx-1 underline hover:text-fog">
+              刑期で開放されるもの一覧
+            </Link>
+            を使ってください。
           </p>
         </section>
 

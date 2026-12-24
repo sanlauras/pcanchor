@@ -25,7 +25,7 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
     articles: [{ section: 'guides', slug: 'jammer' }],
   },
   '/rob-run/tools/shipments': {
-    pages: ['/rob-run/items/weapons', '/rob-run/tools/grow'],
+    pages: ['/rob-run/items/jail-time', '/rob-run/items/weapons', '/rob-run/tools/grow'],
     articles: [{ section: 'guides', slug: 'weapon-picks' }],
   },
   '/rob-run/tools/grow': { pages: ['/rob-run/tools/shipments', '/rob-run/tools/wipe'] },
@@ -38,6 +38,10 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   '/rob-run/items/weapons': {
     pages: ['/rob-run/tools/shipments', '/rob-run/items/valuables'],
     articles: [{ section: 'guides', slug: 'weapon-picks' }],
+  },
+  '/rob-run/items/jail-time': {
+    pages: ['/rob-run/tools/shipments', '/rob-run/tools/wipe'],
+    articles: [{ section: 'guides', slug: 'change-server' }],
   },
 };
 

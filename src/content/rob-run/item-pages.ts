@@ -40,4 +40,17 @@ export const ITEM_PAGES: ItemPage[] = [
         'Every gun with its Mk2 and Mk3 on separate rows. Sort by DPS, damage, fire rate, mag size, reload or price, with a source and check date for every value.',
     },
   },
+  {
+    href: '/rob-run/items/jail-time',
+    title: '刑期で開放されるもの一覧',
+    sub: '必要な年数の順・次の開放まであと何年か',
+    description: '合計の刑期（Jail time）が何年になると何が開放されるかを、年数の少ない順に並べています。自分の刑期を入れると、次の開放までの年数が分かります。',
+    image: '/rob-run/tiles/jail-time.png',
+    en: {
+      title: 'Jail Time Unlocks',
+      sub: 'Every unlock by years needed',
+      description:
+        "What each jail time total unlocks, lowest first. Enter yours to see what you've got and how far off the next one is.",
+    },
+  },
 ];

@@ -193,7 +193,11 @@ function Body() {
       </p>
       <p className="mt-4">
         Jail time is capped, too. Per Kefir&apos;s Dec 4 post, the jail time you can stack up for progression on one server
-        is limited to 40 years in total, and the daily 40-year limit stays as it was.
+        is limited to 40 years in total, and the daily 40-year limit stays as it was. Here&apos;s{' '}
+        <Link href="/en/rob-run/items/jail-time" className="text-lamp underline">
+          what each jail time total unlocks
+        </Link>
+        .
       </p>
 
       <h2 id="friends" className={h2}>Joining your friends&apos; server</h2>

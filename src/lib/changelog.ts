@@ -23,6 +23,12 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-24',
+    title: '「刑期で開放されるもの一覧」を公開した',
+    body: '合計の刑期（Jail time）が何年になると何が開放されるかを、5年の AFAK から1,000年の DRM-14 Mk3 まで年数の順に並べました。自分の刑期を入れると、次の開放まであと何年かが分かります。年数は運営者がゲーム内で確かめたものです（警報装置だけ未確認）。',
+    areas: ['/rob-run/items', '/rob-run/items/jail-time', '/privacy'],
+  },
+  {
     date: '2026-12-23',
     title: 'VIP パスのリークの記事に、ゲーム内で見つけた「VIP Room」の扉を足した',
     body: 'ストリップクラブの中で「No VIP pass」と出る扉を、運営者の画面と地図付きで載せました。前は「遊べる範囲の外にあり、ストリップクラブとは別の場所とみられる」と書いていたので、直しています。鍵が必要と出て開かない警察署の部屋と配達のバンも足しました。',

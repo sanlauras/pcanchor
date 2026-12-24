@@ -198,6 +198,22 @@ const CARDS = [
     ui: [[80, 140, 1560, 1110], 640],
   },
   {
+    // 刑期で開放されるもの一覧（2026-12-24）。年数は src/content/rob-run/jail-time.ts と同じ
+    id: 'jail-time',
+    kind: 'アイテム',
+    name: '刑期で\n開放される\nもの一覧',
+    note: '5年から1,000年まで、\n必要な年数の順に並べました',
+    compare: {
+      tape: '必要な合計の刑期',
+      rows: [
+        { name: 'AFAK', sub: '救急キット', value: '5年', icon: 'public/rob-run/shipments/afak_1.webp' },
+        { name: '警察無線', sub: 'Police Radio', value: '60年', icon: 'public/rob-run/shipments/police_radio_1.webp' },
+        { name: '大きい保管庫', sub: 'Large Security Cabinet', value: '500年', icon: 'public/rob-run/shipments/shelving_6.webp' },
+        { name: 'DRM-14 Mk3', sub: 'ライフル', value: '1,000年', icon: 'public/rob-run/shipments/drm14_m3.webp', fit: 'contain' },
+      ],
+    },
+  },
+  {
     id: 'change-server',
     kind: '記事',
     name: 'サーバーの\n変え方',
@@ -291,14 +307,14 @@ const anchor = (size) =>
   );
 
 /** 画像を JPEG の data URI に（Satori は webp を読めないため、いったん sharp を通す） */
-async function dataUri(input, { crop, width, height } = {}) {
+async function dataUri(input, { crop, width, height, fit = 'cover' } = {}) {
   let img = sharp(input);
   if (crop) {
     const [l, t, r, b] = crop;
     img = img.extract({ left: l, top: t, width: r - l, height: b - t });
   }
-  if (width || height) img = img.resize(width, height, { fit: 'cover' });
-  const buf = await img.jpeg({ quality: 90 }).toBuffer();
+  if (width || height) img = img.resize(width, height, { fit, background: NIGHT });
+  const buf = await img.flatten({ background: NIGHT }).jpeg({ quality: 90 }).toBuffer();
   return `data:image/jpeg;base64,${buf.toString('base64')}`;
 }
 
@@ -469,7 +485,7 @@ async function card(c, fonts) {
     const rows = await Promise.all(
       c.compare.rows.map(async (r, i) => {
         const icon = r.icon
-          ? h('img', { key: 'ic', src: await dataUri(join(ROOT, r.icon), { width: 120, height: 104 }), width: 60, height: 52, style: { borderRadius: 4 } })
+          ? h('img', { key: 'ic', src: await dataUri(join(ROOT, r.icon), { width: 120, height: 104, fit: r.fit }), width: 60, height: 52, style: { borderRadius: 4 } })
           : box(
               'ic',
               { width: 60, height: 52, border: `2px dashed ${LAMP}`, borderRadius: 4, alignItems: 'center', justifyContent: 'center', color: LAMP, fontSize: 26, fontFamily: 'Dela' },
