@@ -282,22 +282,15 @@ const CARDS = [
     uiTape: '画像: Nowhere（許可を得て使用）',
   },
   {
-    // ニュース「武器の修理と強化ができる Weapons Table のリーク」（2026-12-24）。リーク画像は使わず、右は自前の表だけ。
-    // 銃の絵は robrun-wiki.com の切り抜き（許可済み）
+    // ニュース「武器の修理と強化ができる Weapons Table のリーク」（2026-12-24）。最初は自前の表だったが、同じ日のユーザー決定で
+    // @robrunleaks の X の投稿のリーク画像を使う（CLAUDE.md ルール8の例外。範囲はこの記事の表紙と共有画像だけ）
     id: 'weapon-table-leak',
     kind: 'ニュース',
     name: '武器の\n修理と強化は\n未実装',
     note: 'ファイルから出た作業台の画像と、\nKefir が書いている予定',
     bg: 'blackmarket',
-    compare: {
-      tape: '今と、リークの作業台（未確認）',
-      rows: [
-        { name: '減った耐久', sub: '今', value: '直せない', icon: 'public/rob-run/shipments/kl545_m2.webp', fit: 'contain' },
-        { name: 'KL-545 Mk3', sub: '今', value: '研究して買う', icon: 'public/rob-run/shipments/kl545_m3.webp', fit: 'contain' },
-        { name: 'REPAIR', sub: 'リーク・未実装', value: '耐久を直す', leak: true },
-        { name: 'UPGRADES', sub: 'リーク・未実装', value: 'Mk2 → Mk3', leak: true },
-      ],
-    },
+    ui: [[150, 40, 1534, 1025], 680],
+    uiTape: 'リーク画像・未実装（未確認）',
   },
   {
     // ニュース「クリスマスのアップデート」（2026-12-18）

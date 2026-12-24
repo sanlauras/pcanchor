@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import { XPost } from '@/components/rob-run/XPost';
 import type { RobRunArticle, RobRunArticleModule } from '../articles';
-import { ITEM_IMAGE_CREDIT } from '../collections';
 import type { Source } from '../facts';
 import { SHIPMENT_BY_ID } from '../shipments';
 import { WEAPON_BY_ID } from '../weapons';
 
 /*
  * ニュース記事「武器の修理と強化ができる Weapons Table のリーク」（2026-12-24）。
- * きっかけは robfun.ru のリークのページ。画像は保存も載せ直しもせず、@robrunleaks の X の投稿を公式の埋め込みで見せる（CLAUDE.md ルール8の例外）。
+ * きっかけは robfun.ru のリークのページ。本文の画像は @robrunleaks の X の投稿の公式の埋め込みで見せる。
+ * 表紙と共有画像だけは、同じ投稿の画像を載せている（2026-12-24 ユーザー決定。CLAUDE.md ルール8の例外4つ目）。
  * - 画像の中身は、robfun.ru に載っている3枚を 2026-12-24 に見て、写っている文字だけを書いた。robrundb にも同じ画像がある
  * - X の投稿には X の「AIで生成」の表示が付いている（12-24 に確認）。ユーザー決定で、埋め込んだうえで表示のことも書く
  * - 耐久（最初3・死ぬと1減る・0で壊れて撃てない）は、運営者が遊んで確かめた（12-24 に回答）
@@ -46,9 +46,9 @@ const meta: RobRunArticle = {
   publishedAt: CHECKED,
   updatedAt: CHECKED,
   status: 'published',
-  /** リーク画像は使わず、共有画像の自前の表を切り抜いたもの（node scripts/make-article-covers.mjs weapon-table-leak） */
-  image: '/rob-run/news/weapon-table-leak/cover.webp',
-  ogImage: '/og/rob-run/weapon-table-leak.jpg',
+  /** 表紙と共有画像は @robrunleaks の投稿のリーク画像（2026-12-24 ユーザー決定。この記事だけの例外）。?v=2 は、最初の自前の表から変えたため読み直させる印 */
+  image: '/rob-run/news/weapon-table-leak/cover.webp?v=2',
+  ogImage: '/og/rob-run/weapon-table-leak.jpg?v=2',
   sources: [SRC.faq, SRC.delay, SRC.update, SRC.robfun, SRC.dbSoon, SRC.xPost, SRC.cityRoadmap, SRC.factory],
 };
 
@@ -258,7 +258,9 @@ function Body() {
         </Link>
         もあります。
       </p>
-      <p className="mt-8 text-xs text-fog-mute">{ITEM_IMAGE_CREDIT}</p>
+      <p className="mt-8 text-xs text-fog-mute">
+        表紙と共有画像の中の画像: ゲームのファイルから出たとされるリーク画像（<S s={SRC.xPost}>@robrunleaks の X の投稿</S>）・ゲームの画面 © Kefir
+      </p>
     </>
   );
 }

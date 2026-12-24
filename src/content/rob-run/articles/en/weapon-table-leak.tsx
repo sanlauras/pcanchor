@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { XPost } from '@/components/rob-run/XPost';
 import type { RobRunArticle, RobRunArticleModule } from '../../articles';
-import { ITEM_IMAGE_CREDIT_EN } from '../../collections';
 import type { Source } from '../../facts';
 import { SHIPMENT_BY_ID } from '../../shipments';
 import { WEAPON_BY_ID } from '../../weapons';
@@ -40,8 +39,8 @@ const meta: RobRunArticle = {
   publishedAt: CHECKED,
   updatedAt: CHECKED,
   status: 'published',
-  image: '/rob-run/news/weapon-table-leak/cover.webp',
-  ogImage: '/og/rob-run/weapon-table-leak.jpg',
+  image: '/rob-run/news/weapon-table-leak/cover.webp?v=2',
+  ogImage: '/og/rob-run/weapon-table-leak.jpg?v=2',
   sources: [SRC.faq, SRC.delay, SRC.update, SRC.robfun, SRC.dbSoon, SRC.xPost, SRC.cityRoadmap, SRC.factory],
 };
 
@@ -258,7 +257,10 @@ function Body() {
         </Link>{' '}
         is another one that came out of the files.
       </p>
-      <p className="mt-8 text-xs text-fog-mute">{ITEM_IMAGE_CREDIT_EN}</p>
+      <p className="mt-8 text-xs text-fog-mute">
+        Cover image: leaked image said to be from the game files, via{' '}
+        <S s={SRC.xPost}>@robrunleaks on X</S>. Game screen © Kefir
+      </p>
     </>
   );
 }

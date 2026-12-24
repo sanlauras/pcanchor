@@ -69,6 +69,9 @@ Next.js / TypeScript / Tailwind / Supabase / Vercel。ドメインは `pcanchor.
      YouTube の Nowhere さんの動画の画像（robrundb のページを写したもの・`public/og/rob-run/ui/vip-pass-leak.png`）を使う。
      運営者が Nowhere さんから許可を得た。範囲はこの記事の共有画像だけ。画像に「画像: Nowhere（許可を得て使用）」の札、
      記事の末尾に出どころを出す。ほかの記事やページで使うときは、改めて許可を確かめる
+   - 例外4つ目（2026-12-24 ユーザー決定）: ニュース「Weapons Table のリーク」（`/rob-run/news/weapon-table-leak`）の表紙と共有画像に、
+     @robrunleaks の X の投稿のリーク画像（`public/og/rob-run/ui/weapon-table-leak.png`）を使う。範囲はこの記事の表紙と共有画像だけ。
+     画像に「リーク画像・未実装（未確認）」の札、記事の末尾に出どころを出す。Kefir が嫌がる姿勢を見せたら外す
 
 ## 作業の進め方
 
