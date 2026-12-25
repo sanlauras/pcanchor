@@ -56,7 +56,7 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   },
   '/rob-run/guides/bank-account': {
     pages: [],
-    articles: [{ section: 'guides', slug: 'beginner' }, { section: 'guides', slug: 'house' }, { section: 'guides', slug: 'change-server' }],
+    articles: [{ section: 'guides', slug: 'laundering' }, { section: 'guides', slug: 'beginner' }, { section: 'guides', slug: 'house' }],
   },
   '/rob-run/guides/clan-war': {
     pages: [],
@@ -64,7 +64,7 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   },
   '/rob-run/guides/house': {
     pages: ['/rob-run/tools/shipments'],
-    articles: [{ section: 'guides', slug: 'beginner' }, { section: 'guides', slug: 'clan-war' }],
+    articles: [{ section: 'guides', slug: 'laundering' }, { section: 'guides', slug: 'beginner' }, { section: 'guides', slug: 'clan-war' }],
   },
   '/rob-run/guides/weapon-picks': {
     pages: ['/rob-run/items/jail-time'],
@@ -82,6 +82,10 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   '/rob-run/guides/beginner': {
     pages: ['/rob-run/tools/collection'],
     articles: [{ section: 'news', slug: 'solo-mode' }],
+  },
+  '/rob-run/guides/laundering': {
+    pages: ['/rob-run/tools/shipments', '/rob-run/tools/grow'],
+    articles: [{ section: 'guides', slug: 'early-money' }],
   },
   '/rob-run/guides/early-money': {
     pages: [],

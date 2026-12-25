@@ -18,7 +18,7 @@ const meta: RobRunArticle = {
   description:
     "Step-by-step with in-game screenshots: where the FIRST NATIONAL BANK is in Looty Bay, what you need ($5,000 cash, Civilian status), and what the account unlocks — laundering payouts, clan funds and more.",
   publishedAt: CHECKED,
-  updatedAt: '2026-12-19',
+  updatedAt: '2026-12-26',
   status: 'published',
   sources: [],
   gameVersion: VERSION,
@@ -167,7 +167,7 @@ function Body() {
       <p className="mt-6 text-xs text-fog-mute">Verified in-game ({CHECKED}).</p>
 
       <p className="mt-12 text-xs text-fog-mute">
-        I don&apos;t know yet what happens to your account at a wipe. I&apos;ll add it here after the next one.
+        A wipe clears the money in your account too (verified December 26, 2026), so spend it before the server resets.
       </p>
     </>
   );

@@ -5,7 +5,7 @@ import type { RobRunArticle, RobRunArticleModule } from '../articles';
  * 記事「銀行口座の作り方」（2026-12-15）。
  * 条件（$5,000・現金で持っていく・シビリアンの状態）と手順は、運営者がゲーム内で確かめた（確認済み・2026-12-15・バージョン 0.7.3.4079）。
  * 画像は運営者のスクショ（scripts/make-bank-account-shots.mjs で名前・チャット・Windows の表示をぼかした）。
- * クリミナルからシビリアンへの戻り方と、ワイプで口座がどうなるかは確かめていないので書かない（CLAUDE.md ルール6）。
+ * クリミナルからシビリアンへの戻り方は確かめていないので書かない（CLAUDE.md ルール6）。
  */
 
 const CHECKED = '2026-12-15';
@@ -19,7 +19,7 @@ const meta: RobRunArticle = {
   description:
     'ROB RUN（ロブラン）で銀行口座を開設する手順を、実際の画面で説明します。Looty Bay の Downtown の北にある FIRST NATIONAL BANK の窓口で、$5,000 を現金で払って開きます。シビリアン（一般市民）の状態で行く必要があります。口座が無いと、ロンダリングで洗ったお金の入れ先やクランの資金が使えません。',
   publishedAt: CHECKED,
-  updatedAt: CHECKED,
+  updatedAt: '2026-12-26',
   status: 'published',
   sources: [],
   gameVersion: VERSION,
@@ -166,7 +166,7 @@ function Body() {
       <p className="mt-6 text-xs text-fog-mute">運営者がゲーム内で確かめたものです（確認済み・{CHECKED}）。</p>
 
       <p className="mt-12 text-xs text-fog-mute">
-        ワイプのあとに口座がどうなるかは、次のワイプで確かめてからこの記事に足します。
+        口座のお金は、ワイプで全部消えます（確認済み・2026-12-26）。次の週には持ち越せません。
       </p>
     </>
   );

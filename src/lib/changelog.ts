@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-26',
+    title: 'ガイド「資金洗浄のやり方」を公開した',
+    body: '家のデスクでお金を洗って口座に移すまでの手順、洗う意味、金額ごとのかかる時間の目安、紙幣計数機の値段と速くなる割合をまとめました。洗う速さはほかのサイトの値から計算したもので、未確認と表示しています。口座の記事には、ワイプで口座のお金も消えることを足しました。',
+    areas: ['/rob-run/guides/laundering', '/rob-run/guides/bank-account'],
+  },
+  {
+    date: '2026-12-26',
     title: 'ガイド「初心者の始め方」を公開した',
     body: '刑務所でのサーバーの選び方から、強盗と警報の切り方、最初の家を建てるまでの金額、失う物、警察からの逃げ方、操作キーの一覧、変えておきたい設定までを順番に書きました。',
     areas: ['/rob-run/guides/beginner'],
