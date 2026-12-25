@@ -56,7 +56,7 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   },
   '/rob-run/guides/bank-account': {
     pages: [],
-    articles: [{ section: 'guides', slug: 'house' }, { section: 'guides', slug: 'change-server' }],
+    articles: [{ section: 'guides', slug: 'beginner' }, { section: 'guides', slug: 'house' }, { section: 'guides', slug: 'change-server' }],
   },
   '/rob-run/guides/clan-war': {
     pages: [],
@@ -64,7 +64,7 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   },
   '/rob-run/guides/house': {
     pages: ['/rob-run/tools/shipments'],
-    articles: [{ section: 'guides', slug: 'clan-war' }],
+    articles: [{ section: 'guides', slug: 'beginner' }, { section: 'guides', slug: 'clan-war' }],
   },
   '/rob-run/guides/weapon-picks': {
     pages: ['/rob-run/items/jail-time'],
@@ -78,9 +78,14 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
     pages: ['/rob-run/tools/collection'],
     articles: [{ section: 'guides', slug: 'jammer' }],
   },
+  // 入口の記事（2026-12-26）。本文でほとんどの記事に案内しているので、本文に無いものを出す
+  '/rob-run/guides/beginner': {
+    pages: ['/rob-run/tools/collection'],
+    articles: [{ section: 'news', slug: 'solo-mode' }],
+  },
   '/rob-run/guides/early-money': {
     pages: [],
-    articles: [{ section: 'guides', slug: 'house' }, { section: 'guides', slug: 'code-tablet' }],
+    articles: [{ section: 'guides', slug: 'beginner' }, { section: 'guides', slug: 'house' }, { section: 'guides', slug: 'code-tablet' }],
   },
   '/rob-run/guides/eviction-right': {
     pages: [],
