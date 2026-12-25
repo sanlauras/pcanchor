@@ -2,9 +2,13 @@ import type { Metadata, Viewport } from 'next';
 import { AdSense } from '@/components/AdSense';
 import { Analytics } from '@/components/Analytics';
 import { GrowDock } from '@/components/rob-run/GrowDock';
+import { SideNav } from '@/components/site/SideNav';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader, StatusStrip } from '@/components/site/SiteHeader';
 import { ADSENSE_CLIENT, OPERATOR, SITE } from '@/lib/site';
+import { NAV_RESTORE_SCRIPT } from '@/lib/nav-state';
+import { searchEntries } from '@/lib/search-index';
+import { siteGroups, siteTopLinks } from '@/lib/site-map';
 import { fontVars } from '../fonts';
 import '../globals.css';
 
@@ -75,8 +79,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   };
 
   return (
-    <html lang="ja" className={`${fontVars} h-full antialiased`}>
+    <html lang="ja" className={`${fontVars} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col">
+        {/* 前に開け閉めした左メニューの状態を、描く前に戻す（あとから動いてガタつかないように） */}
+        <script dangerouslySetInnerHTML={{ __html: NAV_RESTORE_SCRIPT }} />
         <Analytics />
         <AdSense />
         <script
@@ -85,11 +91,15 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         />
 
         <SiteHeader />
-        <StatusStrip />
-
-        <div className="flex-1">{children}</div>
-
-        <SiteFooter />
+        {/* 左にメニュー、右に本文とフッター。メニューを開くと本文が右にずれる（重ならない） */}
+        <div className="flex flex-1">
+          <SideNav top={siteTopLinks('ja')} groups={siteGroups('ja')} search={searchEntries('ja')} />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <StatusStrip />
+            <div className="flex-1">{children}</div>
+            <SiteFooter />
+          </div>
+        </div>
         <GrowDock />
       </body>
     </html>

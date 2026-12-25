@@ -227,7 +227,7 @@ export function ShipmentsTool() {
     update((p) => ({ ...p, branch: SHIPMENT_BY_ID.get(id)!.branch, goals: p.goals.includes(id) ? p.goals : [...p.goals, id] }));
 
   return (
-    <div className="grid gap-8 text-sm lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid gap-8 text-sm wide:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0">
         <section aria-labelledby="branch-h">
           <h2 id="branch-h" className="mb-1 font-bold text-fog">
@@ -328,19 +328,19 @@ function Branch({ node, ...rest }: BranchProps) {
   const kids = node.children;
   const lit = (id: string) => path.has(id);
   return (
-    <div className="flex flex-col lg:flex-row lg:items-center">
+    <div className="flex flex-col wide:flex-row wide:items-center">
       <ItemTile s={node.item} {...rest} />
       {kids.length > 0 && (
         <>
           <span
             aria-hidden
-            className={`hidden h-0.5 w-5 shrink-0 lg:block ${kids.some((k) => lit(k.item.id)) ? 'bg-lamp' : 'bg-line-strong'}`}
+            className={`hidden h-0.5 w-5 shrink-0 wide:block ${kids.some((k) => lit(k.item.id)) ? 'bg-lamp' : 'bg-line-strong'}`}
           />
-          <ul className="ml-5 lg:ml-0">
+          <ul className="ml-5 wide:ml-0">
             {kids.map((k) => (
               <li
                 key={k.item.id}
-                className={`relative py-1 pl-4 before:absolute before:left-0 before:top-[34px] before:h-0.5 before:w-4 lg:pl-5 lg:before:w-5 after:absolute after:top-0 after:bottom-0 after:left-0 after:w-0.5 after:bg-line-strong last:after:bottom-auto last:after:h-[35px] lg:before:top-1/2 lg:first:after:top-1/2 lg:last:after:top-0 lg:last:after:bottom-1/2 lg:last:after:h-auto lg:only:after:hidden ${
+                className={`relative py-1 pl-4 before:absolute before:left-0 before:top-[34px] before:h-0.5 before:w-4 wide:pl-5 wide:before:w-5 after:absolute after:top-0 after:bottom-0 after:left-0 after:w-0.5 after:bg-line-strong last:after:bottom-auto last:after:h-[35px] wide:before:top-1/2 wide:first:after:top-1/2 wide:last:after:top-0 wide:last:after:bottom-1/2 wide:last:after:h-auto wide:only:after:hidden ${
                   lit(k.item.id) ? 'before:bg-lamp' : 'before:bg-line-strong'
                 }`}
               >
@@ -361,7 +361,7 @@ function ItemTile({ s, path, goals, done, loaded, onGoal, onDone, tr, lang }: Om
   const isDone = loaded && done.has(s.id);
   const border = isGoal ? 'border-lamp border-2' : onPath ? 'border-lamp/60 border-dashed' : 'border-line';
   return (
-    <div className={`relative w-full min-w-0 shrink-0 rounded-md lg:w-[232px] border bg-night-soft ${border} ${isDone ? 'opacity-55' : ''}`}>
+    <div className={`relative w-full min-w-0 shrink-0 rounded-md wide:w-[232px] border bg-night-soft ${border} ${isDone ? 'opacity-55' : ''}`}>
       <button
         type="button"
         onClick={() => onGoal(s.id)}
@@ -425,7 +425,7 @@ function Summary({
   const empty = !loaded || saved.goals.length === 0;
 
   return (
-    <aside aria-labelledby="sum-h" className="lg:sticky lg:top-24 lg:self-start">
+    <aside aria-labelledby="sum-h" className="wide:sticky wide:top-24 wide:self-start">
       <div className="rounded-md border border-line-strong bg-night-deep">
         <div className="border-b border-line px-4 py-3">
           <h2 id="sum-h" className="font-bold text-fog">
@@ -569,8 +569,8 @@ function Summary({
       {/* スマホの幅では合計の欄が木のずっと下になるので、画面の下に合計を出し続ける */}
       {!empty && (
         <>
-          <div aria-hidden className="h-14 lg:hidden" />
-          <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line-strong bg-night-deep px-4 py-2.5 lg:hidden">
+          <div aria-hidden className="h-14 wide:hidden" />
+          <div className="fixed right-0 bottom-0 left-(--nav-w) z-30 flex items-center justify-between gap-3 border-t border-line-strong bg-night-deep px-4 py-2.5 wide:hidden">
             <span className="flex items-baseline gap-2">
               <span className="text-xs text-fog-dim">{tr.total}</span>
               <span className="font-mono text-lg text-fog tabular-nums">{money(total)}</span>

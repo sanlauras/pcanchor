@@ -7,7 +7,7 @@ export type ItemPage = {
   title: string;
   sub: string;
   description: string;
-  /** 表紙の図（scripts/make-rob-run-tiles.mjs で作る） */
+  /** 表紙の図（scripts/make-rob-run-tiles.mjs で PNG を作り、make-tile-webp.mjs で軽い WebP にする） */
   image: string;
   /** 英語版（2026-12-11） */
   en: { title: string; sub: string; description: string };
@@ -19,7 +19,7 @@ export const ITEM_PAGES: ItemPage[] = [
     title: 'アイテムの売値一覧（アイテム一覧）',
     sub: '売値の高い順・レア度で色分け',
     description: '故買屋に売れるアイテムを売値の高い順に並べ、1マスあたりの値段・大きさ・レア度・使うコレクションを載せています。',
-    image: '/rob-run/tiles/items.png',
+    image: '/rob-run/tiles/items.webp',
     en: {
       title: 'Item Sell Prices',
       sub: 'Highest value first, colored by rarity',
@@ -32,7 +32,7 @@ export const ITEM_PAGES: ItemPage[] = [
     title: '武器の性能比較表',
     sub: 'DPS・ダメージ・連射・装弾数・リロード・値段',
     description: '武器を Mk2・Mk3 まで1行ずつ並べ、DPS やダメージ、連射、装弾数、リロード、値段で並べ替えて比べられます。値ごとに出典と確認日を載せています。',
-    image: '/rob-run/tiles/weapons.png',
+    image: '/rob-run/tiles/weapons.webp',
     en: {
       title: 'Weapon Stats',
       sub: 'DPS, damage, fire rate, mag, reload, price',
@@ -45,7 +45,7 @@ export const ITEM_PAGES: ItemPage[] = [
     title: '刑期で開放されるもの一覧',
     sub: '必要な年数の順・次の開放まであと何年か',
     description: '合計の刑期（Jail time）が何年になると何が開放されるかを、年数の少ない順に並べています。自分の刑期を入れると、次の開放までの年数が分かります。',
-    image: '/rob-run/tiles/jail-time.png',
+    image: '/rob-run/tiles/jail-time.webp',
     en: {
       title: 'Jail Time Unlocks',
       sub: 'Every unlock by years needed',

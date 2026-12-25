@@ -4,7 +4,7 @@
  * ready: false のツールはページがまだ無い。タイルは「準備中」と出し、リンクを付けない。
  * 作り終えたら ready を true にするだけで、トップと一覧にリンクが付く。
  *
- * image は自分で撮ったゲーム内のスクショ（public/ からのパス）。生成画像・公式の宣伝画像は使わない（CLAUDE.md ルール8）。
+ * image は自分で撮ったゲーム内のスクショ（public/ からのパス）。PNG から scripts/make-tile-webp.mjs で作った WebP を指す。生成画像・公式の宣伝画像は使わない（CLAUDE.md ルール8）。
  * 無いうちは undefined のままにする。タイルは灰色の地に名前だけで出る。
  *
  * タイルは全部同じ大きさ（2026-12-09 ユーザー決定。大きさが違うと、小さいものがおまけに見えるため）。
@@ -39,7 +39,7 @@ export const ROB_RUN_TOOLS: RobRunTool[] = [
     description:
       'コレクションテーブルの全34セットに必要な品を画像つきで並べ、集めた物に印を付けて、完成数と報酬の合計を出します。',
     ready: true,
-    image: '/rob-run/tiles/collection.png',
+    image: '/rob-run/tiles/collection.webp',
 
     en: {
       name: 'Collection Table Checklist',
@@ -56,7 +56,7 @@ export const ROB_RUN_TOOLS: RobRunTool[] = [
     description:
       '拠点の建物を選び、警備パネルのヒューズを入れると、防御点と、落とすのに要るデコーダーの数・取り付け時間が出ます。手持ちから早さ優先・損の少なさ優先の組み合わせも出します。',
     ready: true,
-    image: '/rob-run/tiles/decoder.png',
+    image: '/rob-run/tiles/decoder.webp',
 
     en: {
       name: 'Decoder Calculator',
@@ -73,7 +73,7 @@ export const ROB_RUN_TOOLS: RobRunTool[] = [
     description:
       'Shipments の研究171件を分野ごとの木で並べ、欲しい物までの研究費・購入費の合計、研究の順番、必要な店のティアと刑期を出します。',
     ready: true,
-    image: '/rob-run/tiles/shipments.png',
+    image: '/rob-run/tiles/shipments.webp',
 
     en: {
       name: 'Shipments Cost Planner',
@@ -90,7 +90,7 @@ export const ROB_RUN_TOOLS: RobRunTool[] = [
     description:
       '鍵32本がどの建物の扉を開けるかを地区ごとに並べ、持っている鍵を押すと、行く建物の大きな金庫の数と、持っていく Mini Drill の本数・額を出します。',
     ready: true,
-    image: '/rob-run/tiles/keys.png',
+    image: '/rob-run/tiles/keys.webp',
 
     en: {
       name: 'Keys & Vaults Map',
@@ -107,7 +107,7 @@ export const ROB_RUN_TOOLS: RobRunTool[] = [
     description:
       'Grow Room の栽培台に植えた大麻が育つ時間を、付けている modification（Fan・Water Pump・UV Lamp）ごとに出します。台ごとに自分のタイマーを置け、収穫の時刻が日本時間で分かります。',
     ready: true,
-    image: '/rob-run/tiles/grow.png',
+    image: '/rob-run/tiles/grow.webp',
 
     en: {
       name: 'Weed Grow Timer',
@@ -141,7 +141,7 @@ export const ROB_RUN_TOOLS: RobRunTool[] = [
     description:
       '新サーバーが開く時刻と、ワイプまでの残り時間を日本時間で出します。ゲームに出る自分のサーバーの経過時間を入れると、ワイプまでの残り時間が分かります。',
     ready: true,
-    image: '/rob-run/tiles/wipe.png',
+    image: '/rob-run/tiles/wipe.webp',
 
     en: {
       name: 'Wipe Countdown',

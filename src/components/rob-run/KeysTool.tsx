@@ -177,7 +177,7 @@ function Drills({
   const [lo, hi] = typeof n === 'number' ? [n, n] : n;
   if (hi === 0) return <span className="text-[11px] text-fog-mute">{tr.noDrill}</span>;
   return (
-    <span className="flex items-center gap-0.5" aria-label={tr.drillAria(range([lo, hi], lang), guess, checked)}>
+    <span className="flex flex-wrap items-center gap-0.5" aria-label={tr.drillAria(range([lo, hi], lang), guess, checked)}>
       {Array.from({ length: hi }, (_, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={i} src={shipmentImage(MINI_DRILL.id)} alt="" className={`${size} w-auto ${i < lo ? '' : 'opacity-35'}`} />
@@ -238,17 +238,17 @@ export function KeysTool() {
   return (
     <div className="text-sm">
       {/* パソコン: 左に鍵の棚、右に地図と合計（画面に残る）。スマホ: 地図 → 鍵の棚 → 地区の一覧 */}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)]">
-        <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-          <div className="space-y-3 lg:sticky lg:top-20">
+      <div className="grid gap-6 wide:grid-cols-[minmax(0,1fr)_minmax(0,540px)]">
+        <div className="min-w-0 wide:col-start-2 wide:row-start-1">
+          <div className="space-y-3 wide:sticky wide:top-20">
             <LootyMap stops={loaded ? stops : []} peek={hover} onDistrict={toDistrict} />
-            <div className="hidden lg:block">
+            <div className="hidden wide:block">
               <Summary saved={saved} stops={stops} loaded={loaded} update={update} tr={tr} lang={lang} compact />
             </div>
           </div>
         </div>
 
-        <section aria-labelledby="keys-h" className="min-w-0 lg:col-start-1 lg:row-start-1">
+        <section aria-labelledby="keys-h" className="min-w-0 wide:col-start-1 wide:row-start-1">
           <h2 id="keys-h" className="mb-1 font-bold text-fog">
             {tr.keysTitle}
           </h2>
@@ -260,7 +260,7 @@ export function KeysTool() {
                   <span className="font-bold text-fog">{en ? kind.en : kind.ja}</span>
                   <span className="text-fog-mute">{en ? kind.whatEn : kind.what}</span>
                 </h3>
-                <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+                <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 wide:max-xl:grid-cols-2">
                   {KEYS.filter((k) =>
                     kind.id === 'keycard' ? k.kind === 'keycard' || k.kind === 'idcard' : k.kind === kind.id,
                   ).map((k) => {
@@ -322,7 +322,7 @@ export function KeysTool() {
         </section>
       </div>
 
-      <div className="mt-6 lg:hidden">
+      <div className="mt-6 wide:hidden">
         <Summary saved={saved} stops={stops} loaded={loaded} update={update} tr={tr} lang={lang} />
       </div>
 
@@ -525,8 +525,8 @@ function Summary({
       {/* スマホの幅では合計の欄がずっと下になるので、画面の下に数を出し続ける */}
       {!empty && !compact && (
         <>
-          <div aria-hidden className="h-14 lg:hidden" />
-          <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line-strong bg-night-deep px-4 py-2.5 lg:hidden">
+          <div aria-hidden className="h-14 wide:hidden" />
+          <div className="fixed right-0 bottom-0 left-(--nav-w) z-30 flex items-center justify-between gap-3 border-t border-line-strong bg-night-deep px-4 py-2.5 wide:hidden">
             <span className="flex items-baseline gap-2">
               <span className="text-xs text-fog-dim">Mini Drill</span>
               <span className="font-mono text-lg text-fog tabular-nums">{tr.barCount(range([t.lo, t.hi], lang))}</span>

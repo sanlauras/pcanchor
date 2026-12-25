@@ -175,7 +175,7 @@ export function ValuablesList() {
       </div>
 
       {/* パソコンの幅: 表 */}
-      <table className="hidden w-full border-collapse md:table">
+      <table className="hidden w-full border-collapse mid:table">
         <thead className="border-y border-line text-left text-xs text-fog-dim">
           <tr>
             <th scope="col" className="w-[88px] px-3 py-2.5 font-normal">
@@ -221,7 +221,7 @@ export function ValuablesList() {
       </table>
 
       {/* スマホの幅: 1件1行の帯 */}
-      <div className="md:hidden">
+      <div className="mid:hidden">
         <div className="flex gap-1.5 border-y border-line py-2 text-xs text-fog-dim">
           {tr.sortBy}
           {(

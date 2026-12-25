@@ -555,7 +555,7 @@ export function WeaponsTable() {
   };
 
   const clsLine = (w: Weapon) => (
-    <span className={`block text-xs ${RARITY_TEXT[w.rarity]}`}>
+    <span className={`block text-xs break-keep ${RARITY_TEXT[w.rarity]}`}>
       {en ? weaponClass(w.cls).en : weaponClass(w.cls).ja}
       {dot(lang)}
       {w.mode === 'auto' ? tr.auto : tr.single}
@@ -625,10 +625,10 @@ export function WeaponsTable() {
         if (!s) return <span className="text-fog-mute">{tr.notSold}</span>;
         const tier = s.tier ? ROMAN[s.tier] : '?';
         return (
-          <>
+          <div className="wide:max-2xl:ml-auto wide:max-2xl:w-[88px] wide:max-2xl:break-keep wide:max-2xl:[&>span]:whitespace-normal">
             <span className="block text-fog">{money(s.price)}</span>
             {sub(s.research ? tr.research(money(s.research), tier) : tr.researchFree(tier))}
-          </>
+          </div>
         );
       }
       case 'name':
@@ -719,7 +719,8 @@ export function WeaponsTable() {
       </div>
 
       {/* 広い画面: 表。幅が足りないときは、ページでなく表だけを横に動かす */}
-      <div className="hidden overflow-x-auto lg:block">
+      {/* 左メニューの分だけ狭いので、幅 1536px 未満では余白と画像を詰める（2026-12-26） */}
+      <div className="hidden overflow-x-auto wide:block max-2xl:[&_.loot-mat]:w-16 max-2xl:[&_td]:px-1 max-2xl:[&_th]:px-1">
         <table className="w-full border-collapse">
           <thead className="text-left text-xs text-fog-dim">
             {/* まとまりの名前 */}
@@ -738,7 +739,7 @@ export function WeaponsTable() {
               <th />
             </tr>
             <tr className="border-b border-line">
-              <th scope="col" className="w-[100px] px-2 pt-1.5 pb-2 font-normal">
+              <th scope="col" className="w-[72px] px-2 2xl:w-[100px] pt-1.5 pb-2 font-normal">
                 <span className="sr-only">{tr.name}</span>
               </th>
               {header('name')}
@@ -795,7 +796,7 @@ export function WeaponsTable() {
       </div>
 
       {/* 狭い画面: 1件1つの帯。マスはまとまりの順に3つずつ */}
-      <div className="lg:hidden">
+      <div className="wide:hidden">
         <div className="flex flex-wrap gap-x-3 gap-y-1 border-y border-line py-2 text-xs text-fog-dim">
           {tr.sortBy}
           {COLS.map((key) => (

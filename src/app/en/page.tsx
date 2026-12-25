@@ -41,9 +41,9 @@ export default function HomeEn() {
   const hasSide = newest.length > 0 || picks.length > 0 || news.length > 0;
 
   return (
-    <main className="text-fog">
-      <section className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <picture className="relative block aspect-[13/8] lg:order-2 lg:aspect-auto lg:min-h-[440px]">
+    <main className="@container text-fog">
+      <section className="grid @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <picture className="relative block aspect-[13/8] @2xl:aspect-[5/2] @4xl:order-2 @4xl:aspect-auto @4xl:min-h-[440px]">
           <source media="(min-width: 64rem)" srcSet="/rob-run/home/hero.webp" />
           <img
             src="/rob-run/home/hero-sp.webp"
@@ -51,8 +51,8 @@ export default function HomeEn() {
             className="absolute inset-0 size-full object-cover object-[28%_50%]"
           />
         </picture>
-        <div className="px-5 pt-7 pb-8 lg:flex lg:flex-col lg:justify-center lg:py-12 lg:pr-12 lg:pl-[max(1.25rem,calc((100vw-1200px)/2))]">
-          <h1 className="font-headline text-[clamp(1.9rem,3.6vw,3.1rem)] leading-[1.2] font-normal tracking-[0.01em] text-balance">
+        <div className="px-5 pt-7 pb-8 @4xl:flex @4xl:flex-col @4xl:justify-center @4xl:py-12 @4xl:pr-12 @4xl:pl-[max(1.25rem,calc((100cqw-1200px)/2))]">
+          <h1 className="font-headline text-[clamp(1.9rem,3.6cqw,3.1rem)] leading-[1.2] font-normal tracking-[0.01em] text-balance">
             ROB RUN tools and notes
           </h1>
           <p className="mt-4 mb-5 max-w-[38em] text-sm leading-[1.75] text-fog-dim">
@@ -67,18 +67,18 @@ export default function HomeEn() {
       </section>
 
       <div className="border-y border-line bg-night-deep">
-        <div className="mx-auto grid max-w-[1240px] gap-x-12 gap-y-8 px-5 py-7 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div className="mx-auto grid max-w-[1240px] gap-x-12 gap-y-8 px-5 py-7 @4xl:grid-cols-[minmax(0,1fr)_280px]">
           <TimerBand />
-          <div className="border-t border-line pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+          <div className="border-t border-line pt-6 @4xl:border-t-0 @4xl:border-l @4xl:pt-0 @4xl:pl-10">
             <PlayersNow variant="band" />
           </div>
         </div>
       </div>
 
       <div
-        className={`mx-auto max-w-[1240px] lg:px-5 ${hasSide ? 'lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}`}
+        className={`mx-auto max-w-[1240px] @4xl:px-5 ${hasSide ? '@4xl:grid @4xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : ''}`}
       >
-        <div className={`px-5 py-6 lg:pl-0 ${hasSide ? 'lg:border-r lg:border-line lg:pr-6' : 'lg:max-w-[820px] lg:pr-0'}`}>
+        <div className={`px-5 py-6 @4xl:pl-0 ${hasSide ? '@4xl:border-r @4xl:border-line @4xl:pr-6' : '@4xl:max-w-[820px] @4xl:pr-0'}`}>
           {latestUpdate && (
             <section className="mb-8">
               <Label>Latest update</Label>
@@ -104,7 +104,7 @@ export default function HomeEn() {
 
           <section className="mb-8">
             <Label>Tools</Label>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-6 @2xl:grid-cols-3">
               {ROB_RUN_TOOLS.map((t) => (
                 <ToolCard key={t.id} tool={t} lang="en" />
               ))}
@@ -130,7 +130,7 @@ export default function HomeEn() {
         </div>
 
         {hasSide && (
-          <aside className="border-t border-line px-5 py-6 lg:border-t-0 lg:pr-0 lg:pl-6">
+          <aside className="border-t border-line px-5 py-6 @4xl:border-t-0 @4xl:pr-0 @4xl:pl-6">
             {newest.length > 0 && <SideList title="Latest posts" items={newest} />}
             {picks.length > 0 && <SideList title="Start here" items={picks} />}
             {news.length > 0 && <SideList title="News" items={news} />}

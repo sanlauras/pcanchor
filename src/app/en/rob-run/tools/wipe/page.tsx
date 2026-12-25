@@ -46,7 +46,7 @@ export default function WipePageEn() {
         </p>
       </header>
 
-      <div className="grid gap-8 py-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid gap-8 py-8 wide:grid-cols-[minmax(0,1fr)_340px]">
         <section aria-labelledby="pick">
           <h2 id="pick" className={h2}>
             Set your server

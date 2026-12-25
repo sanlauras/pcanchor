@@ -49,7 +49,7 @@ export default function GrowPage() {
         </p>
       </header>
 
-      <div className="grid gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid gap-10 py-8 wide:grid-cols-[minmax(0,1fr)_320px]">
         <section aria-labelledby="timers">
           <h2 id="timers" className={h2}>
             自分のタイマー
