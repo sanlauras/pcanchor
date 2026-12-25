@@ -266,7 +266,11 @@ function Body() {
         救急隊員だけは、どのカードの絵にも出てきません。CIVILIAN JOBS に入るのか、別の仕組みなのかは分かりません。
       </p>
       <p className="mt-4">
-        今、仕事として選べるのは警察だけです。もし配達や掃除がお金になるなら、武器を失ったワイプ直後や負けが続いたときの立て直しに使えそうですが、報酬の話はどこにも出ていません。
+        今、仕事として選べるのは警察だけです（
+        <Link href="/rob-run/guides/police" className="mx-1 text-lamp underline">
+          警察のなり方
+        </Link>
+        ）。もし配達や掃除がお金になるなら、武器を失ったワイプ直後や負けが続いたときの立て直しに使えそうですが、報酬の話はどこにも出ていません。
       </p>
 
       <h3 id="roadmap-all" className="mt-10 mb-3 font-bold text-fog">ロードマップの9枚の一覧</h3>

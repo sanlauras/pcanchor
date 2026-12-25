@@ -81,11 +81,15 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   // 入口の記事（2026-12-26）。本文でほとんどの記事に案内しているので、本文に無いものを出す
   '/rob-run/guides/beginner': {
     pages: ['/rob-run/tools/collection'],
-    articles: [{ section: 'news', slug: 'solo-mode' }],
+    articles: [{ section: 'guides', slug: 'police' }, { section: 'news', slug: 'solo-mode' }],
   },
   '/rob-run/guides/laundering': {
     pages: ['/rob-run/tools/shipments', '/rob-run/tools/grow'],
     articles: [{ section: 'guides', slug: 'early-money' }],
+  },
+  '/rob-run/guides/police': {
+    pages: ['/rob-run/items/jail-time'],
+    articles: [{ section: 'news', slug: 'solo-mode' }, { section: 'guides', slug: 'weapon-picks' }],
   },
   '/rob-run/guides/early-money': {
     pages: [],
@@ -100,8 +104,8 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
     articles: [{ section: 'guides', slug: 'clan-war' }],
   },
   '/rob-run/news/solo-mode': {
-    pages: ['/rob-run/tools/wipe', '/rob-run/tools/keys'],
-    articles: [{ section: 'guides', slug: 'change-server' }],
+    pages: ['/rob-run/tools/wipe'],
+    articles: [{ section: 'guides', slug: 'police' }, { section: 'guides', slug: 'change-server' }],
   },
   // 追加予定・リークの記事どうし（2026-12-25）
   '/rob-run/news/upcoming-jobs': {

@@ -153,7 +153,11 @@ function Body() {
       <h2 id="after" className={h2}>口座ができたら</h2>
       <p>
         家のロンダリングのデスク（LAUNDERING DESK）を開き、LAUNDERING のタブを見ると、下に BANK ACCOUNT
-        の欄が出ています。洗い終わったお金は TRANSFER TO MY ACCOUNT を押すと、自分の口座に移ります。
+        の欄が出ています。洗い終わったお金は TRANSFER TO MY ACCOUNT を押すと、自分の口座に移ります。かかる時間と速くする方法は
+        <Link href="/rob-run/guides/laundering" className="mx-1 text-lamp underline">
+          資金洗浄のやり方
+        </Link>
+        に書きました。
       </p>
       <Shot src="desk" alt="LAUNDERING DESK の画面。TRANSFER TO MY ACCOUNT のボタンと BANK ACCOUNT の欄" />
       <p className="mt-4">

@@ -173,7 +173,11 @@ function Body() {
         <Link href="/rob-run/guides/bank-account" className={link}>
           銀行口座の作り方
         </Link>
-        に画面付きで書きました。
+        に画面付きで書きました。家を建てたあとは、
+        <Link href="/rob-run/guides/laundering" className={link}>
+          家のデスクでお金を洗って
+        </Link>
+        口座に入れることもできます。
       </p>
 
       <h2 id="buy" className={h2}>
@@ -218,7 +222,11 @@ function Body() {
         気をつけるのは、ワイプから数時間たったころです。換金所の近くに隠れて、売りに来た人を狙うプレイヤーが出てきます。荷物がいちばん多いときに襲われるので、着いてすぐ中に入らず、まわりを見てからにしてください。
       </p>
       <p className="mt-3">
-        もう1つは警察です。1人なら撃ち合えても、何人かでまとまって来られるとやられます。囲まれる前に、持っている分だけで引き上げます。
+        もう1つは警察です。1人なら撃ち合えても、何人かでまとまって来られるとやられます。囲まれる前に、持っている分だけで引き上げます。装備を失って立て直したいときは、自分が
+        <Link href="/rob-run/guides/police" className={link}>
+          警察になる
+        </Link>
+        のも手です。
       </p>
 
       <h2 id="decoder" className={h2}>

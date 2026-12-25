@@ -148,7 +148,13 @@ function Body() {
         ）。口座が無いと、洗ったお金の入れ先がありません。口座ができたら、家のロンダリングのデスクにお金を入れて洗い、自分の銀行口座に入れます。次にクランの画面を開き、最初のページの下にある Clan
         Balance に、銀行のお金を入れます。ここに入ったお金が、お店の申請に使えるクランの資金になります。
       </p>
-      <p className="mt-3">洗うのには時間がかかるので、申請したい日は先にデスクを回しておくと慌てずに済みます。</p>
+      <p className="mt-3">
+        洗うのには時間がかかるので、申請したい日は先にデスクを回しておくと慌てずに済みます。かかる時間の目安は
+        <Link href="/rob-run/guides/laundering" className="mx-1 text-lamp underline">
+          資金洗浄のやり方
+        </Link>
+        にあります。
+      </p>
       <Basis level="verified">{VERIFIED_NOTE}</Basis>
 
       <h2 id="apply" className={h2}>お店の前の看板から申請する</h2>

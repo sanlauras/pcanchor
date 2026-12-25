@@ -327,7 +327,7 @@ function Body() {
           <li>家を置くには、入植地（Settlement）の区画を借ります。最初の家はトレーラーです。</li>
           <li>次の家はスモールハウス（Small House）。豪邸（Mansion）はまだゲームに無く、ファイルから見つかっただけです。</li>
           <li>家はヒューズで固めます。デコーダーで防御の点を0まで削られると、一時的に中に入られます。</li>
-          <li>7日ごとのワイプで、区画・家・現金は消えます。銀行口座のお金はワイプまで盗まれません。</li>
+          <li>7日ごとのワイプで、区画・家・現金は消えます。銀行口座のお金はワイプまで盗まれませんが、ワイプでは同じように消えます。</li>
         </ul>
         <p className="mt-3 text-xs text-fog-mute">
           Kefir の公式のヘルプと Steam のお知らせを読み、値段・防御の点・枠の数などは運営者がゲーム内で確かめました（確認済み・{VERIFIED}・バージョン {VERSION}
@@ -397,6 +397,10 @@ function Body() {
           洗浄デスク: 盗んだお金を洗って銀行口座に入れる台です。口座の作り方は
           <Link href="/rob-run/guides/bank-account" className="mx-1 text-lamp underline">
             銀行口座の作り方
+          </Link>
+          、洗い方とかかる時間は
+          <Link href="/rob-run/guides/laundering" className="mx-1 text-lamp underline">
+            資金洗浄のやり方
           </Link>
           に書きました。
         </li>

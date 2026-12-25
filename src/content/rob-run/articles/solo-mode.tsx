@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { RobRunArticle, RobRunArticleModule } from '../articles';
 
 /*
@@ -129,6 +130,13 @@ function Body() {
         </tbody>
       </table>
       <p className="mt-2 text-xs text-fog-mute">公式のお知らせ（2026-12-10）と、警察の数を直した「Hotfix」（2026-12-11）の内容です。</p>
+      <p className="mt-4">
+        自分が警察になる手順と、満員でなれないときの話は
+        <Link href="/rob-run/guides/police" className="mx-1 text-lamp underline">
+          警察のなり方
+        </Link>
+        に書きました。
+      </p>
       <p className="mt-4">
         SOLO は警察が少ない代わりにボーナスが無く、MIXED はレベル5から始められる代わりに警察が多く、パーティーとも鉢合わせします。ソロで遊ぶ人にとっては、どちらが稼ぎやすいかはまだ分かりません。遊んでみて分かったことは、この記事に足していきます。
       </p>

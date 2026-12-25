@@ -26,10 +26,10 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 const meta: RobRunArticle = {
   slug: 'beginner',
   section: 'guides',
-  title: 'ROB RUN（ロブラン）初心者の始め方｜最初にやることと、家を建てるまでの進め方',
+  title: 'ROB RUN（ロブラン）初心者の始め方｜最初にやること、序盤の進め方と操作方法',
   summary: `刑務所でサーバーを選び、強盗で${money(HOME_TOTAL)}貯めて最初の家を建てるまで。操作キーと逃げ方も`,
   description:
-    'ROB RUN（ロブラン）を始めたばかりの人向けに、最初にやることを順番に書きました。刑務所でのサーバーの選び方、強盗のやり方と警報の切り方、お金の預け場所、家を建てるまでに要る金額、倒されたときと逮捕されたときに失う物、警察からの逃げ方、操作方法のキー一覧、変えておきたい設定まで。',
+    'ROB RUN（ロブラン）の初心者が最初にやることは、強盗でお金を貯めて自分の家を建てることです。サーバーの選び方、強盗のやり方と警報の切り方、家を建てるまでの金額、操作方法のキー一覧、最初に変えたい設定、倒されたときに失う物、警察からの逃げ方を順番に書きました。',
   publishedAt: CHECKED,
   updatedAt: CHECKED,
   status: 'published',
@@ -243,6 +243,13 @@ function Body() {
       <p className="mt-3">
         橋の上でふさがれても、警察との間が少し空いていれば手はあります。橋の左右どちらかの端に車を寄せて止め、車の上に乗り、そこから海へ飛び込みます。そのまま街の外まで泳げば脱出できます。車は置いていくことになります。
       </p>
+      <p className="mt-3">
+        自分が警察になって、橋をふさぐ側に回ることもできます。手順は
+        <Link href="/rob-run/guides/police" className={link}>
+          警察のなり方
+        </Link>
+        に書きました。
+      </p>
 
       <h2 id="keys" className={h2}>操作方法（キーの一覧）</h2>
       <p>私の設定画面に出ているキーです。初期のままかどうかは全部は確かめていないので、違っていたら自分の画面の表示に合わせてください。</p>
@@ -286,6 +293,7 @@ function Body() {
       <ul className="mt-4 divide-y divide-line-soft border-y border-line">
         {(
           [
+            ['/rob-run/guides/laundering', '資金洗浄のやり方', '貯めたお金を洗って、盗まれない銀行口座に移す'],
             ['/rob-run/guides/weapon-picks', '武器の選び方', '最初の AK から、レベルが上がったあとの武器まで'],
             ['/rob-run/tools/shipments', 'Shipments の研究の木', '欲しい物までに要る研究と、合計の費用'],
             ['/rob-run/tools/keys', '鍵と金庫の地図', '拾った鍵でどの部屋が開くか'],
