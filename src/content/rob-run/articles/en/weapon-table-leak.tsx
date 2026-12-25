@@ -25,8 +25,6 @@ const SRC = {
   robfun: c('robfun.ru: "Weapon workbench"', 'https://robfun.ru/en/leaks/weapon-table/'),
   dbSoon: c('robrundb: "Coming soon" (Weapons Table section)', 'https://robrundb.com/coming-soon'),
   xPost: c('@robrunleaks on X (Dec 19, 2026)', X_POST),
-  cityRoadmap: c('robrun.city: "Roadmap" (the Coming to the Game screen)', 'https://robrun.city/roadmap'),
-  factory: c('ROB RUN Japanese wiki (unofficial): planned features', 'https://factory-mo.com/robrun/updates-roadmap/'),
 } satisfies Record<string, Source>;
 
 const meta: RobRunArticle = {
@@ -37,11 +35,11 @@ const meta: RobRunArticle = {
   description:
     "You can't repair guns in ROB RUN right now, and every death costs durability. Images said to be from the Dec 18 update files show a Weapons Table with Repair and Upgrades tabs. Here's what's in them, what Kefir has actually said, and what nobody knows yet.",
   publishedAt: CHECKED,
-  updatedAt: CHECKED,
+  updatedAt: '2026-12-25',
   status: 'published',
   image: '/rob-run/news/weapon-table-leak/cover.webp?v=2',
   ogImage: '/og/rob-run/weapon-table-leak.jpg?v=2',
-  sources: [SRC.faq, SRC.delay, SRC.update, SRC.robfun, SRC.dbSoon, SRC.xPost, SRC.cityRoadmap, SRC.factory],
+  sources: [SRC.faq, SRC.delay, SRC.update, SRC.robfun, SRC.dbSoon, SRC.xPost],
 };
 
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';
@@ -142,8 +140,8 @@ function Body() {
   return (
     <>
       <p className="rounded border border-lamp px-4 py-3 text-sm leading-relaxed text-fog">
-        As of December 24, 2026, the Weapons Table is not in the game. Kefir has said weapon repair is planned, but
-        hasn&apos;t said anything about this bench or about upgrading a Mk2 to a Mk3. The images come from fan sites that
+        As of December 24, 2026, the Weapons Table is not in the game. Kefir has said weapon repair is planned, and
+        the in-game roadmap has a &quot;Weapon Table&quot; card, but nothing official covers these images or upgrading a Mk2 to a Mk3. The images come from fan sites that
         say they pulled them from the game files. It may never ship, and it could look different if it does.
       </p>
 
@@ -208,14 +206,25 @@ function Body() {
         </span>
       </p>
       <p className="mt-4">
-        <Tag kind="community" />{' '}
+        <Tag kind="checked" />{' '}
         <span>
-          There&apos;s also a &quot;Coming to the Game&quot; screen in the game with nine cards, and one of them is
-          &quot;Weapon Table&quot;. A <S s={SRC.factory}>Japanese wiki</S> saw it on November 23 and{' '}
-          <S s={SRC.cityRoadmap}>robrun.city</S> on December 20. No date there either. I haven&apos;t seen that screen
-          myself yet, so it stays unverified.
+          The in-game &quot;In Future Updates&quot; screen has nine cards, and the first one is &quot;Weapon Table&quot;
+          (checked December 25, version 0.7.4.4089). The art shows a guy putting a rifle together at a bench. No date, and
+          no word on repairs or upgrades.
         </span>
       </p>
+      <figure className="mt-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/rob-run/news/upcoming-jobs/future-1.webp"
+          alt="Cards on ROB RUN's In Future Updates screen. Weapon Table is on the far left"
+          width={1280}
+          height={511}
+          loading="lazy"
+          className="h-auto w-full rounded border border-line"
+        />
+        <figcaption className="mt-1.5 text-xs text-fog-mute">Weapon Table is the first card.</figcaption>
+      </figure>
 
       <h2 id="change" className={h2}>What would change</h2>
       <NowAndThen />

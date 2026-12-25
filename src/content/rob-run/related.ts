@@ -37,7 +37,10 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
     pages: ['/rob-run/tools/players', '/rob-run/tools/grow'],
     articles: [{ section: 'guides', slug: 'early-money' }, { section: 'guides', slug: 'change-server' }],
   },
-  '/rob-run/items/valuables': { pages: ['/rob-run/tools/collection', '/rob-run/tools/scan'] },
+  '/rob-run/items/valuables': {
+    pages: ['/rob-run/tools/collection', '/rob-run/tools/scan'],
+    articles: [{ section: 'news', slug: 'upcoming-jobs' }],
+  },
   '/rob-run/items/weapons': {
     pages: ['/rob-run/tools/shipments', '/rob-run/items/valuables'],
     articles: [{ section: 'guides', slug: 'weapon-picks' }],
@@ -90,6 +93,19 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   '/rob-run/news/solo-mode': {
     pages: ['/rob-run/tools/wipe', '/rob-run/tools/keys'],
     articles: [{ section: 'guides', slug: 'change-server' }],
+  },
+  // 追加予定・リークの記事どうし（2026-12-25）
+  '/rob-run/news/upcoming-jobs': {
+    pages: ['/rob-run/tools/keys'],
+    articles: [{ section: 'news', slug: 'mansion-crypto-farm-leak' }],
+  },
+  '/rob-run/news/weapon-table-leak': {
+    pages: [],
+    articles: [{ section: 'news', slug: 'upcoming-jobs' }, { section: 'guides', slug: 'weapon-picks' }],
+  },
+  '/rob-run/news/vip-pass-leak': {
+    pages: [],
+    articles: [{ section: 'news', slug: 'upcoming-jobs' }],
   },
   '/rob-run/news/christmas-update': {
     pages: [],

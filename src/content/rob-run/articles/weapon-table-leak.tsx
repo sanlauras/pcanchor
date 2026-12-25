@@ -13,7 +13,7 @@ import { WEAPON_BY_ID } from '../weapons';
  * - X の投稿には X の「AIで生成」の表示が付いている（12-24 に確認）。ユーザー決定で、埋め込んだうえで表示のことも書く
  * - 耐久（最初3・死ぬと1減る・0で壊れて撃てない）は、運営者が遊んで確かめた（12-24 に回答）
  * - 部品の絵は今ある Weapon Parts に似ているが、同じ物とは確かめられないので書かない
- * - 「COMING TO THE GAME」の画面は運営者がまだ見ていない。スクショが届いたら「確認済み」にして差し替える
+ * - 2026-12-25: 追加予定の画面（IN FUTURE UPDATES）の WEAPON TABLE のカードを、運営者のスクショで確認済みにした（バージョン 0.7.4.4089）
  * - KL-545 の値段・研究費・装弾数は shipments.ts / weapons.ts から出す
  */
 
@@ -32,8 +32,6 @@ const SRC = {
   robfun: c('robfun.ru「Weapon workbench」', 'https://robfun.ru/en/leaks/weapon-table/'),
   dbSoon: c('robrundb「Coming soon」（Weapons Table の節）', 'https://robrundb.com/coming-soon'),
   xPost: c('X @robrunleaks の投稿（2026-12-19）', X_POST),
-  cityRoadmap: c('robrun.city「Roadmap」（COMING TO THE GAME の画面）', 'https://robrun.city/roadmap'),
-  factory: c('ROB RUN 日本語Wiki(非公式)「今後の追加予定」', 'https://factory-mo.com/robrun/updates-roadmap/'),
 } satisfies Record<string, Source>;
 
 const meta: RobRunArticle = {
@@ -44,12 +42,12 @@ const meta: RobRunArticle = {
   description:
     'ROB RUN（ロブラン）の武器は今は修理できず、死ぬたびに耐久が減ります。12月18日のアップデートのファイルから出た、武器を修理・強化する作業台「Weapons Table」の画像に何が写っているかと、Kefir が公式に書いている修理の予定、まだ分からないことを、出どころ付きで分けて書きます。',
   publishedAt: CHECKED,
-  updatedAt: CHECKED,
+  updatedAt: '2026-12-25',
   status: 'published',
   /** 表紙と共有画像は @robrunleaks の投稿のリーク画像（2026-12-24 ユーザー決定。この記事だけの例外）。?v=2 は、最初の自前の表から変えたため読み直させる印 */
   image: '/rob-run/news/weapon-table-leak/cover.webp?v=2',
   ogImage: '/og/rob-run/weapon-table-leak.jpg?v=2',
-  sources: [SRC.faq, SRC.delay, SRC.update, SRC.robfun, SRC.dbSoon, SRC.xPost, SRC.cityRoadmap, SRC.factory],
+  sources: [SRC.faq, SRC.delay, SRC.update, SRC.robfun, SRC.dbSoon, SRC.xPost],
 };
 
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';
@@ -154,7 +152,7 @@ function Body() {
     <>
       <p className="rounded border border-lamp px-4 py-3 text-sm leading-relaxed text-fog">
         Weapons Table は、2026年12月24日の時点でゲームに入っていません。武器の修理は Kefir
-        が「予定している」と書いていますが、この作業台の画像や、Mk2 から Mk3
+        が「予定している」と書いていて、ゲーム内の追加予定の画面にも「WEAPON TABLE」のカードがあります。ただ、この作業台の画像や、Mk2 から Mk3
         への強化については何も発表していません。画像はファンのサイトがゲームのファイルから取り出したとしている物です。出るかどうか、いつ出るかは分からず、中身も変わるかもしれません。
       </p>
 
@@ -214,13 +212,29 @@ function Body() {
         </span>
       </p>
       <p className="mt-4">
-        <Tag kind="community" />{' '}
+        <Tag kind="checked" />{' '}
         <span>
-          ゲーム内には「COMING TO THE GAME」という追加予定の画面があり、9枚のカードの1枚が「WEAPON TABLE」です（
-          <S s={SRC.factory}>日本語 Wiki</S> が11月23日、<S s={SRC.cityRoadmap}>robrun.city</S>{' '}
-          が12月20日に確認）。こちらも出る日は書かれていないそうです。このサイトではまだ画面を見ていないので、未確認にしています。
+          ゲーム内の追加予定の画面「IN FUTURE UPDATES」にも、9枚のカードの1枚目に「WEAPON TABLE」があります（2026-12-25・バージョン 0.7.4.4089）。絵は、作業台でライフルを組み立てている人です。出る日や、修理・強化のことは書かれていません。
         </span>
       </p>
+      <figure className="mt-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/rob-run/news/upcoming-jobs/future-1.webp"
+          alt="ROB RUN の追加予定の画面のカード。左端が WEAPON TABLE で、作業台でライフルを組み立てる人の絵"
+          width={1280}
+          height={511}
+          loading="lazy"
+          className="h-auto w-full rounded border border-line"
+        />
+        <figcaption className="mt-1.5 text-xs text-fog-mute">
+          左端が WEAPON TABLE。残りのカードは
+          <Link href="/rob-run/news/upcoming-jobs" className={`mx-1 ${link}`}>
+            追加される職業の記事
+          </Link>
+          にまとめました。
+        </figcaption>
+      </figure>
 
       <h2 id="change" className={h2}>画像のとおりに入ると、何が変わるか</h2>
       <NowAndThen />

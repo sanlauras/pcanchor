@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-25',
+    title: 'ニュース「追加される職業は？ロードマップと街にある救急車・配達バンの正体」を公開した',
+    body: '街に置かれている、配達員・救急隊員・記者になる選択肢の場所と、押したときの表示をまとめました。ゲーム内のロードマップの画面9枚も載せ、街の物との関係は推測として分けています。Weapons Table の記事では、ロードマップにカードがあることを確認済みに変えました。',
+    areas: ['/rob-run/news/upcoming-jobs', '/rob-run/news/weapon-table-leak'],
+  },
+  {
+    date: '2026-12-25',
     title: 'ガイド「序盤の金策」を公開した',
     body: 'ワイプ直後に一人で MIXED の街へ入り、宝石店やホテルをあさって10万ドルを貯め、AK と防具を買うまでの順番を書きました。店の場所と換金所の場所は地図で見られます。デコーダーのページには入手方法を足しました。',
     areas: ['/rob-run/guides/early-money', '/rob-run/tools/decoder'],
