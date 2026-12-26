@@ -25,6 +25,7 @@ const SRC = {
 const meta: RobRunArticle = {
   slug: 'christmas-update',
   section: 'news',
+  news: 'official',
   title: 'ROB RUN Christmas update: surrender rules, split payments and Eviction Right (Dec 18)',
   summary: 'Decorations and gift boxes, plus raid-block surrender changes, cash/bank payments and 2-seat cop cars',
   description:

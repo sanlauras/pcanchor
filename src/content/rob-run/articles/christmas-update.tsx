@@ -29,6 +29,7 @@ const SRC = {
 const meta: RobRunArticle = {
   slug: 'christmas-update',
   section: 'news',
+  news: 'official',
   title: 'ROB RUN（ロブラン）のクリスマスのアップデート｜自首・支払い・Eviction Right が変わった（12/18）',
   summary: '街の飾りとプレゼントの箱のほか、自首の決まり、現金と口座の払い分け、パトカーの席が2人に',
   description:

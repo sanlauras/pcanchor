@@ -44,6 +44,7 @@ const X_CRYPTO = 'https://x.com/robrunleaks/status/2129055841101996452';
 const meta: RobRunArticle = {
   slug: 'mansion-crypto-farm-leak',
   section: 'news',
+  news: 'leak',
   title: 'ROB RUN（ロブラン）のリーク情報｜豪邸とクリプトファームについて（未実装）',
   summary: 'どちらもまだゲームに無く、Kefir も発表していない。ファイルから出た値を出どころごとに並べた',
   description:

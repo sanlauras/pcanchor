@@ -43,6 +43,7 @@ const SRC = {
 const meta: RobRunArticle = {
   slug: 'upcoming-jobs',
   section: 'news',
+  news: 'preview',
   title: 'ROB RUN（ロブラン）に追加される職業は？ロードマップと街にある救急車・配達バンの正体',
   summary: '配達員・救急隊員・記者になる選択肢が、もう街に置かれている。今はどれも選べず、時期も出ていない',
   description:

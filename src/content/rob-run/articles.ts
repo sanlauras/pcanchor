@@ -43,9 +43,50 @@ import { article as weaponTableLeakEn } from './articles/en/weapon-table-leak';
  * （旧ブログ src/content/blog と同じ）。架空の記事を入れない。中身と出典を運営者が確かめてから published にする。
  */
 
+/**
+ * ニュースの記事の種類（2026-12-26 ユーザー決定: 公式の話とリークを分けて見せる）。URL はどれも /rob-run/news/ のまま。
+ * - official: 公式のアップデート（もうゲームに入ったもの）
+ * - leak: ゲームのファイルなどから出た、まだ実装されていないもの
+ * - preview: 公式の予告と、そこからの推測が混ざるもの
+ * 一覧とメニューでは leak と preview を「リーク・これからの予想」にまとめる
+ */
+export type NewsKind = 'official' | 'leak' | 'preview';
+
+export const NEWS_TAG: Record<NewsKind, { ja: string; en: string }> = {
+  official: { ja: '公式のアップデート', en: 'Official update' },
+  leak: { ja: 'リーク・未実装', en: 'Leak, not in the game' },
+  preview: { ja: '予告と推測', en: 'Preview and guesswork' },
+};
+
+export type NewsGroupId = 'official' | 'leaks';
+
+/** ニュースの一覧の2つの見出し。id は一覧のページの中の行き先（/rob-run/news#leaks など）にもなる */
+export const NEWS_GROUPS: { id: NewsGroupId; ja: { label: string; short: string; note: string }; en: { label: string; short: string; note: string } }[] = [
+  {
+    id: 'official',
+    ja: { label: '公式のアップデート', short: '公式のアップデート', note: 'Kefir が発表して、もうゲームに入ったものです。' },
+    en: { label: 'Official updates', short: 'Official updates', note: 'Announced by Kefir and already live in the game.' },
+  },
+  {
+    id: 'leaks',
+    ja: {
+      label: 'リーク・これからの予想',
+      short: 'リーク・予想',
+      note: 'まだゲームで使えないものです。ファイルから見つかっただけの話もあり、実装されるか、いつ来るかは分かりません。',
+    },
+    en: {
+      label: 'Leaks and what might be next',
+      short: 'Leaks',
+      note: "None of this is playable yet. Some of it was only found in the game files, so it could change or never ship.",
+    },
+  },
+];
+
 export type RobRunArticle = {
   slug: string;
   section: Exclude<RobRunSectionId, 'tools'>;
+  /** ニュースの記事の種類。section が 'news' の記事には必ず書く（無いとビルドが止まる） */
+  news?: NewsKind;
   title: string;
   /** 一覧で題名の下に添える一文 */
   summary: string;
@@ -137,6 +178,15 @@ export function findArticleEn(section: RobRunArticle['section'], slug: string): 
 /** 英語の記事を新しい順に（並べ方は articlesNewestFirst と同じ） */
 export function articlesNewestFirstEn(section?: RobRunArticle['section']): RobRunArticle[] {
   return ROB_RUN_ARTICLES_EN.filter((a) => !section || a.section === section).sort(byNewest);
+}
+
+/** ニュースの記事を、公式とリークに分けて新しい順に */
+export function newsFor(lang: 'ja' | 'en', group: NewsGroupId): RobRunArticle[] {
+  return articlesFor(lang, 'news').filter((a) => {
+    // 書き忘れた記事が黙って「公式」に混ざらないように止める
+    if (!a.news) throw new Error(`ニュースの記事 ${a.slug} に news（official / leak / preview）がありません`);
+    return (a.news === 'official') === (group === 'official');
+  });
 }
 
 /** 言語に合わせた記事の一覧 */

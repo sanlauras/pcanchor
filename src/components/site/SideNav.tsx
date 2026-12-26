@@ -14,7 +14,7 @@ import { SiteSearch, type SearchEntry } from './SiteSearch';
  *
  * 開いたままでも本文を使える: 768px 以上では本文の横に並べ、本文を右へずらす（重ねない・幕を掛けない）。
  * スマホでは横に並べる幅が無いので左に重ねるが、幕は掛けず、見えている本文はそのまま押せて動かせる。
- * 「ツール」「アイテム」「ガイド」は一覧のページへのボタン。押せると分かるよう、枠と「一覧 ›」を付ける。
+ * 「ニュース」「ツール」「アイテム」「ガイド」は一覧のページへのボタン。押せると分かるよう、枠と「一覧 ›」を付ける。
  */
 
 /** スマホの幅では、行き先を選んだら閉じる（本文に重なっているため）。並んでいるときは開いたまま */
@@ -39,8 +39,8 @@ export function SideNav({ top, groups, search }: { top: SiteLink[]; groups: Site
   }, [pathname]);
 
   const row = (l: SiteLink) => {
-    // ニュースの記事を開いているときは「ニュース」に印を付ける。ホームは、ホームそのものだけ
-    const active = pathname === l.href || (l.href !== home && pathname.startsWith(`${l.href}/`));
+    // ニュースの記事を開いているときは、その記事の分類（公式・リーク）に印を付ける。ホームは、ホームそのものだけ
+    const active = pathname === l.href || l.match?.includes(pathname) || (l.href !== home && pathname.startsWith(`${l.href}/`));
     return (
       <li key={l.href}>
         <Link

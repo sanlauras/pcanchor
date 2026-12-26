@@ -33,6 +33,7 @@ const SRC = {
 const meta: RobRunArticle = {
   slug: 'vip-pass-leak',
   section: 'news',
+  news: 'leak',
   title: 'ROB RUN leak: a paid VIP pass is sitting in the game files (not in the game yet)',
   summary: "Faster laundering for B-Coins, apparently. You can't buy it and Kefir hasn't said a word",
   description:

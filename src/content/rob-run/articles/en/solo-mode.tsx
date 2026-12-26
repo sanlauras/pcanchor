@@ -23,6 +23,7 @@ const HOTFIX_1211 = {
 const meta: RobRunArticle = {
   slug: 'solo-mode',
   section: 'news',
+  news: 'official',
   title: 'ROB RUN adds a solo-only city: what changed in the Dec 10 update',
   summary: 'A city with no parties, three cops and no solo bonus. Kefir calls it a temporary mode',
   description:

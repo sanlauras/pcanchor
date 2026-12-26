@@ -41,6 +41,7 @@ const X_CRYPTO = 'https://x.com/robrunleaks/status/2129055841101996452';
 const meta: RobRunArticle = {
   slug: 'mansion-crypto-farm-leak',
   section: 'news',
+  news: 'leak',
   title: 'ROB RUN leaks: the Mansion and the Crypto Farm (not in the game yet)',
   summary: "Neither is in the game and Kefir hasn't announced either. Here's what's in the files, and who found it",
   description:

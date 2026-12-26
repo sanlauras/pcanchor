@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { articleHref, articlesFor, articlesNewestFirst } from '@/content/rob-run/articles';
+import { articleHref, articlesFor, articlesNewestFirst, NEWS_GROUPS, newsFor, type RobRunArticle } from '@/content/rob-run/articles';
 import { ITEM_PAGES } from '@/content/rob-run/item-pages';
 import { findSection, sectionText, type RobRunSectionId } from '@/content/rob-run/sections';
 import { ROB_RUN_TOOLS } from '@/content/rob-run/tools';
@@ -28,7 +28,7 @@ export function sectionHasContent(id: RobRunSectionId): boolean {
  */
 const JA_TITLE: Partial<Record<RobRunSectionId, string>> = {
   tools: 'ROB RUN の攻略ツール一覧',
-  news: 'ROB RUN のアップデート・ニュース',
+  news: 'ROB RUN のアップデート情報とリーク',
   guides: 'ROB RUN の攻略ガイド',
   // 武器の表のページがある間だけ「武器の性能」と書く（無いページの名前を題名に入れない）
   items: ITEM_PAGES.some((p) => p.href === '/rob-run/items/weapons')
@@ -48,7 +48,8 @@ function sectionEntries(id: RobRunSectionId, lang: Lang): { name: string; href: 
     return ROB_RUN_TOOLS.filter((t) => t.ready).map((t) => ({ name: lang === 'en' ? t.en.name : t.name, href: t.href }));
   }
   const items = id === 'items' ? ITEM_PAGES.map((p) => ({ name: lang === 'en' ? p.en.title : p.title, href: p.href })) : [];
-  const articles = articlesFor(lang, id).map((a) => ({ name: a.title, href: articleHref(a) }));
+  const list = id === 'news' ? NEWS_GROUPS.flatMap((g) => newsFor(lang, g.id)) : articlesFor(lang, id);
+  const articles = list.map((a) => ({ name: a.title, href: articleHref(a) }));
   return [...items, ...articles];
 }
 
@@ -146,6 +147,30 @@ function ArticleList({ id, lang }: { id: Exclude<RobRunSectionId, 'tools'>; lang
     if (id === 'items') return null;
     return <p className="text-sm text-fog-dim">{lang === 'en' ? 'Nothing here yet.' : 'まだ記事がありません。'}</p>;
   }
+  // ニュースは、公式の話とリークを見出しで分ける（2026-12-26 ユーザー決定）
+  if (id === 'news') {
+    return (
+      <div className="space-y-12">
+        {NEWS_GROUPS.map((g) => {
+          const items = newsFor(lang, g.id);
+          if (items.length === 0) return null;
+          return (
+            <section key={g.id} aria-labelledby={g.id}>
+              <h2 id={g.id} className="scroll-mt-20 text-lg font-bold">
+                {g[lang].label}
+              </h2>
+              <p className="mt-1 mb-4 max-w-[60ch] text-sm leading-relaxed text-fog-dim">{g[lang].note}</p>
+              <Cards list={items} lang={lang} />
+            </section>
+          );
+        })}
+      </div>
+    );
+  }
+  return <Cards list={list} lang={lang} />;
+}
+
+function Cards({ list, lang }: { list: RobRunArticle[]; lang: Lang }) {
   return (
     <ul className="flex max-w-[820px] flex-col gap-4">
       {list.map((a) => (

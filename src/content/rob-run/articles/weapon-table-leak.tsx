@@ -37,6 +37,7 @@ const SRC = {
 const meta: RobRunArticle = {
   slug: 'weapon-table-leak',
   section: 'news',
+  news: 'leak',
   title: 'ROB RUN（ロブラン）のリーク情報｜武器の修理と強化ができる作業台「Weapons Table」（未実装）',
   summary: '家の横の作業台で、減った耐久を直し、Mk2 を Mk3 に上げる画像がファイルから出た。修理は Kefir も予定と書いている',
   description:

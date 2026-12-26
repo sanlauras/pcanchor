@@ -30,6 +30,7 @@ const SRC = {
 const meta: RobRunArticle = {
   slug: 'weapon-table-leak',
   section: 'news',
+  news: 'leak',
   title: 'ROB RUN leak: a Weapons Table for repairing and upgrading guns (not in the game yet)',
   summary: 'Leaked images show a bench by your house that fixes durability and takes a Mk2 to Mk3. Kefir has only confirmed repairs',
   description:

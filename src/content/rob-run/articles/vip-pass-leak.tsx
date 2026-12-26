@@ -44,6 +44,7 @@ const SRC = {
 const meta: RobRunArticle = {
   slug: 'vip-pass-leak',
   section: 'news',
+  news: 'leak',
   title: 'ROB RUN（ロブラン）のリーク情報｜有料の VIP パスについて（未実装）',
   summary: '洗浄が速くなる有料のパスがファイルにある、という話。まだゲームから買えず、Kefir も何も言っていない',
   description:

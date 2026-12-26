@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-26',
+    title: 'ニュースを、公式のアップデートとリーク情報に分けた',
+    body: 'ニュースの一覧と左のメニューを2つに分け、記事のカードに「公式のアップデート」「リーク・未実装」「予告と推測」の札を付けました。記事の URL は変わりません。',
+    areas: ['/rob-run/news'],
+  },
+  {
+    date: '2026-12-26',
     title: '資金洗浄の記事に、洗う速さの別の説を足した',
     body: 'かかる時間の表は30秒ごとに $450 で計算していますが、10秒ごとに $450 とするサイトもあります。どちらもゲーム内では未確認です。',
     areas: ['/rob-run/guides/laundering'],

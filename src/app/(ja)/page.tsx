@@ -4,7 +4,7 @@ import { FactChips } from '@/components/rob-run/FactChips';
 import { ArticleRow, ImageTile, Label, ToolCard } from '@/components/rob-run/parts';
 import { PlayersNow } from '@/components/rob-run/PlayersNow';
 import { TimerBand } from '@/components/rob-run/TimerBand';
-import { articleHref, articlesNewestFirst, ROB_RUN_ARTICLES } from '@/content/rob-run/articles';
+import { articleHref, articlesNewestFirst, newsFor, ROB_RUN_ARTICLES } from '@/content/rob-run/articles';
 import { ROB_RUN_SECTIONS } from '@/content/rob-run/sections';
 import { ROB_RUN_TOOLS } from '@/content/rob-run/tools';
 import { SITE } from '@/lib/site';
@@ -33,15 +33,17 @@ export const metadata: Metadata = pageMetadata({
 const CATEGORY_IDS = ['items', 'guides', 'settings'] as const;
 
 export default function Home() {
-  const latestUpdate = articlesNewestFirst('news')[0];
+  // 「最新のアップデート」にリークを出さない（2026-12-26）
+  const latestUpdate = newsFor('ja', 'official')[0];
   const newest = articlesNewestFirst().slice(0, 5);
   const picks = ROB_RUN_ARTICLES.filter((a) => a.pick).slice(0, 5);
-  const news = articlesNewestFirst('news').slice(1, 4);
+  const updates = newsFor('ja', 'official').slice(1, 4);
+  const leaks = newsFor('ja', 'leaks').slice(0, 4);
   const categories = ROB_RUN_SECTIONS.filter(
     (s) =>
       (CATEGORY_IDS as readonly string[]).includes(s.id) && articlesNewestFirst(s.id as (typeof CATEGORY_IDS)[number]).length > 0,
   );
-  const hasSide = newest.length > 0 || picks.length > 0 || news.length > 0;
+  const hasSide = newest.length > 0 || picks.length > 0 || updates.length > 0 || leaks.length > 0;
 
   return (
     <main className="@container text-fog">
@@ -144,7 +146,8 @@ export default function Home() {
           <aside className="border-t border-line px-5 py-6 @4xl:border-t-0 @4xl:pr-0 @4xl:pl-6">
             {newest.length > 0 && <SideList title="新着記事" items={newest} />}
             {picks.length > 0 && <SideList title="まず読む記事" items={picks} />}
-            {news.length > 0 && <SideList title="ニュース" items={news} />}
+            {updates.length > 0 && <SideList title="前のアップデート" items={updates} />}
+            {leaks.length > 0 && <SideList title="リーク・これからの予想" items={leaks} />}
           </aside>
         )}
       </div>

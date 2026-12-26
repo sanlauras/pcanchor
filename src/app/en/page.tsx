@@ -4,7 +4,7 @@ import { FactChips } from '@/components/rob-run/FactChips';
 import { ArticleRow, ImageTile, Label, ToolCard } from '@/components/rob-run/parts';
 import { PlayersNow } from '@/components/rob-run/PlayersNow';
 import { TimerBand } from '@/components/rob-run/TimerBand';
-import { articleHref, articlesNewestFirstEn, ROB_RUN_ARTICLES_EN, type RobRunArticle } from '@/content/rob-run/articles';
+import { articleHref, articlesNewestFirstEn, newsFor, ROB_RUN_ARTICLES_EN, type RobRunArticle } from '@/content/rob-run/articles';
 import { ROB_RUN_SECTIONS } from '@/content/rob-run/sections';
 import { ROB_RUN_TOOLS } from '@/content/rob-run/tools';
 import { enDate, localePath } from '@/lib/i18n';
@@ -29,16 +29,17 @@ export const metadata: Metadata = pageMetadata({
 const CATEGORY_IDS = ['items', 'guides', 'settings'] as const;
 
 export default function HomeEn() {
-  const latestUpdate = articlesNewestFirstEn('news')[0];
+  const latestUpdate = newsFor('en', 'official')[0];
   const newest = articlesNewestFirstEn().slice(0, 5);
   const picks = ROB_RUN_ARTICLES_EN.filter((a) => a.pick).slice(0, 5);
-  const news = articlesNewestFirstEn('news').slice(1, 4);
+  const updates = newsFor('en', 'official').slice(1, 4);
+  const leaks = newsFor('en', 'leaks').slice(0, 4);
   const categories = ROB_RUN_SECTIONS.filter(
     (s) =>
       (CATEGORY_IDS as readonly string[]).includes(s.id) &&
       articlesNewestFirstEn(s.id as (typeof CATEGORY_IDS)[number]).length > 0,
   );
-  const hasSide = newest.length > 0 || picks.length > 0 || news.length > 0;
+  const hasSide = newest.length > 0 || picks.length > 0 || updates.length > 0 || leaks.length > 0;
 
   return (
     <main className="@container text-fog">
@@ -133,7 +134,8 @@ export default function HomeEn() {
           <aside className="border-t border-line px-5 py-6 @4xl:border-t-0 @4xl:pr-0 @4xl:pl-6">
             {newest.length > 0 && <SideList title="Latest posts" items={newest} />}
             {picks.length > 0 && <SideList title="Start here" items={picks} />}
-            {news.length > 0 && <SideList title="News" items={news} />}
+            {updates.length > 0 && <SideList title="Older updates" items={updates} />}
+            {leaks.length > 0 && <SideList title="Leaks" items={leaks} />}
           </aside>
         )}
       </div>

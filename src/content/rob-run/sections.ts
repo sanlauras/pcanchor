@@ -23,14 +23,14 @@ export const ROB_RUN_SECTIONS: RobRunSection[] = [
     id: 'news',
     href: '/rob-run/news',
     label: 'ニュース',
-    sub: 'アップデートと公式の発表',
+    sub: '公式のアップデートとリーク情報',
     description:
-      'ROB RUN（ロブラン）のアップデートと公式の発表を、日本語でまとめています。新しいモードの入り方や変わった所はゲームの画面で確かめ、元の発表へのリンクを添えています。',
+      'ROB RUN（ロブラン）の公式のアップデートと、まだ実装されていないリーク情報を、分けて日本語でまとめています。変わった所はゲームの画面で確かめ、リークには出どころを添えています。',
     en: {
       label: 'News',
-      sub: 'Patch notes and dev announcements',
+      sub: 'Official updates and leaks',
       description:
-        'ROB RUN patch notes and announcements from Kefir, written up with what changed in practice and a link back to each original post.',
+        'Official ROB RUN updates and what they changed in practice, kept separate from leaks that are still missing from the game. Every post links back to its sources.',
     },
   },
   {

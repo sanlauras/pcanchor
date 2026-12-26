@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { articleHref, type RobRunArticle } from '@/content/rob-run/articles';
+import { articleHref, NEWS_TAG, type RobRunArticle } from '@/content/rob-run/articles';
 import { findSection, sectionText } from '@/content/rob-run/sections';
 import { toolText, type RobRunTool } from '@/content/rob-run/tools';
 import { enDate, localePath, type Lang } from '@/lib/i18n';
@@ -109,6 +109,21 @@ export function ToolCard({ tool, lang = 'ja' }: { tool: RobRunTool; lang?: Lang 
   );
 }
 
+/** ニュースの種類の札（2026-12-26）。まだゲームに無い話は点線の枠にして、公式のアップデートと見分ける */
+function NewsTag({ article, lang }: { article: RobRunArticle; lang: Lang }) {
+  if (!article.news) return null;
+  const official = article.news === 'official';
+  return (
+    <span
+      className={`inline-block w-fit rounded-sm border px-1.5 py-px text-[11px] leading-snug ${
+        official ? 'border-lamp text-lamp' : 'border-dashed border-line-strong text-fog-dim'
+      }`}
+    >
+      {NEWS_TAG[article.news][lang]}
+    </span>
+  );
+}
+
 /** 記事の1行（題名と日付）。ホームの横の狭い一覧用。表紙があれば左に小さく出す */
 export function ArticleRow({
   article,
@@ -127,6 +142,7 @@ export function ArticleRow({
           <img src={article.image} alt="" loading="lazy" className="mt-0.5 h-9 w-16 shrink-0 rounded-sm border border-line object-cover" />
         )}
         <span className="min-w-0 flex-1">
+          {article.news && article.news !== 'official' && <NewsTag article={article} lang={lang} />}
           <span className="block text-fog group-hover:text-lamp">{article.title}</span>
           {showSummary && <span className="mt-0.5 block text-xs text-fog-dim">{article.summary}</span>}
         </span>
@@ -166,7 +182,7 @@ export function ArticleCard({ article, lang = 'ja' }: { article: RobRunArticle; 
           )}
         </span>
         <span className="flex min-w-0 flex-col gap-1.5 p-4">
-          <span className="text-xs text-lamp">{section}</span>
+          {article.news ? <NewsTag article={article} lang={lang} /> : <span className="text-xs text-lamp">{section}</span>}
           <span className="text-base leading-snug font-bold text-fog group-hover:text-lamp">{article.title}</span>
           <span className="text-sm leading-relaxed text-fog-dim">{article.summary}</span>
           <span className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-fog-mute">

@@ -6,7 +6,7 @@
  * 短い名前を書いていないものは、元の名前・題名のまま、最後に出る。
  */
 import type { NavIconId } from '@/components/site/NavIcon';
-import { articleHref, articlesNewestFirst, articlesNewestFirstEn } from '@/content/rob-run/articles';
+import { articleHref, articlesNewestFirst, articlesNewestFirstEn, NEWS_GROUPS, newsFor } from '@/content/rob-run/articles';
 import { ITEM_PAGES } from '@/content/rob-run/item-pages';
 import { findSection, sectionText } from '@/content/rob-run/sections';
 import { ROB_RUN_TOOLS, toolText } from '@/content/rob-run/tools';
@@ -17,9 +17,11 @@ export type SiteLink = {
   /** 並べて読むための短い名前 */
   label: string;
   icon: NavIconId;
+  /** href のほかに、開いているとき印を付けるページ（ニュースの分類の下の記事） */
+  match?: string[];
 };
 
-export type SiteGroup = { id: 'tools' | 'items' | 'guides'; label: string; href: string; icon: NavIconId; links: SiteLink[] };
+export type SiteGroup = { id: 'news' | 'tools' | 'items' | 'guides'; label: string; href: string; icon: NavIconId; links: SiteLink[] };
 
 type Short = { ja: string; en: string; icon: NavIconId };
 
@@ -46,6 +48,7 @@ const GUIDES: Record<string, Short> = {
   house: { ja: '家の買い方', en: 'Base guide', icon: 'house' },
   'bank-account': { ja: '銀行口座の作り方', en: 'Bank account', icon: 'bank' },
   laundering: { ja: '資金洗浄のやり方', en: 'Money laundering', icon: 'launder' },
+  police: { ja: '警察のなり方', en: 'Becoming a cop', icon: 'police' },
   'weapon-picks': { ja: '武器の選び方', en: 'Weapon guide', icon: 'weapon' },
   'code-tablet': { ja: 'コードタブレット', en: 'Code Tablet', icon: 'tablet' },
   jammer: { ja: 'ジャマーとランボ', en: 'Jammer & the Lambo', icon: 'jammer' },
@@ -64,6 +67,23 @@ export function siteGroups(lang: Lang): SiteGroup[] {
     return { id, label: sectionText(s, lang).label, href: localePath(lang, s.href), icon, links };
   };
   return [
+    // ニュースは、公式のアップデートとリークの2つに分けて、一覧のページの見出しへ案内する（2026-12-26 ユーザー決定）
+    group(
+      'news',
+      'news',
+      NEWS_GROUPS.flatMap((g) => {
+        const list = newsFor(lang, g.id);
+        if (list.length === 0) return [];
+        return [
+          {
+            href: `${localePath(lang, findSection('news').href)}#${g.id}`,
+            label: g[lang].short,
+            icon: g.id === 'official' ? ('update' as const) : ('leak' as const),
+            match: list.map((a) => localePath(lang, articleHref(a))),
+          },
+        ];
+      }),
+    ),
     group(
       'tools',
       'tools',
@@ -96,16 +116,15 @@ export function siteGroups(lang: Lang): SiteGroup[] {
   ].filter((g) => g.links.length > 0);
 }
 
-/** 左メニューのいちばん上（ホーム・ニュースと、中身があれば設定・デバイス）。空の節へは案内しない */
+/** 左メニューのいちばん上（ホームと、中身があれば設定・デバイス）。空の節へは案内しない */
 export function siteTopLinks(lang: Lang): SiteLink[] {
   const newest = lang === 'en' ? articlesNewestFirstEn : articlesNewestFirst;
-  const section = (id: 'news' | 'settings', icon: NavIconId): SiteLink[] => {
+  const section = (id: 'settings', icon: NavIconId): SiteLink[] => {
     const s = findSection(id);
     return newest(id).length > 0 ? [{ href: localePath(lang, s.href), label: sectionText(s, lang).label, icon }] : [];
   };
   return [
     { href: lang === 'en' ? '/en' : '/', label: lang === 'en' ? 'Home' : 'ホーム', icon: 'home' },
-    ...section('news', 'news'),
     ...section('settings', 'settings'),
   ];
 }

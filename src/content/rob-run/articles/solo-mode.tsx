@@ -27,6 +27,7 @@ const HOTFIX_1211 = {
 const meta: RobRunArticle = {
   slug: 'solo-mode',
   section: 'news',
+  news: 'official',
   title: 'ROB RUN にソロ専用の街（SOLO）が追加｜12/10 のアップデートで変わったこと',
   summary: 'パーティーは入れないソロだけの街。警察は3人で、ソロのボーナスは無し。試験的なモード',
   description:
