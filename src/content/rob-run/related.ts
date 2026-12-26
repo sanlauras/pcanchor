@@ -110,15 +110,19 @@ const RELATED: Record<string, { pages: string[]; articles?: ArticleRef[] }> = {
   // 追加予定・リークの記事どうし（2026-12-25）
   '/rob-run/news/upcoming-jobs': {
     pages: ['/rob-run/tools/keys'],
-    articles: [{ section: 'news', slug: 'mansion-crypto-farm-leak' }],
+    articles: [{ section: 'news', slug: 'upcoming-features' }, { section: 'news', slug: 'mansion-crypto-farm-leak' }],
+  },
+  '/rob-run/news/upcoming-features': {
+    pages: ['/rob-run/tools/wipe'],
+    articles: [{ section: 'news', slug: 'upcoming-jobs' }, { section: 'news', slug: 'weapon-table-leak' }],
   },
   '/rob-run/news/weapon-table-leak': {
     pages: [],
-    articles: [{ section: 'news', slug: 'upcoming-jobs' }, { section: 'guides', slug: 'weapon-picks' }],
+    articles: [{ section: 'news', slug: 'upcoming-features' }, { section: 'guides', slug: 'weapon-picks' }],
   },
   '/rob-run/news/vip-pass-leak': {
     pages: [],
-    articles: [{ section: 'news', slug: 'upcoming-jobs' }],
+    articles: [{ section: 'news', slug: 'upcoming-features' }, { section: 'news', slug: 'upcoming-jobs' }],
   },
   '/rob-run/news/christmas-update': {
     pages: [],

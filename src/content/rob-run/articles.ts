@@ -19,6 +19,7 @@ import { article as upcomingJobs } from './articles/upcoming-jobs';
 import { article as beginner } from './articles/beginner';
 import { article as laundering } from './articles/laundering';
 import { article as police } from './articles/police';
+import { article as upcomingFeatures } from './articles/upcoming-features';
 import { article as changeServerEn } from './articles/en/change-server';
 import { article as soloModeEn } from './articles/en/solo-mode';
 import { article as christmasUpdateEn } from './articles/en/christmas-update';
@@ -134,6 +135,7 @@ const ALL: RobRunArticleModule[] = [
   beginner,
   laundering,
   police,
+  upcomingFeatures,
 ];
 
 const showDrafts = process.env.NODE_ENV === 'development';

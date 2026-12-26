@@ -347,7 +347,11 @@ function Body() {
         <Link href="/rob-run/news/vip-pass-leak" className={`mx-1 ${link}`}>
           VIP パスの記事
         </Link>
-        にあります。
+        にあります。自己蘇生やスマホ版の手がかりは
+        <Link href="/rob-run/news/upcoming-features" className={`mx-1 ${link}`}>
+          リーク情報まとめ
+        </Link>
+        に書きました。
       </p>
     </>
   );

@@ -141,6 +141,13 @@ function Body() {
       <p className="mt-4">
         SOLO は警察が少ない代わりにボーナスが無く、MIXED はレベル5から始められる代わりに警察が多く、パーティーとも鉢合わせします。ソロで遊ぶ人にとっては、どちらが稼ぎやすいかはまだ分かりません。遊んでみて分かったことは、この記事に足していきます。
       </p>
+      <p className="mt-4">
+        仲間がいないので、倒れたら起こしてもらえません。自分で起き上がる動きがゲームのファイルから見つかっていて、
+        <Link href="/rob-run/news/upcoming-features" className="mx-1 text-lamp underline">
+          自己蘇生などのリーク情報
+        </Link>
+        にまとめました（未実装）。
+      </p>
 
       <h2 id="other-changes" className={h2}>同じアップデートで変わったこと</h2>
       <ul className="list-disc space-y-1.5 pl-5 marker:text-line-strong">
