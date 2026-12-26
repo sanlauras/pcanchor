@@ -32,6 +32,8 @@ const SRC = {
   wikily: c('wikily.gg「Banknote Counter」', 'https://wikily.gg/rob-run/base-items/banknote-counter'),
   wiki: c('robrun-wiki.com「Rob Run money laundering」', 'https://robrun-wiki.com/en/guides/launder-money/'),
   gg: c('games.gg「How to Make Money Fast in Rob Run」', 'https://games.gg/rob-run/guides/how-to-make-money-fast-in-rob-run/'),
+  xpj: c('xpjournal.com「ROB RUN Money Laundering」', 'https://xpjournal.com/rob-run-money-laundering/'),
+  rrwnet: c('robrunwiki.net「ROB RUN Money Laundering」', 'https://robrunwiki.net/bank-and-laundering/'),
 } satisfies Record<string, Source>;
 
 const meta: RobRunArticle = {
@@ -46,7 +48,7 @@ const meta: RobRunArticle = {
   status: 'published',
   image: `${IMG}/desk.webp`,
   ogImage: '/og/rob-run/laundering-cover.jpg',
-  sources: [SRC.helpLaunder, SRC.helpMoney, SRC.helpOwner, SRC.newsXmas, SRC.jp, SRC.wikily, SRC.wiki, SRC.gg],
+  sources: [SRC.helpLaunder, SRC.helpMoney, SRC.helpOwner, SRC.newsXmas, SRC.jp, SRC.wikily, SRC.wiki, SRC.gg, SRC.xpj, SRC.rrwnet],
 };
 
 const h2 = 'mt-12 mb-3 text-lg font-bold text-fog';
@@ -206,6 +208,9 @@ function Body() {
       </table>
       <p className="mt-2 text-xs text-fog-mute">
         計算した推定の値です。同じサイトによると、デスクの中の額が $250,000 以上で +15%、$500,000 以上で +25%、$1,000,000 以上で +35% 速くなるので、その分も入れて計算しました。ゲーム内で時間を測ったら直します。
+      </p>
+      <p className="mt-4">
+        <Tag t="コミュニティ情報・未確認" /> 10秒ごとに {money(TICK)} とするサイトもあり（<S s={SRC.xpj}>xpjournal.com</S>・<S s={SRC.rrwnet}>robrunwiki.net</S>）、その場合は表のおよそ3分の1の時間で終わります。どちらが正しいかは、まだゲーム内で確かめていません。
       </p>
       <p className="mt-4">
         私の感覚でも、洗うのはとても遅いです。何百万ドルもまとめて洗おうとすると、次のワイプまでの日数をかなり使います。残り時間は

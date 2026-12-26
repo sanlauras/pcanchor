@@ -24,6 +24,12 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-26',
+    title: '資金洗浄の記事に、洗う速さの別の説を足した',
+    body: 'かかる時間の表は30秒ごとに $450 で計算していますが、10秒ごとに $450 とするサイトもあります。どちらもゲーム内では未確認です。',
+    areas: ['/rob-run/guides/laundering'],
+  },
+  {
+    date: '2026-12-26',
     title: 'ガイド「警察のなり方」を公開した',
     body: '警察署の場所と受付での操作、なれないときの理由と人数の上限、やめ方、給料の受け取り方、バッジ3種類の値段と使い方、緑のバッジ15個を紫に換える方法、逮捕と Block Road のやり方をまとめました。報酬の額とバッジごとの装備はほかのサイトの値で、未確認と表示しています。',
     areas: ['/rob-run/guides/police'],
